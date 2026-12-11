@@ -3431,6 +3431,21 @@
         showDiagnosticError(`Initialization error: ${bootErr.message}`);
       }
     });
+
+    // Prevent browser from opening dropped files in a new tab anywhere on the window
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+  window.addEventListener(eventName, (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  }, false);
+});
+
+window.addEventListener('drop', (e) => {
+  const file = e.dataTransfer?.files?.[0];
+  if (file) {
+    handleTimelineFile(file); // passes the dropped Timeline.json straight to the parser
+  }
+}, false);
   </script>
 </body>
 </html>
