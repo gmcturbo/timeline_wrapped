@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,526 +10,1289 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            obsidian: {
-              950: '#0b0f19',
-              900: '#111827',
-              800: '#1f2937',
-              700: '#374151'
-            }
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Leaflet CSS & JS (with graceful fallback if offline/blocked) -->
+  <!-- Leaflet CSS & JS (with automatic offline SVG fallback) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <style>
-    body {
-      background-color: #0b0f19;
-      color: #f3f4f6;
+    /* ===================================================================== */
+    /* RESET & BASE DESIGN TOKENS                                            */
+    /* ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #080c14;
+      --bg-card: #101724;
+      --bg-card-alt: #0c121d;
+      --border-subtle: #1e293b;
+      --border-hover: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-emerald: #10b981;
+      --accent-cyan: #06b6d4;
+      --accent-violet: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --accent-pink: #ec4899;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* ===================================================================== */
+    /* TOP CONTROLS BAR                                                      */
+    /* ===================================================================== */
+    .top-bar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 12, 20, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+    }
+
+    .top-bar {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #06b6d4, #8b5cf6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #05080f;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--accent-emerald);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #111827;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .select-box select {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-box select option {
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent-emerald);
+      color: #05080f;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-secondary {
+      background: #162032;
+      color: #e2e8f0;
+      border-color: var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: #1e293b;
+      border-color: var(--border-hover);
+    }
+
+    /* ===================================================================== */
+    /* ROCK-SOLID 12-COLUMN BENTO CSS GRID                                   */
+    /* ===================================================================== */
+    .dashboard-container {
+      padding: 20px 20px 60px;
+      width: 100%;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
     .bento-card {
-      background: linear-gradient(155deg, rgba(17, 24, 39, 0.94), rgba(11, 15, 25, 0.98));
-      border: 1px solid #1f2937;
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      background: linear-gradient(160deg, rgba(16, 23, 36, 0.96), rgba(11, 16, 26, 0.99));
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.75);
+      min-width: 0;
+      transition: border-color 0.2s ease;
     }
 
     .bento-card:hover {
-      border-color: #374151;
+      border-color: var(--border-hover);
     }
 
-    .gradient-emerald {
-      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    /* Explicit Desktop Grid Column Spans */
+    .col-span-12 { grid-column: span 12; }
+    .col-span-8  { grid-column: span 8; }
+    .col-span-7  { grid-column: span 7; }
+    .col-span-6  { grid-column: span 6; }
+    .col-span-5  { grid-column: span 5; }
+    .col-span-4  { grid-column: span 4; }
+
+    /* Tablet Breakpoint: 6-Column Grid */
+    @media (max-width: 1024px) {
+      .bento-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+      .col-span-12,
+      .col-span-8,
+      .col-span-7,
+      .col-span-6,
+      .col-span-5,
+      .col-span-4 {
+        grid-column: span 6;
+      }
+    }
+
+    /* Mobile Breakpoint: 1-Column Grid */
+    @media (max-width: 640px) {
+      .dashboard-container {
+        padding: 14px 12px 48px;
+      }
+      .bento-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .col-span-12,
+      .col-span-8,
+      .col-span-7,
+      .col-span-6,
+      .col-span-5,
+      .col-span-4 {
+        grid-column: span 1;
+      }
+      .bento-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+    }
+
+    /* ===================================================================== */
+    /* ROW 1: HERO BANNER & 6-CARD KPI SUB-GRID                              */
+    /* ===================================================================== */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 45%),
+                  radial-gradient(circle at 88% 82%, rgba(139, 92, 246, 0.18), transparent 48%),
+                  linear-gradient(145deg, #0e1726 0%, #090e18 100%);
+      border: 1px solid #233147;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy {
+      flex: 1 1 540px;
+      min-width: 0;
+    }
+
+    .hero-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hero-narrative {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    .hero-side {
+      flex: 0 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .persona-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(8, 12, 20, 0.72);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .persona-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 4px;
+    }
+
+    .persona-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .persona-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .dropzone-mini {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px dashed rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dropzone-mini:hover {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .dropzone-mini-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6ee7b7;
+    }
+
+    .dropzone-mini-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* 6-Card KPI Sub-Grid */
+    .kpi-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-tile {
+      background: rgba(8, 13, 22, 0.78);
+      border: 1px solid rgba(30, 41, 59, 0.95);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-icon {
+      font-size: 15px;
+    }
+
+    .kpi-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .kpi-value.emerald {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .gradient-violet {
-      background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+    .kpi-value.violet {
+      background: linear-gradient(135deg, #a78bfa, #f472b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .gradient-amber {
-      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+    .kpi-value.amber {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Keyless Dark-Mode OpenStreetMap Filter */
-    #leaflet-map {
-      background: #090d16;
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===================================================================== */
+    /* CARD HEADERS & SHARED UTILITIES                                       */
+    /* ===================================================================== */
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ===================================================================== */
+    /* ROW 2: MAP WRAPPER & TOP DESTINATIONS LIST                            */
+    /* ===================================================================== */
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #080c14;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .layer-pill {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .layer-pill.flights {
+      background: rgba(139, 92, 246, 0.2);
+      color: #ddd6fe;
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+
+    .layer-pill.drives {
+      background: rgba(6, 182, 212, 0.2);
+      color: #a5f3fc;
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    .layer-pill.visits {
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .layer-pill.inactive {
+      opacity: 0.38;
+    }
+
+    .zoom-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #162032;
+      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .zoom-pill:hover {
+      background: #1e293b;
+      border-color: #10b981;
+    }
+
+    .zoom-pill.accent {
+      background: var(--accent-emerald);
+      color: #05080f;
+      border-color: var(--accent-emerald);
+    }
+
+    /* Explicit Fixed Pixel Height on Map Wrapper & Map Canvas */
+    #map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b0f17;
+      border: 1px solid var(--border-subtle);
+    }
+
+    #map {
+      width: 100%;
+      height: 460px;
       z-index: 1;
+      background: #0b0f17;
     }
+
+    #svg-map-fallback {
+      display: none;
+      width: 100%;
+      height: 460px;
+      background: #0b0f17;
+    }
+
     .dark-osm-tiles {
       filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
     }
+
     .leaflet-popup-content-wrapper,
     .leaflet-popup-tip {
-      background: #111827 !important;
-      color: #f9fafb !important;
-      border: 1px solid #374151;
-      border-radius: 12px !important;
+      background: #101724 !important;
+      color: #f8fafc !important;
+      border: 1px solid #334155;
+      border-radius: 10px !important;
     }
+
     .leaflet-control-attribution {
-      background: rgba(11, 15, 25, 0.8) !important;
-      color: #9ca3af !important;
+      background: rgba(8, 12, 20, 0.85) !important;
+      color: #94a3b8 !important;
       font-size: 10px;
     }
+
     .leaflet-control-attribution a {
       color: #10b981 !important;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0f19;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1f2937;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #374151;
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 450;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(8, 12, 20, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: #cbd5e1;
+      pointer-events: none;
     }
 
-    /* Print / PDF Poster Styling */
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Top Destinations Card */
+    .destinations-card {
+      display: flex;
+      flex-direction: column;
+      max-height: 580px;
+    }
+
+    .destinations-scroll {
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .dest-item {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(11, 16, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dest-item:hover {
+      border-color: #334155;
+      background: #141d2e;
+    }
+
+    .dest-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dest-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .rank-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+
+    .rank-badge.r1 { background: #10b981; color: #05080f; }
+    .rank-badge.r2 { background: #06b6d4; color: #05080f; }
+    .rank-badge.r3 { background: #8b5cf6; color: #ffffff; }
+
+    .dest-name-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dest-name-btn:hover {
+      color: var(--accent-emerald);
+    }
+
+    .edit-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .edit-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    .dest-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #06b6d4);
+    }
+
+    /* ===================================================================== */
+    /* ROW 3 & ROW 4: SVG CHARTS & JOURNEY CARDS                             */
+    /* ===================================================================== */
+    .donut-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .donut-svg-box {
+      width: 210px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .mode-legend-list {
+      flex: 1 1 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .mode-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .monthly-svg-box {
+      width: 100%;
+      height: 260px;
+      overflow-x: auto;
+    }
+
+    .heatmap-svg-box {
+      width: 100%;
+      height: 250px;
+      overflow-x: auto;
+    }
+
+    .journeys-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .journey-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(11, 16, 26, 0.88);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .journey-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .journey-badge.flight {
+      background: rgba(139, 92, 246, 0.2);
+      color: #ddd6fe;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+
+    .journey-badge.ground {
+      background: rgba(6, 182, 212, 0.2);
+      color: #a5f3fc;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+
+    /* ===================================================================== */
+    /* DIAGNOSTIC / ERROR BANNER & TOAST                                     */
+    /* ===================================================================== */
+    .error-banner {
+      display: none;
+      max-width: 1400px;
+      margin: 14px auto 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(127, 29, 29, 0.9);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+      font-size: 13px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .error-banner.visible {
+      display: flex;
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(16, 23, 36, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #ffffff;
+      font-size: 13px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080c14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Print / Poster PDF Support */
     @media print {
-      body {
-        background: #0b0f19 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .bento-card {
-        break-inside: avoid;
-        border: 1px solid #374151 !important;
-        box-shadow: none !important;
-      }
+      .no-print { display: none !important; }
+      body { background: #080c14 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .bento-card { break-inside: avoid; box-shadow: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-black">
+<body>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container"></div>
 
-  <!-- On-Screen Runtime Error Banner (Hidden unless an unexpected error occurs) -->
-  <div id="error-banner" class="hidden max-w-7xl mx-auto mt-4 px-4 sm:px-8">
-    <div class="p-4 rounded-2xl bg-red-950/90 border border-red-500/60 text-red-200 text-xs sm:text-sm flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <span class="text-base">⚠️</span>
-        <span id="error-banner-text">An error occurred while processing timeline data.</span>
-      </div>
-      <button type="button" onclick="document.getElementById('error-banner').classList.add('hidden')" class="px-2.5 py-1 rounded-lg bg-red-900/70 hover:bg-red-800 text-xs font-semibold">Dismiss</button>
-    </div>
+  <!-- Dismissible Diagnostic Status Bar -->
+  <div id="error-banner" class="error-banner">
+    <span id="error-banner-text">Diagnostic message</span>
+    <button type="button" class="btn btn-secondary" onclick="document.getElementById('error-banner').classList.remove('visible')">Dismiss</button>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- TOP NAVIGATION & FILE UPLOAD CONTROL BAR                                -->
+  <!-- TOP HEADER & CONTROLS BAR                                               -->
   <!-- ======================================================================= -->
-  <header class="no-print sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-xl border-b border-gray-800/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand + Live Status Pill -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-violet-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-          <svg class="w-5 h-5 text-gray-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+  <header class="top-bar-wrapper no-print">
+    <div class="top-bar">
+      <div class="brand-group">
+        <div class="brand-icon">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
             <circle cx="12" cy="11" r="2.5" fill="currentColor" />
           </svg>
         </div>
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-display font-bold text-lg tracking-tight text-white">Timeline<span class="text-emerald-400">Wrapped</span></span>
-            <span id="status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              Initializing...
+          <div class="brand-title-row">
+            <span class="brand-title">Timeline <span>Wrapped</span></span>
+            <span id="status-pill" class="status-pill">
+              <span class="status-dot"></span>
+              <span id="status-pill-text">Loading...</span>
             </span>
           </div>
-          <span class="block text-[11px] text-gray-400">100% Private Local Browser Analytics • Zero Uploads</span>
+          <div class="brand-subtitle">100% Local Browser Infographic • No Location Data Ever Leaves Your Device</div>
         </div>
       </div>
 
-      <!-- Action Controls -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Timeframe Selector -->
-        <div class="flex items-center gap-2 bg-gray-900 border border-gray-700/80 rounded-xl px-3 py-1.5">
-          <label for="year-select" class="text-xs text-gray-400 font-medium">Year:</label>
-          <select id="year-select" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer">
-            <option value="ALL" class="bg-gray-900">All Dates</option>
+      <div class="controls-group">
+        <div class="select-box">
+          <label for="year-select">Timeframe:</label>
+          <select id="year-select">
+            <option value="ALL">All Dates</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
           </select>
         </div>
 
-        <!-- Upload Timeline.json Button -->
-        <input type="file" id="file-input" accept=".json,application/json" class="hidden" />
-        <button
-          type="button"
-          id="upload-btn"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <input type="file" id="file-input" accept=".json,application/json" style="display:none;" />
+        <button type="button" id="upload-btn" class="btn btn-primary">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
           </svg>
           Upload Timeline.json
         </button>
 
-        <!-- Load Sample Data Button -->
-        <button
-          type="button"
-          id="sample-btn"
-          class="px-3.5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-medium text-xs sm:text-sm transition cursor-pointer"
-        >
-          Load Sample Data
-        </button>
-
-        <!-- Print / Save Poster PDF -->
-        <button
-          type="button"
-          id="print-btn"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 font-medium text-xs sm:text-sm transition cursor-pointer"
-          title="Save as Poster PDF"
-        >
-          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2m-2 0H8v4h8v-4Z" />
-          </svg>
-          <span class="hidden sm:inline">Save Poster PDF</span>
-        </button>
+        <button type="button" id="sample-btn" class="btn btn-secondary">Load Sample Data</button>
+        <button type="button" id="print-btn" class="btn btn-secondary">Print / Save PDF</button>
       </div>
     </div>
   </header>
 
   <!-- ======================================================================= -->
-  <!-- MAIN BENTO-GRID INFOGRAPHIC CANVAS                                      -->
+  <!-- MAIN 12-COLUMN BENTO GRID                                               -->
   <!-- ======================================================================= -->
-  <main id="drop-zone" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-16 space-y-6 transition-all">
+  <main id="drop-zone" class="dashboard-container">
+    <div class="bento-grid">
 
-    <!-- Welcome & Drag-and-Drop Banner -->
-    <section class="relative overflow-hidden rounded-3xl p-6 sm:p-8 border border-gray-800 bg-gradient-to-br from-emerald-950/60 via-gray-900 to-violet-950/60 shadow-2xl">
-      <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-violet-500/15 blur-3xl pointer-events-none"></div>
-
-      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-3xl">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold text-emerald-300">
-            <span id="hero-date-span">2024 – 2026</span>
-            <span>•</span>
-            <span id="hero-active-days">0 Active Days</span>
-            <span>•</span>
-            <span id="hero-earth-circuits">0.00× Around Earth</span>
-          </div>
-          <h1 id="hero-headline" class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            Your Year in Motion
-          </h1>
-          <p id="hero-summary" class="text-gray-300 text-sm sm:text-base leading-relaxed">
-            Exploring your movement patterns across home routines, regional road trips, and international flight corridors.
-          </p>
-        </div>
-
-        <!-- Drag & Drop Mini Dropzone + Travel Persona Card -->
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:w-80">
-          <div class="p-4 rounded-2xl bg-gray-950/75 border border-white/10 backdrop-blur-md">
-            <div class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold mb-1">Traveler Archetype</div>
-            <div id="persona-badge" class="font-display text-base font-bold text-white">Transatlantic & Mountain Explorer</div>
-            <p id="persona-subtext" class="text-xs text-gray-400 mt-1">High-altitude long-haul flights paired with scenic highway escapes.</p>
-          </div>
-
-          <div
-            id="inline-drop-prompt"
-            class="no-print cursor-pointer p-3.5 rounded-2xl border border-dashed border-emerald-500/40 hover:border-emerald-400 bg-emerald-950/20 hover:bg-emerald-950/40 text-center transition"
-          >
-            <p class="text-xs font-semibold text-emerald-300">📂 Drag & drop your <code class="text-white">Timeline.json</code> anywhere</p>
-            <p class="text-[11px] text-gray-400 mt-0.5">Supports Android/iOS exports, semanticSegments & timelineObjects</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 6 HERO KPI CARDS                                                      -->
-    <!-- ===================================================================== -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-      <!-- KPI 1: Total Distance -->
-      <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Total Distance</span>
-          <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">🌍</span>
-        </div>
-        <div>
-          <div id="kpi-distance-mi" class="font-display text-2xl xl:text-3xl font-bold gradient-emerald">0 mi</div>
-          <p id="kpi-distance-km" class="text-xs text-gray-400 mt-1">0 km logged</p>
-        </div>
-      </div>
-
-      <!-- KPI 2: Total Trips / Legs -->
-      <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Trips & Legs</span>
-          <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-base">🧭</span>
-        </div>
-        <div>
-          <div id="kpi-total-legs" class="font-display text-2xl xl:text-3xl font-bold text-white">0</div>
-          <p id="kpi-flights-drives-split" class="text-xs text-cyan-300 mt-1">0 flights • 0 drives</p>
-        </div>
-      </div>
-
-      <!-- KPI 3: Active Transit Hours -->
-      <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Transit Hours</span>
-          <span class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center text-base">⏱️</span>
-        </div>
-        <div>
-          <div id="kpi-transit-hours" class="font-display text-2xl xl:text-3xl font-bold text-white">0 hrs</div>
-          <p id="kpi-transit-days" class="text-xs text-violet-300 mt-1">0.0 full days in motion</p>
-        </div>
-      </div>
-
-      <!-- KPI 4: Top Mode of Transport -->
-      <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Top Mode</span>
-          <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base">✈️</span>
-        </div>
-        <div>
-          <div id="kpi-top-mode" class="font-display text-2xl xl:text-3xl font-bold gradient-amber">—</div>
-          <p id="kpi-top-mode-share" class="text-xs text-gray-400 mt-1">0% of total miles</p>
-        </div>
-      </div>
-
-      <!-- KPI 5: Longest Single Journey -->
-      <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Longest Journey</span>
-          <span class="w-8 h-8 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-base">🛫</span>
-        </div>
-        <div>
-          <div id="kpi-longest-mi" class="font-display text-2xl xl:text-3xl font-bold gradient-violet">0 mi</div>
-          <p id="kpi-longest-label" class="text-xs text-pink-300 mt-1 truncate">—</p>
-        </div>
-      </div>
-
-      <!-- KPI 6: Most Active Month -->
-      <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Peak Month</span>
-          <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">🔥</span>
-        </div>
-        <div>
-          <div id="kpi-peak-month" class="font-display text-2xl xl:text-3xl font-bold text-white">—</div>
-          <p id="kpi-peak-month-mi" class="text-xs text-emerald-300 mt-1">0 mi covered</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- INTERACTIVE MAP PANEL + TOP VISITED PLACES LEADERBOARD                -->
-    <!-- ===================================================================== -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Interactive Map Panel (8 cols) -->
-      <div class="bento-card rounded-3xl p-5 lg:col-span-8 flex flex-col">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="font-display text-xl font-bold text-white">Global Footprint & Route Arcs</h2>
-              <span id="map-engine-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-gray-800 text-gray-300 border border-gray-700">Dark OSM</span>
+      <!-- =================================================================== -->
+      <!-- ROW 1: HERO BANNER CARD (SPAN 12)                                   -->
+      <!-- =================================================================== -->
+      <section class="bento-card hero-card col-span-12">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="hero-badges">
+              <span id="hero-date-range">Dec 2024 – Dec 2026</span>
+              <span>•</span>
+              <span id="hero-active-days">0 Active Days</span>
+              <span>•</span>
+              <span id="hero-earth-circuits">0.00× Around Earth</span>
             </div>
-            <p class="text-xs text-gray-400">Click any glowing hub or route arc to inspect travel stats</p>
+            <h1 id="hero-headline" class="hero-title">Your Timeline in Motion</h1>
+            <p id="hero-narrative" class="hero-narrative">
+              Anchored around your primary home base and favorite regional and international destinations.
+            </p>
           </div>
 
-          <!-- Layer Toggles & Fit Routes -->
-          <div class="no-print flex flex-wrap items-center gap-2">
-            <div id="layer-toggles" class="flex items-center gap-1 bg-gray-950 p-1 rounded-xl border border-gray-800">
-              <button type="button" data-layer="flights" class="layer-btn px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-300 border border-violet-500/40 text-xs font-semibold transition cursor-pointer">
-                ✈️ Flights
-              </button>
-              <button type="button" data-layer="drives" class="layer-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-semibold transition cursor-pointer">
-                🚗 Drives
-              </button>
-              <button type="button" data-layer="visits" class="layer-btn px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold transition cursor-pointer">
-                📍 Visits
-              </button>
+          <div class="hero-side">
+            <div class="persona-box">
+              <div class="persona-label">Traveler Archetype</div>
+              <div id="persona-title" class="persona-title">Transatlantic &amp; Mountain Explorer</div>
+              <p id="persona-desc" class="persona-desc">Long-haul flights combined with frequent Pacific Northwest highway getaways.</p>
             </div>
 
-            <button
-              type="button"
-              id="fit-routes-btn"
-              class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-semibold text-xs transition cursor-pointer"
-            >
-              Fit Routes
-            </button>
+            <div id="hero-drop-prompt" class="dropzone-mini no-print">
+              <div class="dropzone-mini-title">📂 Drag &amp; Drop Your Timeline.json Anywhere</div>
+              <div class="dropzone-mini-sub">Parses on-device &amp; Takeout exports locally in ~1 second</div>
+            </div>
           </div>
         </div>
 
-        <!-- Map Container (Hosts Leaflet OR Fallback SVG Route Map) -->
-        <div class="relative w-full h-[390px] sm:h-[450px] rounded-2xl overflow-hidden border border-gray-800 bg-[#090d16]">
-          <div id="leaflet-map" class="w-full h-full"></div>
-          <div id="svg-fallback-map" class="hidden w-full h-full"></div>
+        <!-- 6-Card KPI Sub-Grid -->
+        <div class="kpi-subgrid">
+          <div class="kpi-tile">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Distance</span>
+              <span class="kpi-icon">🌍</span>
+            </div>
+            <div>
+              <div id="kpi-total-mi" class="kpi-value emerald">0 mi</div>
+              <div id="kpi-total-km" class="kpi-sub">0 km logged</div>
+            </div>
+          </div>
 
-          <!-- Legend Overlay -->
-          <div class="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-3 px-3 py-1.5 rounded-xl bg-gray-950/85 backdrop-blur-md border border-gray-800 text-[11px] text-gray-300 pointer-events-none">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-violet-400 inline-block border-t border-dashed border-violet-300"></span>Flight Arc</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span>Ground Route</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>Destination Hub</span>
+          <div class="kpi-tile">
+            <div class="kpi-header">
+              <span class="kpi-label">Flights &amp; Air Miles</span>
+              <span class="kpi-icon">✈️</span>
+            </div>
+            <div>
+              <div id="kpi-air-mi" class="kpi-value violet">0 mi</div>
+              <div id="kpi-flight-count" class="kpi-sub">0 flights taken</div>
+            </div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-header">
+              <span class="kpi-label">Ground Driven</span>
+              <span class="kpi-icon">🚗</span>
+            </div>
+            <div>
+              <div id="kpi-ground-mi" class="kpi-value">0 mi</div>
+              <div id="kpi-drive-count" class="kpi-sub">0 driving legs</div>
+            </div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-header">
+              <span class="kpi-label">Transit Hours</span>
+              <span class="kpi-icon">⏱️</span>
+            </div>
+            <div>
+              <div id="kpi-transit-hrs" class="kpi-value">0 hrs</div>
+              <div id="kpi-transit-days" class="kpi-sub">0.0 full days in motion</div>
+            </div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-header">
+              <span class="kpi-label">Top Mode</span>
+              <span class="kpi-icon">🧭</span>
+            </div>
+            <div>
+              <div id="kpi-top-mode" class="kpi-value amber">—</div>
+              <div id="kpi-top-mode-share" class="kpi-sub">0% of distance</div>
+            </div>
+          </div>
+
+          <div class="kpi-tile">
+            <div class="kpi-header">
+              <span class="kpi-label">Hubs &amp; Stops</span>
+              <span class="kpi-icon">📍</span>
+            </div>
+            <div>
+              <div id="kpi-hub-count" class="kpi-value">0 hubs</div>
+              <div id="kpi-stop-count" class="kpi-sub">0 recorded stops</div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Top Visited Places Leaderboard with Click-to-Rename (4 cols) -->
-      <div class="bento-card rounded-3xl p-5 lg:col-span-4 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <h2 class="font-display text-xl font-bold text-white">Top Visited Places</h2>
-            <span class="text-[11px] text-emerald-400 font-medium">Click ✎ to rename</span>
-          </div>
-          <p class="text-xs text-gray-400 mb-4">Clustered by coordinates (~150m grid) & ranked by dwell time</p>
-
-          <div id="top-places-list" class="space-y-2.5 max-h-[370px] overflow-y-auto pr-1">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <div class="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
-          <span>Total Unique Clusters</span>
-          <span id="total-clusters-badge" class="font-semibold text-white">0 locations</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TRANSPORT MODE BREAKDOWN (SVG) + MONTHLY TRAVEL PULSE BAR CHART (SVG) -->
-    <!-- ===================================================================== -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Transport Mode Breakdown (5 cols) -->
-      <div class="bento-card rounded-3xl p-5 lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <h2 class="font-display text-xl font-bold text-white">Transport Mode Breakdown</h2>
-          <p class="text-xs text-gray-400 mb-4">Distance, trip count & share across detected movement modes</p>
-
-          <!-- Pure Inline SVG Donut Chart -->
-          <div id="transport-svg-container" class="w-full flex items-center justify-center my-2">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-
-        <!-- Detailed Mode Breakdown Bars -->
-        <div id="transport-bars-list" class="space-y-3 mt-3">
-          <!-- Populated via JS -->
-        </div>
-      </div>
-
-      <!-- Monthly Travel Pulse Bar Chart (7 cols) -->
-      <div class="bento-card rounded-3xl p-5 lg:col-span-7 flex flex-col justify-between">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+      <!-- =================================================================== -->
+      <!-- ROW 2 LEFT: GLOBAL FOOTPRINT & FLIGHT ARCS MAP (SPAN 8)             -->
+      <!-- =================================================================== -->
+      <section class="bento-card col-span-8">
+        <div class="card-header">
           <div>
-            <h2 class="font-display text-xl font-bold text-white">Monthly Travel Pulse</h2>
-            <p class="text-xs text-gray-400">Distance covered per month (Air miles vs. Ground miles)</p>
+            <h2 class="card-title">Global Footprint &amp; Flight Arcs</h2>
+            <p id="map-subtitle" class="card-subtitle">Dark-mode OpenStreetMap • Glowing hubs sized by dwell hours</p>
           </div>
-          <div class="flex items-center gap-3 text-xs">
-            <span class="flex items-center gap-1.5 text-violet-300"><span class="w-2.5 h-2.5 rounded-sm bg-violet-500 inline-block"></span>Flying</span>
-            <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>Ground</span>
+
+          <div class="map-toolbar no-print">
+            <div id="layer-pills" class="pill-group">
+              <button type="button" data-layer="flights" class="layer-pill flights">✈️ Flights</button>
+              <button type="button" data-layer="drives" class="layer-pill drives">🚗 Drives</button>
+              <button type="button" data-layer="visits" class="layer-pill visits">📍 Visits</button>
+            </div>
+
+            <button type="button" id="zoom-fit-btn" class="zoom-pill accent">Fit All</button>
+            <button type="button" id="zoom-home-btn" class="zoom-pill">Home Hub</button>
+            <button type="button" id="zoom-getaway-btn" class="zoom-pill">Top Getaway</button>
           </div>
         </div>
 
-        <!-- Pure Inline SVG Stacked Bar Chart -->
-        <div id="monthly-svg-container" class="w-full overflow-x-auto">
-          <!-- Populated via JS -->
-        </div>
+        <div id="map-wrapper">
+          <div id="map"></div>
+          <div id="svg-map-fallback"></div>
 
-        <div class="mt-3 pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
-          <span id="monthly-avg-stat">Monthly Average: —</span>
-          <span id="monthly-active-months">Months Tracked: —</span>
+          <div class="map-legend">
+            <span class="legend-item">
+              <span style="width:14px;height:2px;border-top:2px dashed #a78bfa;display:inline-block;"></span>
+              Flight Arc
+            </span>
+            <span class="legend-item">
+              <span style="width:14px;height:2px;background:#06b6d4;display:inline-block;"></span>
+              Ground Route
+            </span>
+            <span class="legend-item">
+              <span style="width:9px;height:9px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+              Destination Hub
+            </span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ===================================================================== -->
-    <!-- 24/7 LIFE-ROUTINE HEATMAP (SVG) + LONGEST JOURNEYS LIST               -->
-    <!-- ===================================================================== -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- 24/7 Life-Routine Heatmap (7 cols) -->
-      <div class="bento-card rounded-3xl p-5 lg:col-span-7 flex flex-col justify-between">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <!-- =================================================================== -->
+      <!-- ROW 2 RIGHT: TOP DESTINATIONS BY DWELL TIME (SPAN 4)                -->
+      <!-- =================================================================== -->
+      <section class="bento-card destinations-card col-span-4">
+        <div class="card-header">
           <div>
-            <h2 class="font-display text-xl font-bold text-white">24/7 Life-Routine Heatmap</h2>
-            <p class="text-xs text-gray-400">Movement intensity across Day of Week × Hour of Day</p>
+            <h2 class="card-title">Top Destinations</h2>
+            <p class="card-subtitle">By Dwell Time • Click any hub to fly map or ✎ to rename</p>
           </div>
-          <div class="flex items-center gap-1.5 text-[11px] text-gray-400">
-            <span>Low</span>
-            <span class="w-3 h-3 rounded-sm bg-gray-800 inline-block"></span>
-            <span class="w-3 h-3 rounded-sm bg-emerald-950 inline-block"></span>
-            <span class="w-3 h-3 rounded-sm bg-emerald-700 inline-block"></span>
-            <span class="w-3 h-3 rounded-sm bg-emerald-400 inline-block"></span>
+        </div>
+
+        <div id="destinations-list" class="destinations-scroll">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="card-footer">
+          <span>Unique Coordinate Clusters</span>
+          <strong id="unique-clusters-count" style="color:#ffffff;">0 hubs</strong>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ROW 3 LEFT: HOW YOU MOVED — MODE BREAKDOWN (SPAN 5)                 -->
+      <!-- =================================================================== -->
+      <section class="bento-card col-span-5">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">How You Moved</h2>
+            <p class="card-subtitle">Distance &amp; time split across detected activity types</p>
+          </div>
+        </div>
+
+        <div class="donut-layout">
+          <div id="mode-donut-box" class="donut-svg-box">
+            <!-- Inline SVG Donut Chart -->
+          </div>
+          <div id="mode-legend-list" class="mode-legend-list">
+            <!-- Mode Breakdown Bars -->
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <span id="mode-total-legs">Total Activity Legs: 0</span>
+          <span id="mode-avg-speed">Avg Speed: —</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ROW 3 RIGHT: MONTHLY MILEAGE RHYTHM (SPAN 7)                        -->
+      <!-- =================================================================== -->
+      <section class="bento-card col-span-7">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Monthly Mileage Rhythm</h2>
+            <p class="card-subtitle">Total distance covered per month (Air vs. Ground)</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:12px;">
+            <span style="display:inline-flex;align-items:center;gap:5px;color:#c4b5fd;">
+              <span style="width:10px;height:10px;border-radius:3px;background:#8b5cf6;display:inline-block;"></span>Air Miles
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:5px;color:#6ee7b7;">
+              <span style="width:10px;height:10px;border-radius:3px;background:#10b981;display:inline-block;"></span>Ground Miles
+            </span>
+            <span id="peak-month-badge" style="padding:3px 9px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;font-size:11px;font-weight:600;">
+              Peak: —
+            </span>
+          </div>
+        </div>
+
+        <div id="monthly-chart-box" class="monthly-svg-box">
+          <!-- Inline SVG Stacked Bar Chart -->
+        </div>
+
+        <div class="card-footer">
+          <span id="monthly-avg-miles">Monthly Average: 0 mi</span>
+          <span id="monthly-count-label">Months Tracked: 0</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ROW 4 LEFT: CIRCADIAN MOVEMENT CLOCK 7x24 HEATMAP (SPAN 6)          -->
+      <!-- =================================================================== -->
+      <section class="bento-card col-span-6">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Circadian Movement Clock</h2>
+            <p class="card-subtitle">When you are on the move across the 7-day × 24-hour week</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#94a3b8;">
+            <span>Quiet</span>
+            <span style="width:11px;height:11px;border-radius:3px;background:#1e293b;display:inline-block;"></span>
+            <span style="width:11px;height:11px;border-radius:3px;background:#064e3b;display:inline-block;"></span>
+            <span style="width:11px;height:11px;border-radius:3px;background:#059669;display:inline-block;"></span>
+            <span style="width:11px;height:11px;border-radius:3px;background:#10b981;display:inline-block;"></span>
             <span>Peak</span>
           </div>
         </div>
 
-        <!-- Pure Inline SVG 7x24 Heatmap -->
-        <div id="heatmap-svg-container" class="w-full overflow-x-auto">
-          <!-- Populated via JS -->
+        <div id="heatmap-chart-box" class="heatmap-svg-box">
+          <!-- Inline SVG 7x24 Heatmap -->
         </div>
 
-        <div class="mt-3 pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
-          <span id="heatmap-peak-window">Peak Movement Hour: —</span>
-          <span id="heatmap-split-stat">Weekday vs. Weekend: —</span>
+        <div class="card-footer">
+          <span id="circadian-peak-window">Most active window: —</span>
+          <span id="circadian-split">Weekday vs. Weekend split: —</span>
         </div>
-      </div>
+      </section>
 
-      <!-- Longest Single Journeys (5 cols) -->
-      <div class="bento-card rounded-3xl p-5 lg:col-span-5 flex flex-col justify-between">
-        <div>
-          <h2 class="font-display text-xl font-bold text-white mb-1">Longest Single Journeys</h2>
-          <p class="text-xs text-gray-400 mb-4">Your biggest individual flights & highway road legs</p>
-
-          <div id="longest-journeys-list" class="space-y-3">
-            <!-- Populated via JS -->
+      <!-- =================================================================== -->
+      <!-- ROW 4 RIGHT: LONGEST SINGLE JOURNEYS (SPAN 6)                       -->
+      <!-- =================================================================== -->
+      <section class="bento-card col-span-6">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Longest Single Journeys</h2>
+            <p class="card-subtitle">Your biggest individual flights and road-trip legs</p>
           </div>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-gray-800 text-[11px] text-gray-500">
-          Parsed locally with automatic Haversine distance fallback for missing segment distances.
+        <div id="longest-journeys-list" class="journeys-list">
+          <!-- Top 6 Longest Legs -->
         </div>
-      </div>
-    </section>
 
+        <div class="card-footer">
+          <span>Distances calculated directly from Google Timeline semantic activity segments</span>
+        </div>
+      </section>
+
+    </div>
   </main>
 
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT ENGINE (PARSER, ANALYTICS, INLINE SVG CHARTS & MAP)          -->
+  <!-- JAVASCRIPT ANALYTICS, PARSER, INLINE SVG & MAP ENGINE                   -->
   <!-- ======================================================================= -->
   <script>
     /**
-     * Global State
+     * Application State
      */
-    const appState = {
+    const state = {
       records: [],
-      datasetLabel: 'Sample Data (2024–2026)',
       selectedYear: 'ALL',
-      customNicknames: {}, // clusterKey -> user-defined label
-      leafletMap: null,
-      useFallbackSvgMap: false,
+      customNicknames: {},
+      map: null,
+      useSvgFallbackMap: false,
       layers: {
         flights: null,
         drives: null,
@@ -540,18 +1303,1476 @@
         drives: true,
         visits: true
       },
-      analytics: null
+      analytics: null,
+      lastBounds: null
     };
 
     /**
-     * Known Geographic Regions / Hubs for automatic friendly naming
+     * Known Regional & Airport Hubs for immediate human-readable hub names
      */
     const KNOWN_HUBS = [
-      { name: 'Bellevue / Eastside, WA', lat: 47.6337, lng: -122.1605, radiusKm: 18 },
-      { name: 'Seattle, WA', lat: 47.6062, lng: -122.3321, radiusKm: 16 },
+      { name: 'Bellevue Home Hub, WA', lat: 47.6337, lng: -122.1606, radiusKm: 4.5 },
+      { name: 'Downtown Bellevue, WA', lat: 47.6142, lng: -122.1992, radiusKm: 5.5 },
+      { name: 'Bellevue / Eastside, WA', lat: 47.6200, lng: -122.1800, radiusKm: 16 },
+      { name: 'Seattle, WA', lat: 47.6062, lng: -122.3321, radiusKm: 15 },
       { name: 'Sea-Tac Airport (SEA)', lat: 47.4484, lng: -122.3086, radiusKm: 5 },
-      { name: 'Cle Elum / Suncadia, WA', lat: 47.2161, lng: -121.0503, radiusKm: 22 },
-      { name: 'Toronto, ON, Canada', lat: 43.6798, lng: -79.6284, radiusKm: 35 },
-      { name: 'London, United Kingdom', lat: 51.4715, lng: -0.4880, radiusKm: 40 },
-      { name: 'Madrid, Spain', lat: 40.4895, lng: -3.5643, radiusKm: 35 },
-      { name: 'Austin, TX', lat: 30.2045, lng: -97.6665, radius
+      { name: 'Cle Elum / Suncadia, WA', lat: 47.2161, lng: -121.0503, radiusKm: 24 },
+      { name: 'Toronto Pearson / City, ON', lat: 43.6700, lng: -79.3900, radiusKm: 38 },
+      { name: 'London Heathrow / City, UK', lat: 51.5100, lng: -0.1800, radiusKm: 42 },
+      { name: 'Madrid, Spain', lat: 40.4200, lng: -3.7000, radiusKm: 38 },
+      { name: 'Phoenix / Tempe, AZ', lat: 33.4300, lng: -111.9400, radiusKm: 42 },
+      { name: 'Austin, TX', lat: 30.3900, lng: -97.7200, radiusKm: 38 },
+      { name: 'San Luis Obispo, CA', lat: 35.2800, lng: -120.6600, radiusKm: 35 },
+      { name: 'Orange County / Laguna, CA', lat: 33.5000, lng: -117.6600, radiusKm: 45 },
+      { name: 'Los Angeles, CA', lat: 34.0522, lng: -118.2437, radiusKm: 35 },
+      { name: 'San Francisco Bay Area, CA', lat: 37.7749, lng: -122.4194, radiusKm: 45 },
+      { name: 'New York City, NY', lat: 40.7128, lng: -74.0060, radiusKm: 40 },
+      { name: 'Chicago, IL', lat: 41.8781, lng: -87.6298, radiusKm: 40 },
+      { name: 'Denver, CO', lat: 39.7392, lng: -104.9903, radiusKm: 40 },
+      { name: 'Vancouver, BC', lat: 49.2827, lng: -123.1207, radiusKm: 30 },
+      { name: 'Portland, OR', lat: 45.5152, lng: -122.6784, radiusKm: 30 }
+    ];
+
+    /**
+     * Load & Persist Custom Nicknames safely
+     */
+    try {
+      const saved = localStorage.getItem('timeline_wrapped_custom_hubs_v2');
+      if (saved) state.customNicknames = JSON.parse(saved);
+    } catch (_) {}
+
+    function persistNicknames() {
+      try {
+        localStorage.setItem('timeline_wrapped_custom_hubs_v2', JSON.stringify(state.customNicknames));
+      } catch (_) {}
+    }
+
+    /**
+     * Utilities: HTML Escape, Toast, Error Guard, Haversine
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const item = document.createElement('div');
+      item.className = 'toast-msg';
+      item.textContent = message;
+      box.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(8px)';
+        setTimeout(() => item.remove(), 260);
+      }, 3800);
+    }
+
+    function showDiagnosticError(message) {
+      const banner = document.getElementById('error-banner');
+      const text = document.getElementById('error-banner-text');
+      if (banner && text) {
+        text.textContent = message;
+        banner.classList.add('visible');
+      }
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = ((lat2 - lat1) * Math.PI) / 180;
+      const dLon = ((lon2 - lon1) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((lat1 * Math.PI) / 180) *
+          Math.cos((lat2 * Math.PI) / 180) *
+          Math.sin(dLon / 2) *
+          Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    /**
+     * Parse Coordinates from "geo:lat,lng", { latE7, lngE7 }, { latitudeE7, longitudeE7 }, or { lat, lng }
+     */
+    function parseCoords(raw) {
+      if (!raw) return null;
+      if (typeof raw === 'string') {
+        const cleaned = raw.replace(/^geo:/i, '').trim();
+        const parts = cleaned.split(',');
+        if (parts.length >= 2) {
+          const lat = parseFloat(parts[0]);
+          const lng = parseFloat(parts[1]);
+          if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+            return { lat, lng };
+          }
+        }
+        return null;
+      }
+      if (typeof raw === 'object') {
+        if (raw.latLng) return parseCoords(raw.latLng);
+        if (raw.placeLocation) return parseCoords(raw.placeLocation);
+        if (Number.isFinite(Number(raw.latitudeE7)) && Number.isFinite(Number(raw.longitudeE7))) {
+          return { lat: Number(raw.latitudeE7) / 1e7, lng: Number(raw.longitudeE7) / 1e7 };
+        }
+        if (Number.isFinite(Number(raw.latE7)) && Number.isFinite(Number(raw.lngE7))) {
+          return { lat: Number(raw.latE7) / 1e7, lng: Number(raw.lngE7) / 1e7 };
+        }
+        if (Number.isFinite(Number(raw.latitude)) && Number.isFinite(Number(raw.longitude))) {
+          return { lat: Number(raw.latitude), lng: Number(raw.longitude) };
+        }
+        if (Number.isFinite(Number(raw.lat)) && Number.isFinite(Number(raw.lng))) {
+          return { lat: Number(raw.lat), lng: Number(raw.lng) };
+        }
+      }
+      return null;
+    }
+
+    /**
+     * Resolve Human-Readable Hub Name
+     */
+    function getClusterLabel(lat, lng, clusterKey, semanticType) {
+      if (clusterKey && state.customNicknames[clusterKey]) {
+        return state.customNicknames[clusterKey];
+      }
+      let best = null;
+      let bestDist = Infinity;
+      for (let i = 0; i < KNOWN_HUBS.length; i++) {
+        const h = KNOWN_HUBS[i];
+        const d = haversineKm(lat, lng, h.lat, h.lng);
+        if (d <= h.radiusKm && d < bestDist) {
+          bestDist = d;
+          best = h.name;
+        }
+      }
+      if (best) return best;
+
+      const cleanSem =
+        semanticType &&
+        !['unknown', 'searched address', 'inferred home', 'inferred work', 'visited place'].includes(
+          String(semanticType).toLowerCase()
+        )
+          ? semanticType
+          : null;
+
+      return cleanSem
+        ? `${cleanSem} (${lat.toFixed(2)}°, ${lng.toFixed(2)}°)`
+        : `Hub (${lat.toFixed(2)}°, ${lng.toFixed(2)}°)`;
+    }
+
+    /**
+     * Normalize Activity Mode Labels
+     */
+    function normalizeActivityMode(rawType) {
+      const t = String(rawType || '').toLowerCase().replace(/_/g, ' ').trim();
+      if (t.includes('fly')) return 'Flying';
+      if (
+        t.includes('passenger vehicle') ||
+        t.includes('driving') ||
+        t.includes('car') ||
+        t.includes('taxi') ||
+        t.includes('motorcycle')
+      ) {
+        return 'Passenger Vehicle';
+      }
+      if (t.includes('walk') || t.includes('run') || t.includes('hik') || t.includes('foot')) {
+        return 'Walking';
+      }
+      if (
+        t.includes('bus') ||
+        t.includes('subway') ||
+        t.includes('tram') ||
+        t.includes('train') ||
+        t.includes('rail') ||
+        t.includes('ferry') ||
+        t.includes('transit')
+      ) {
+        return 'Bus / Rail / Transit';
+      }
+      if (t.includes('cycl') || t.includes('bik')) {
+        return 'Cycling';
+      }
+      return 'Other';
+    }
+
+    /**
+     * Hardened Google Timeline JSON Parser
+     * Handles:
+     *  - Top-level array of segments (newer on-device Timeline.json)
+     *  - { semanticSegments: [...] }
+     *  - { timelineObjects: [...] }
+     *  - { locations: [...] }
+     * Filters out hierarchyLevel > 0 sub-visits so indoor sub-venues don't double-count dwell hours.
+     */
+    function parseTimelineJson(parsed) {
+      let items = [];
+      if (Array.isArray(parsed)) {
+        items = parsed;
+      } else if (parsed && typeof parsed === 'object') {
+        if (Array.isArray(parsed.semanticSegments)) items = parsed.semanticSegments;
+        else if (Array.isArray(parsed.timelineObjects)) items = parsed.timelineObjects;
+        else if (Array.isArray(parsed.segments)) items = parsed.segments;
+        else if (Array.isArray(parsed.locations)) {
+          return parsed.locations.map((loc) => ({
+            kind: 'raw',
+            startTime: loc.timestamp || (loc.timestampMs ? new Date(Number(loc.timestampMs)).toISOString() : null),
+            endTime: loc.timestamp || (loc.timestampMs ? new Date(Number(loc.timestampMs)).toISOString() : null),
+            coords: parseCoords(loc)
+          }));
+        }
+      }
+
+      const records = [];
+      for (let i = 0; i < items.length; i++) {
+        const entry = items[i];
+        if (!entry || typeof entry !== 'object') continue;
+
+        // Legacy Takeout format: { activitySegment } or { placeVisit }
+        if (entry.activitySegment) {
+          const act = entry.activitySegment;
+          const startTime = act.duration?.startTimestamp || act.startTime;
+          const endTime = act.duration?.endTimestamp || act.endTime || startTime;
+          const startCoords = parseCoords(act.startLocation);
+          const endCoords = parseCoords(act.endLocation);
+          let distMeters = parseFloat(act.distance);
+          if (!Number.isFinite(distMeters) || distMeters <= 0) {
+            distMeters =
+              startCoords && endCoords
+                ? haversineKm(startCoords.lat, startCoords.lng, endCoords.lat, endCoords.lng) * 1000
+                : 0;
+          }
+          records.push({
+            kind: 'activity',
+            startTime,
+            endTime,
+            mode: normalizeActivityMode(act.activityType),
+            distanceMeters: distMeters,
+            startCoords,
+            endCoords
+          });
+          continue;
+        }
+
+        if (entry.placeVisit) {
+          const pv = entry.placeVisit;
+          const startTime = pv.duration?.startTimestamp || pv.startTime;
+          const endTime = pv.duration?.endTimestamp || pv.endTime || startTime;
+          const coords = parseCoords(pv.location);
+          records.push({
+            kind: 'visit',
+            startTime,
+            endTime,
+            coords,
+            hierarchyLevel: Number(pv.hierarchyLevel || 0),
+            semanticType: pv.location?.name || pv.location?.address || 'Visited Place'
+          });
+          continue;
+        }
+
+        // Modern On-Device Export Format: { startTime, endTime, activity | visit | timelinePath }
+        const startTime = entry.startTime;
+        const endTime = entry.endTime || startTime;
+
+        if (entry.activity) {
+          const act = entry.activity;
+          const startCoords = parseCoords(act.start);
+          const endCoords = parseCoords(act.end);
+          let distMeters = parseFloat(act.distanceMeters);
+          if (!Number.isFinite(distMeters) || distMeters <= 0) {
+            distMeters =
+              startCoords && endCoords
+                ? haversineKm(startCoords.lat, startCoords.lng, endCoords.lat, endCoords.lng) * 1000
+                : 0;
+          }
+          const rawType = act.topCandidate?.type || act.activityType || 'unknown';
+          records.push({
+            kind: 'activity',
+            startTime,
+            endTime,
+            mode: normalizeActivityMode(rawType),
+            distanceMeters: distMeters,
+            startCoords,
+            endCoords
+          });
+        } else if (entry.visit) {
+          const vis = entry.visit;
+          const hLevel = parseInt(vis.hierarchyLevel ?? '0', 10);
+          // Skip sub-visits (hierarchyLevel > 0) so indoor venues don't double-count against parent venue
+          if (Number.isFinite(hLevel) && hLevel > 0) continue;
+
+          const topCand = vis.topCandidate || {};
+          const coords = parseCoords(topCand.placeLocation || vis.placeLocation);
+          records.push({
+            kind: 'visit',
+            startTime,
+            endTime,
+            coords,
+            hierarchyLevel: 0,
+            semanticType: topCand.semanticType || 'Visited Place'
+          });
+        } else if (Array.isArray(entry.timelinePath) && entry.timelinePath.length >= 2) {
+          const pts = entry.timelinePath.map((p) => parseCoords(p.point)).filter(Boolean);
+          if (pts.length >= 2) {
+            let pathKm = 0;
+            for (let j = 1; j < pts.length; j++) {
+              pathKm += haversineKm(pts[j - 1].lat, pts[j - 1].lng, pts[j].lat, pts[j].lng);
+            }
+            if (pathKm > 0.1) {
+              records.push({
+                kind: 'path',
+                startTime,
+                endTime,
+                mode: pathKm > 250 ? 'Flying' : pathKm > 8 ? 'Passenger Vehicle' : 'Walking',
+                distanceMeters: pathKm * 1000,
+                startCoords: pts[0],
+                endCoords: pts[pts.length - 1]
+              });
+            }
+          }
+        }
+      }
+
+      return records;
+    }
+
+    /**
+     * Aggregate 100% of Records into Infographic Metrics
+     */
+    function computeAnalytics(records, yearFilter) {
+      const METERS_TO_MILES = 0.000621371;
+      const MILES_TO_KM = 1.609344;
+      const EARTH_MILES = 24901;
+
+      const modes = {
+        'Flying': { miles: 0, hours: 0, count: 0, color: '#8b5cf6', icon: '✈️' },
+        'Passenger Vehicle': { miles: 0, hours: 0, count: 0, color: '#06b6d4', icon: '🚗' },
+        'Walking': { miles: 0, hours: 0, count: 0, color: '#10b981', icon: '🚶' },
+        'Bus / Rail / Transit': { miles: 0, hours: 0, count: 0, color: '#f59e0b', icon: '🚆' },
+        'Cycling': { miles: 0, hours: 0, count: 0, color: '#ec4899', icon: '🚴' },
+        'Other': { miles: 0, hours: 0, count: 0, color: '#64748b', icon: '🧭' }
+      };
+
+      const monthlyMap = {}; // YYYY-MM
+      const heatmap = Array.from({ length: 7 }, () => Array(24).fill(0)); // Row 0 = Mon ... Row 6 = Sun
+      const activeDaysSet = new Set();
+      const clustersMap = new Map();
+      const journeys = [];
+
+      let minTs = Infinity;
+      let maxTs = -Infinity;
+      let matchedCount = 0;
+      let totalStopsCount = 0;
+
+      for (let i = 0; i < records.length; i++) {
+        const rec = records[i];
+        if (!rec.startTime) continue;
+
+        const start = new Date(rec.startTime);
+        if (Number.isNaN(start.getTime())) continue;
+
+        const yr = String(start.getFullYear());
+        if (yearFilter !== 'ALL' && yr !== yearFilter) continue;
+
+        matchedCount++;
+        const end = rec.endTime ? new Date(rec.endTime) : start;
+        const durationHrs = Math.max(0, Math.min(720, (end - start) / 3600000));
+
+        const sMs = start.getTime();
+        const eMs = end.getTime();
+        if (sMs < minTs) minTs = sMs;
+        if (eMs > maxTs) maxTs = eMs;
+
+        activeDaysSet.add(start.toISOString().slice(0, 10));
+
+        if (rec.kind === 'activity' || rec.kind === 'path') {
+          const miles = (Number(rec.distanceMeters) || 0) * METERS_TO_MILES;
+          const mKey = modes[rec.mode] ? rec.mode : 'Other';
+
+          modes[mKey].miles += miles;
+          modes[mKey].hours += durationHrs;
+          modes[mKey].count += 1;
+
+          // Monthly aggregation
+          const ym = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}`;
+          if (!monthlyMap[ym]) {
+            monthlyMap[ym] = {
+              ym,
+              label: start.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }),
+              airMiles: 0,
+              groundMiles: 0,
+              totalMiles: 0
+            };
+          }
+          if (mKey === 'Flying') monthlyMap[ym].airMiles += miles;
+          else monthlyMap[ym].groundMiles += miles;
+          monthlyMap[ym].totalMiles += miles;
+
+          // Circadian 7x24 Heatmap (Mon=0 .. Sun=6)
+          const monSunIdx = (start.getDay() + 6) % 7;
+          const hr = start.getHours();
+          heatmap[monSunIdx][hr] += Math.max(1, Math.min(miles, 60));
+
+          if (miles >= 1) {
+            journeys.push({
+              mode: mKey,
+              miles,
+              durationHrs,
+              dateLabel: start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+              startCoords: rec.startCoords,
+              endCoords: rec.endCoords
+            });
+          }
+        } else if (rec.kind === 'visit' && rec.coords) {
+          totalStopsCount++;
+          // Cluster by ~2 decimal places (~1.1 km radius) so regional hubs consolidate cleanly
+          const latRound = rec.coords.lat.toFixed(2);
+          const lngRound = rec.coords.lng.toFixed(2);
+          const clusterKey = `hub_${latRound}_${lngRound}`;
+
+          if (!clustersMap.has(clusterKey)) {
+            clustersMap.set(clusterKey, {
+              key: clusterKey,
+              lat: rec.coords.lat,
+              lng: rec.coords.lng,
+              visitCount: 0,
+              totalHours: 0,
+              semanticType: rec.semanticType
+            });
+          }
+          const c = clustersMap.get(clusterKey);
+          c.visitCount += 1;
+          c.totalHours += durationHrs;
+          c.lat = (c.lat * (c.visitCount - 1) + rec.coords.lat) / c.visitCount;
+          c.lng = (c.lng * (c.visitCount - 1) + rec.coords.lng) / c.visitCount;
+        }
+      }
+
+      // Finalize Coordinate Clusters
+      const clusters = Array.from(clustersMap.values()).map((c) => ({
+        ...c,
+        label: getClusterLabel(c.lat, c.lng, c.key, c.semanticType)
+      }));
+      clusters.sort((a, b) => b.totalHours - a.totalHours || b.visitCount - a.visitCount);
+
+      // Finalize Journeys
+      journeys.sort((a, b) => b.miles - a.miles);
+
+      // Summary Totals
+      const totalMiles = Object.values(modes).reduce((sum, m) => sum + m.miles, 0);
+      const totalKm = totalMiles * MILES_TO_KM;
+      const airMiles = modes['Flying'].miles;
+      const flightCount = modes['Flying'].count;
+      const groundMiles =
+        modes['Passenger Vehicle'].miles +
+        modes['Walking'].miles +
+        modes['Bus / Rail / Transit'].miles +
+        modes['Cycling'].miles +
+        modes['Other'].miles;
+      const driveCount = modes['Passenger Vehicle'].count;
+      const totalLegs = Object.values(modes).reduce((sum, m) => sum + m.count, 0);
+      const totalHours = Object.values(modes).reduce((sum, m) => sum + m.hours, 0);
+
+      // Top Mode
+      let topMode = 'Passenger Vehicle';
+      let topModeMiles = -1;
+      for (const [k, v] of Object.entries(modes)) {
+        if (v.miles > topModeMiles) {
+          topModeMiles = v.miles;
+          topMode = k;
+        }
+      }
+      const topModeShare = totalMiles > 0 ? Math.round((topModeMiles / totalMiles) * 100) : 0;
+
+      // Monthly Array & Peak Month
+      const monthlyArray = Object.values(monthlyMap).sort((a, b) => a.ym.localeCompare(b.ym));
+      let peakMonth = null;
+      for (let i = 0; i < monthlyArray.length; i++) {
+        if (!peakMonth || monthlyArray[i].totalMiles > peakMonth.totalMiles) {
+          peakMonth = monthlyArray[i];
+        }
+      }
+
+      // Circadian Peak Window & Weekday vs Weekend Split
+      let peakHour = 9;
+      let peakHourScore = -1;
+      let weekdayScore = 0;
+      let weekendScore = 0;
+      for (let h = 0; h < 24; h++) {
+        let colSum = 0;
+        for (let d = 0; d < 7; d++) {
+          const val = heatmap[d][h];
+          colSum += val;
+          if (d >= 5) weekendScore += val;
+          else weekdayScore += val;
+        }
+        if (colSum > peakHourScore) {
+          peakHourScore = colSum;
+          peakHour = h;
+        }
+      }
+      const fmtHour = (h) => `${h % 12 === 0 ? 12 : h % 12}:00 ${h >= 12 ? 'PM' : 'AM'}`;
+      const heatSum = weekdayScore + weekendScore || 1;
+      const weekdayPct = Math.round((weekdayScore / heatSum) * 100);
+
+      // Date Range String
+      const dateRangeStr =
+        minTs < Infinity
+          ? `${new Date(minTs).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} – ${new Date(
+              maxTs
+            ).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}`
+          : 'No Dates';
+
+      // Persona
+      const airShare = totalMiles > 0 ? airMiles / totalMiles : 0;
+      let personaTitle = 'Transatlantic & Mountain Explorer';
+      let personaDesc = 'Long-haul international & domestic flights paired with scenic highway escapes.';
+      if (airShare < 0.35 && groundMiles > 1500) {
+        personaTitle = 'Pacific Northwest Highway Navigator';
+        personaDesc = 'Strong regional road-trip mileage linking home routines with mountain and city destinations.';
+      } else if (airShare >= 0.65) {
+        personaTitle = 'Global Jetsetter & Frequent Flyer';
+        personaDesc = `${Math.round(airShare * 100)}% of your total distance was covered in the air across major hubs.`;
+      }
+
+      return {
+        matchedCount,
+        totalStopsCount,
+        dateRangeStr,
+        activeDaysCount: activeDaysSet.size,
+        earthCircuits: totalMiles / EARTH_MILES,
+        totalMiles,
+        totalKm,
+        airMiles,
+        flightCount,
+        groundMiles,
+        driveCount,
+        totalLegs,
+        totalHours,
+        topMode,
+        topModeShare,
+        personaTitle,
+        personaDesc,
+        modes,
+        monthlyArray,
+        peakMonth,
+        heatmap,
+        peakWindowStr: `${fmtHour(peakHour)} – ${fmtHour((peakHour + 2) % 24)}`,
+        weekdaySplitStr: `${weekdayPct}% Weekday / ${100 - weekdayPct}% Weekend`,
+        clusters,
+        journeys
+      };
+    }
+
+    /**
+     * Master Dashboard Renderer (Wrapped in Try/Catch Error Guard)
+     */
+    function renderDashboard() {
+      try {
+        const stats = computeAnalytics(state.records, state.selectedYear);
+        state.analytics = stats;
+
+        // Top Status Pill
+        document.getElementById('status-pill-text').textContent = `${stats.matchedCount.toLocaleString()} segments (${stats.dateRangeStr})`;
+
+        // Row 1: Hero Banner & Narrative
+        document.getElementById('hero-date-range').textContent = stats.dateRangeStr;
+        document.getElementById('hero-active-days').textContent = `${stats.activeDaysCount.toLocaleString()} Active Days`;
+        document.getElementById('hero-earth-circuits').textContent = `${stats.earthCircuits.toFixed(2)}× Around Earth`;
+
+        const headlinePrefix = state.selectedYear === 'ALL' ? 'Your Timeline' : `Your ${state.selectedYear}`;
+        document.getElementById('hero-headline').textContent = `${headlinePrefix} in Motion`;
+
+        const top3Names = stats.clusters
+          .slice(0, 3)
+          .map((c) => c.label.split(',')[0])
+          .join(', ');
+        document.getElementById('hero-narrative').textContent = top3Names
+          ? `Anchored around ${top3Names}, spanning ${stats.clusters.length.toLocaleString()} distinct geographic hubs and ${stats.totalStopsCount.toLocaleString()} recorded stops.`
+          : 'A visual summary of every flight, drive, walk, and visited hub in your Google Timeline.';
+
+        document.getElementById('persona-title').textContent = stats.personaTitle;
+        document.getElementById('persona-desc').textContent = stats.personaDesc;
+
+        // 6 Hero KPI Tiles
+        document.getElementById('kpi-total-mi').textContent = `${Math.round(stats.totalMiles).toLocaleString()} mi`;
+        document.getElementById('kpi-total-km').textContent = `${Math.round(stats.totalKm).toLocaleString()} km logged`;
+
+        document.getElementById('kpi-air-mi').textContent = `${Math.round(stats.airMiles).toLocaleString()} mi`;
+        document.getElementById('kpi-flight-count').textContent = `${stats.flightCount.toLocaleString()} flights taken`;
+
+        document.getElementById('kpi-ground-mi').textContent = `${Math.round(stats.groundMiles).toLocaleString()} mi`;
+        document.getElementById('kpi-drive-count').textContent = `${stats.driveCount.toLocaleString()} driving legs`;
+
+        document.getElementById('kpi-transit-hrs').textContent = `${Math.round(stats.totalHours).toLocaleString()} hrs`;
+        document.getElementById('kpi-transit-days').textContent = `${(stats.totalHours / 24).toFixed(1)} full days in motion`;
+
+        document.getElementById('kpi-top-mode').textContent = stats.topMode === 'Passenger Vehicle' ? 'Driving' : stats.topMode;
+        document.getElementById('kpi-top-mode-share').textContent = `${stats.topModeShare}% of total distance`;
+
+        document.getElementById('kpi-hub-count').textContent = `${stats.clusters.length.toLocaleString()} hubs`;
+        document.getElementById('kpi-stop-count').textContent = `${stats.totalStopsCount.toLocaleString()} recorded stops`;
+
+        // Render All Sub-Panels
+        renderTopDestinations(stats.clusters);
+        renderModeDonutAndBars(stats.modes, stats.totalMiles, stats.totalLegs, stats.totalHours);
+        renderMonthlyMileageChart(stats.monthlyArray, stats.peakMonth);
+        renderCircadianHeatmap(stats.heatmap, stats.peakWindowStr, stats.weekdaySplitStr);
+        renderLongestJourneys(stats.journeys);
+        renderMap(stats.clusters, stats.journeys);
+      } catch (err) {
+        console.error('Dashboard render error:', err);
+        showDiagnosticError(`Render diagnostic: ${err.message}`);
+      }
+    }
+
+    /**
+     * Render Row 2 Right: Top Destinations List with Inline Rename & Click-to-Fly
+     */
+    function renderTopDestinations(clusters) {
+      const listEl = document.getElementById('destinations-list');
+      document.getElementById('unique-clusters-count').textContent = `${clusters.length.toLocaleString()} hubs`;
+
+      if (!clusters.length) {
+        listEl.innerHTML = `<div style="padding:14px;border-radius:12px;background:#0b101a;color:#94a3b8;font-size:12px;">No destination visits detected in this timeframe.</div>`;
+        return;
+      }
+
+      const topClusters = clusters.slice(0, 15);
+      const maxHrs = topClusters[0].totalHours || 1;
+
+      listEl.innerHTML = topClusters
+        .map((c, idx) => {
+          const pct = Math.max(8, Math.round((c.totalHours / maxHrs) * 100));
+          const dwellStr = c.totalHours >= 24 ? `${(c.totalHours / 24).toFixed(1)} days` : `${Math.max(1, Math.round(c.totalHours))} hrs`;
+          const rankClass = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : '';
+
+          return `
+            <div class="dest-item">
+              <div class="dest-top">
+                <div class="dest-left">
+                  <span class="rank-badge ${rankClass}">${idx + 1}</span>
+                  <button type="button" class="dest-name-btn" onclick="flyToHub(${c.lat}, ${c.lng})" title="Zoom map to ${escapeHtml(c.label)}">
+                    ${escapeHtml(c.label)}
+                  </button>
+                </div>
+                <button type="button" class="edit-btn no-print" onclick="openInlineRename('${escapeHtml(c.key)}', '${escapeHtml(c.label)}')" title="Rename hub">
+                  ✎
+                </button>
+              </div>
+              <div class="dest-meta">
+                <span>${c.visitCount.toLocaleString()} visits • ${c.lat.toFixed(2)}°, ${c.lng.toFixed(2)}°</span>
+                <strong style="color:#6ee7b7;">${dwellStr}</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Non-blocking Inline Hub Rename Input
+     */
+    window.openInlineRename = function (clusterKey, currentLabel) {
+      const listEl = document.getElementById('destinations-list');
+      const prev = document.getElementById('inline-rename-panel');
+      if (prev) prev.remove();
+
+      const panel = document.createElement('div');
+      panel.id = 'inline-rename-panel';
+      panel.style.cssText =
+        'padding:12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.5);display:flex;flex-direction:column;gap:8px;';
+      panel.innerHTML = `
+        <div style="font-size:11px;font-weight:700;color:#6ee7b7;">Rename Destination Hub:</div>
+        <div style="display:flex;gap:6px;">
+          <input id="inline-rename-input" type="text" value="${escapeHtml(currentLabel)}" style="flex:1;padding:6px 10px;border-radius:8px;background:#080c14;border:1px solid #334155;color:#ffffff;font-size:12px;outline:none;" />
+          <button type="button" id="inline-rename-save" class="btn btn-primary" style="padding:6px 10px;">Save</button>
+          <button type="button" id="inline-rename-cancel" class="btn btn-secondary" style="padding:6px 8px;">✕</button>
+        </div>
+      `;
+      listEl.prepend(panel);
+
+      const input = document.getElementById('inline-rename-input');
+      input.focus();
+      input.select();
+
+      const save = () => {
+        const val = input.value.trim();
+        if (val) {
+          state.customNicknames[clusterKey] = val;
+          persistNicknames();
+          renderDashboard();
+          showToast(`Renamed hub to "${val}"`);
+        } else {
+          panel.remove();
+        }
+      };
+
+      document.getElementById('inline-rename-save').onclick = save;
+      document.getElementById('inline-rename-cancel').onclick = () => panel.remove();
+      input.onkeydown = (e) => {
+        if (e.key === 'Enter') save();
+        if (e.key === 'Escape') panel.remove();
+      };
+    };
+
+    /**
+     * Render Row 3 Left: Inline SVG Donut Chart + Mode Legend Bars
+     */
+    function renderModeDonutAndBars(modes, totalMiles, totalLegs, totalHours) {
+      const donutBox = document.getElementById('mode-donut-box');
+      const legendList = document.getElementById('mode-legend-list');
+
+      document.getElementById('mode-total-legs').textContent = `Total Activity Legs: ${totalLegs.toLocaleString()}`;
+      const avgSpeed = totalHours > 0 ? Math.round(totalMiles / totalHours) : 0;
+      document.getElementById('mode-avg-speed').textContent = `Avg Transit Pace: ${avgSpeed} mph`;
+
+      const entries = Object.entries(modes)
+        .map(([name, info]) => ({ name, ...info }))
+        .filter((d) => d.miles > 0 || d.count > 0)
+        .sort((a, b) => b.miles - a.miles);
+
+      const safeTotal = totalMiles > 0 ? totalMiles : 1;
+      const size = 200;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = 72;
+      const circ = 2 * Math.PI * r;
+      let acc = 0;
+
+      const arcsSvg = entries
+        .filter((e) => e.miles > 0)
+        .map((e) => {
+          const share = e.miles / safeTotal;
+          const dash = `${Math.max(2, share * circ - 2.5)} ${circ}`;
+          const rot = acc * 360 - 90;
+          acc += share;
+          return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${e.color}" stroke-width="22" stroke-dasharray="${dash}" transform="rotate(${rot} ${cx} ${cy})" stroke-linecap="round" />`;
+        })
+        .join('');
+
+      donutBox.innerHTML = `
+        <svg width="200" height="200" viewBox="0 0 ${size} ${size}">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="22" />
+          ${arcsSvg}
+          <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">
+            ${Math.round(totalMiles).toLocaleString()}
+          </text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">
+            total miles
+          </text>
+        </svg>
+      `;
+
+      legendList.innerHTML = entries
+        .slice(0, 5)
+        .map((e) => {
+          const pct = totalMiles > 0 ? Math.round((e.miles / totalMiles) * 100) : 0;
+          return `
+            <div>
+              <div class="mode-row-top">
+                <span style="font-weight:600;color:#f1f5f9;">${e.icon} ${e.name} <span style="color:#64748b;font-weight:400;">(${Math.round(e.hours)}h)</span></span>
+                <span style="font-weight:700;color:#ffffff;">${Math.round(e.miles).toLocaleString()} mi <span style="color:#94a3b8;font-weight:400;">(${pct}%)</span></span>
+              </div>
+              <div class="progress-track">
+                <div style="height:100%;border-radius:999px;width:${Math.max(3, pct)}%;background:${e.color};"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Render Row 3 Right: Inline SVG Stacked Bar Chart (viewBox="0 0 640 240")
+     */
+    function renderMonthlyMileageChart(monthlyArray, peakMonth) {
+      const box = document.getElementById('monthly-chart-box');
+      const peakBadge = document.getElementById('peak-month-badge');
+      const avgEl = document.getElementById('monthly-avg-miles');
+      const countEl = document.getElementById('monthly-count-label');
+
+      if (!monthlyArray.length) {
+        box.innerHTML = `<div style="height:240px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">No monthly distance records in this timeframe.</div>`;
+        peakBadge.textContent = 'Peak: —';
+        avgEl.textContent = 'Monthly Average: 0 mi';
+        countEl.textContent = 'Months Tracked: 0';
+        return;
+      }
+
+      peakBadge.textContent = peakMonth
+        ? `Peak: ${peakMonth.label} (${Math.round(peakMonth.totalMiles).toLocaleString()} mi)`
+        : 'Peak: —';
+
+      const totalSum = monthlyArray.reduce((s, m) => s + m.totalMiles, 0);
+      avgEl.textContent = `Monthly Average: ${Math.round(totalSum / monthlyArray.length).toLocaleString()} mi`;
+      countEl.textContent = `Months Tracked: ${monthlyArray.length}`;
+
+      const slice = monthlyArray.slice(-18);
+      const vbW = 640;
+      const vbH = 240;
+      const padL = 46;
+      const padR = 14;
+      const padT = 18;
+      const padB = 34;
+      const plotW = vbW - padL - padR;
+      const plotH = vbH - padT - padB;
+
+      const maxMiles = Math.max(...slice.map((d) => d.totalMiles), 100);
+      const slotW = plotW / slice.length;
+      const barW = Math.min(24, Math.max(10, slotW * 0.6));
+
+      const gridSvg = [0, 0.25, 0.5, 0.75, 1]
+        .map((ratio) => {
+          const y = padT + plotH - ratio * plotH;
+          const v = Math.round(ratio * maxMiles);
+          const lbl = v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${vbW - padR}" y2="${y}" stroke="#1e293b" stroke-dasharray="3,3" />
+            <text x="${padL - 7}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10" font-family="Inter, sans-serif">${lbl}</text>
+          `;
+        })
+        .join('');
+
+      const barsSvg = slice
+        .map((d, idx) => {
+          const x = padL + idx * slotW + (slotW - barW) / 2;
+          const gH = (d.groundMiles / maxMiles) * plotH;
+          const aH = (d.airMiles / maxMiles) * plotH;
+          const yG = padT + plotH - gH;
+          const yA = yG - aH;
+
+          return `
+            <g>
+              <title>${d.label}: ${Math.round(d.totalMiles).toLocaleString()} mi (Air: ${Math.round(
+            d.airMiles
+          ).toLocaleString()} mi | Ground: ${Math.round(d.groundMiles).toLocaleString()} mi)</title>
+              ${gH > 0 ? `<rect x="${x}" y="${yG}" width="${barW}" height="${Math.max(2, gH)}" rx="3" fill="#10b981" />` : ''}
+              ${aH > 0 ? `<rect x="${x}" y="${yA}" width="${barW}" height="${Math.max(2, aH)}" rx="3" fill="#8b5cf6" />` : ''}
+              <text x="${x + barW / 2}" y="${vbH - 10}" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">
+                ${d.label}
+              </text>
+            </g>
+          `;
+        })
+        .join('');
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${vbW} ${vbH}" width="100%" height="245" preserveAspectRatio="xMidYMid meet">
+          ${gridSvg}
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    /**
+     * Render Row 4 Left: Inline SVG 7x24 Circadian Heatmap (viewBox="0 0 560 220")
+     */
+    function renderCircadianHeatmap(grid, peakWindowStr, weekdaySplitStr) {
+      const box = document.getElementById('heatmap-chart-box');
+      document.getElementById('circadian-peak-window').textContent = `Most active window: ${peakWindowStr}`;
+      document.getElementById('circadian-split').textContent = `Weekday vs. Weekend split: ${weekdaySplitStr}`;
+
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      let maxVal = 0;
+      for (let d = 0; d < 7; d++) {
+        for (let h = 0; h < 24; h++) {
+          if (grid[d][h] > maxVal) maxVal = grid[d][h];
+        }
+      }
+      if (maxVal === 0) maxVal = 1;
+
+      const vbW = 560;
+      const vbH = 220;
+      const padL = 38;
+      const padT = 8;
+      const cellW = 18.5;
+      const cellH = 22;
+      const gap = 3;
+
+      let cellsSvg = '';
+      for (let d = 0; d < 7; d++) {
+        const y = padT + d * (cellH + gap);
+        cellsSvg += `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">${days[d]}</text>`;
+
+        for (let h = 0; h < 24; h++) {
+          const x = padL + h * (cellW + gap);
+          const ratio = grid[d][h] / maxVal;
+          let fill = '#1e293b';
+          if (ratio > 0.72) fill = '#10b981';
+          else if (ratio > 0.42) fill = '#059669';
+          else if (ratio > 0.16) fill = '#065f46';
+          else if (ratio > 0.01) fill = '#064e3b';
+
+          const hrText = `${h % 12 === 0 ? 12 : h % 12}${h >= 12 ? 'pm' : 'am'}`;
+          cellsSvg += `
+            <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="4" fill="${fill}">
+              <title>${days[d]} ${hrText}: Activity Intensity ${Math.round(ratio * 100)}%</title>
+            </rect>
+          `;
+        }
+      }
+
+      let xAxisSvg = '';
+      for (let h = 0; h < 24; h += 3) {
+        const x = padL + h * (cellW + gap) + cellW / 2;
+        const lbl = h === 0 ? '12a' : h < 12 ? `${h}a` : h === 12 ? '12p' : `${h - 12}p`;
+        xAxisSvg += `<text x="${x}" y="${vbH - 6}" text-anchor="middle" fill="#64748b" font-size="10" font-family="Inter, sans-serif">${lbl}</text>`;
+      }
+
+      box.innerHTML = `
+        <svg viewBox="0 0 ${vbW} ${vbH}" width="100%" height="235" preserveAspectRatio="xMidYMid meet">
+          ${cellsSvg}
+          ${xAxisSvg}
+        </svg>
+      `;
+    }
+
+    /**
+     * Render Row 4 Right: Top 6 Longest Single Journeys
+     */
+    function renderLongestJourneys(journeys) {
+      const listEl = document.getElementById('longest-journeys-list');
+      const top6 = journeys.slice(0, 6);
+
+      if (!top6.length) {
+        listEl.innerHTML = `<div style="padding:14px;border-radius:12px;background:#0b101a;color:#94a3b8;font-size:12px;">No multi-mile travel legs recorded in this timeframe.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = top6
+        .map((j) => {
+          const isFlight = j.mode === 'Flying';
+          const badgeCls = isFlight ? 'flight' : 'ground';
+          const icon = isFlight ? '✈️' : j.mode === 'Passenger Vehicle' ? '🚗' : '🚆';
+
+          const startName = j.startCoords
+            ? getClusterLabel(j.startCoords.lat, j.startCoords.lng).split(',')[0]
+            : 'Origin';
+          const endName = j.endCoords
+            ? getClusterLabel(j.endCoords.lat, j.endCoords.lng).split(',')[0]
+            : 'Destination';
+          const title = startName !== endName ? `${startName} → ${endName}` : `${j.mode} Trip`;
+
+          return `
+            <div class="journey-row">
+              <div style="min-width:0;flex:1;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                  <span class="journey-badge ${badgeCls}">${icon} ${escapeHtml(j.mode)}</span>
+                  <span style="font-size:11px;color:#94a3b8;">${j.dateLabel}</span>
+                </div>
+                <div style="font-size:13px;font-weight:600;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  ${escapeHtml(title)}
+                </div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#10b981;">
+                  ${Math.round(j.miles).toLocaleString()} mi
+                </div>
+                <div style="font-size:11px;color:#94a3b8;">${j.durationHrs.toFixed(1)} hrs</div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Render Row 2 Left: Keyless Dark-Mode OpenStreetMap via Leaflet + Offline SVG Fallback
+     */
+    function renderMap(clusters, journeys) {
+      const leafletEl = document.getElementById('map');
+      const fallbackEl = document.getElementById('svg-map-fallback');
+      const subEl = document.getElementById('map-subtitle');
+
+      if (typeof window.L === 'undefined' || state.useSvgFallbackMap) {
+        state.useSvgFallbackMap = true;
+        leafletEl.style.display = 'none';
+        fallbackEl.style.display = 'block';
+        subEl.textContent = 'Offline Vector World Map • Glowing hubs sized by dwell hours';
+        renderOfflineSvgMap(clusters, journeys);
+        return;
+      }
+
+      try {
+        leafletEl.style.display = 'block';
+        fallbackEl.style.display = 'none';
+        subEl.textContent = 'Dark-mode OpenStreetMap • Glowing hubs sized by dwell hours';
+
+        if (!state.map) {
+          state.map = L.map('map', {
+            zoomControl: true,
+            worldCopyJump: true
+          }).setView([39.5, -98.0], 3);
+
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '&copy; OpenStreetMap contributors',
+            className: 'dark-osm-tiles'
+          }).addTo(state.map);
+
+          state.layers.flights = L.layerGroup().addTo(state.map);
+          state.layers.drives = L.layerGroup().addTo(state.map);
+          state.layers.visits = L.layerGroup().addTo(state.map);
+
+          // ResizeObserver ensures Leaflet tiles always fill 100% x 460px
+          if (typeof ResizeObserver !== 'undefined') {
+            const wrapper = document.getElementById('map-wrapper');
+            const ro = new ResizeObserver(() => {
+              if (state.map) state.map.invalidateSize();
+            });
+            ro.observe(wrapper);
+          }
+        }
+
+        state.layers.flights.clearLayers();
+        state.layers.drives.clearLayers();
+        state.layers.visits.clearLayers();
+
+        // Cap polylines for smooth 60fps performance on 8MB+ files:
+        // All flights + Top 250 longest ground drives
+        const allFlights = journeys.filter((j) => j.mode === 'Flying' && j.startCoords && j.endCoords);
+        const topDrives = journeys
+          .filter((j) => j.mode !== 'Flying' && j.startCoords && j.endCoords && j.miles > 3)
+          .slice(0, 250);
+
+        for (let i = 0; i < allFlights.length; i++) {
+          const f = allFlights[i];
+          const line = L.polyline(
+            [
+              [f.startCoords.lat, f.startCoords.lng],
+              [f.endCoords.lat, f.endCoords.lng]
+            ],
+            { color: '#8b5cf6', weight: 2.3, opacity: 0.72, dashArray: '6, 6' }
+          );
+          line.bindPopup(
+            `<div style="font-size:12px;"><strong>✈️ Flight</strong> • ${Math.round(f.miles).toLocaleString()} mi<br/><span style="color:#94a3b8;">${f.dateLabel}</span></div>`
+          );
+          line.addTo(state.layers.flights);
+        }
+
+        for (let i = 0; i < topDrives.length; i++) {
+          const d = topDrives[i];
+          const line = L.polyline(
+            [
+              [d.startCoords.lat, d.startCoords.lng],
+              [d.endCoords.lat, d.endCoords.lng]
+            ],
+            { color: '#06b6d4', weight: 1.8, opacity: 0.6 }
+          );
+          line.bindPopup(
+            `<div style="font-size:12px;"><strong>🚗 ${escapeHtml(d.mode)}</strong> • ${Math.round(d.miles).toLocaleString()} mi<br/><span style="color:#94a3b8;">${d.dateLabel}</span></div>`
+          );
+          line.addTo(state.layers.drives);
+        }
+
+        // Top 60 Visit Hubs
+        const topHubs = clusters.slice(0, 60);
+        const maxHrs = topHubs[0]?.totalHours || 1;
+        const bounds = [];
+
+        for (let i = 0; i < topHubs.length; i++) {
+          const c = topHubs[i];
+          bounds.push([c.lat, c.lng]);
+          const radius = Math.max(6, Math.min(24, 6 + Math.sqrt(c.totalHours / maxHrs) * 18));
+          const fill = i === 0 ? '#10b981' : i < 4 ? '#06b6d4' : '#8b5cf6';
+
+          const marker = L.circleMarker([c.lat, c.lng], {
+            radius,
+            fillColor: fill,
+            color: '#ffffff',
+            weight: 1.5,
+            opacity: 0.95,
+            fillOpacity: 0.82
+          });
+
+          const stayText = c.totalHours >= 24 ? `${(c.totalHours / 24).toFixed(1)} days` : `${Math.max(1, Math.round(c.totalHours))} hrs`;
+          marker.bindPopup(`
+            <div style="min-width:155px;">
+              <div style="font-weight:700;font-size:13px;color:#ffffff;margin-bottom:4px;">${escapeHtml(c.label)}</div>
+              <div style="font-size:11px;color:#94a3b8;">Dwell Time: <strong style="color:#10b981;">${stayText}</strong></div>
+              <div style="font-size:11px;color:#94a3b8;">Stops: <strong style="color:#ffffff;">${c.visitCount.toLocaleString()}</strong></div>
+            </div>
+          `);
+          marker.addTo(state.layers.visits);
+        }
+
+        state.lastBounds = bounds;
+
+        ['flights', 'drives', 'visits'].forEach((key) => {
+          const grp = state.layers[key];
+          if (state.layerVisibility[key]) {
+            if (!state.map.hasLayer(grp)) grp.addTo(state.map);
+          } else if (state.map.hasLayer(grp)) {
+            state.map.removeLayer(grp);
+          }
+        });
+
+        setTimeout(() => {
+          if (state.map) {
+            state.map.invalidateSize();
+            if (bounds.length > 0) {
+              state.map.fitBounds(bounds, { padding: [45, 45], maxZoom: 9 });
+            }
+          }
+        }, 120);
+      } catch (err) {
+        console.warn('Leaflet map fallback:', err);
+        state.useSvgFallbackMap = true;
+        renderMap(clusters, journeys);
+      }
+    }
+
+    /**
+     * Built-in Offline SVG World/Regional Route Map Fallback
+     */
+    function renderOfflineSvgMap(clusters, journeys) {
+      const el = document.getElementById('svg-map-fallback');
+      const w = 920;
+      const h = 460;
+      const project = (lat, lng) => ({
+        x: ((lng + 180) / 360) * w,
+        y: ((90 - lat) / 180) * h
+      });
+
+      let grid = '';
+      for (let lon = -150; lon <= 150; lon += 30) {
+        const x = ((lon + 180) / 360) * w;
+        grid += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#1e293b" stroke-width="0.8" />`;
+      }
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const y = ((90 - lat) / 180) * h;
+        grid += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#1e293b" stroke-width="0.8" />`;
+      }
+
+      const arcs = journeys
+        .filter((j) => j.startCoords && j.endCoords && j.miles > 15)
+        .slice(0, 120)
+        .map((j) => {
+          const isFlight = j.mode === 'Flying';
+          if (isFlight && !state.layerVisibility.flights) return '';
+          if (!isFlight && !state.layerVisibility.drives) return '';
+          const p1 = project(j.startCoords.lat, j.startCoords.lng);
+          const p2 = project(j.endCoords.lat, j.endCoords.lng);
+          const cx = (p1.x + p2.x) / 2;
+          const cy = Math.min(p1.y, p2.y) - Math.abs(p2.x - p1.x) * 0.14;
+          return `<path d="M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}" fill="none" stroke="${
+            isFlight ? '#8b5cf6' : '#06b6d4'
+          }" stroke-width="${isFlight ? 1.8 : 1.4}" stroke-dasharray="${isFlight ? '5,4' : 'none'}" opacity="0.78" />`;
+        })
+        .join('');
+
+      const hubs = state.layerVisibility.visits
+        ? clusters
+            .slice(0, 45)
+            .map((c, idx) => {
+              const p = project(c.lat, c.lng);
+              const r = idx === 0 ? 7.5 : idx < 4 ? 5.5 : 4;
+              const col = idx === 0 ? '#10b981' : '#06b6d4';
+              return `
+                <g>
+                  <title>${escapeHtml(c.label)} (${c.visitCount} stops)</title>
+                  <circle cx="${p.x}" cy="${p.y}" r="${r + 4}" fill="${col}" opacity="0.24" />
+                  <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="1.2" />
+                </g>
+              `;
+            })
+            .join('')
+        : '';
+
+      el.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="460" style="background:#0b0f17;">
+          ${grid}
+          ${arcs}
+          ${hubs}
+        </svg>
+      `;
+    }
+
+    /**
+     * Map Navigation Helpers
+     */
+    window.flyToHub = function (lat, lng) {
+      if (state.map && !state.useSvgFallbackMap) {
+        state.map.flyTo([lat, lng], 11, { duration: 1.0 });
+      }
+    };
+
+    /**
+     * Load Normalized Records & Populate Year Dropdown
+     */
+    function activateDataset(records) {
+      state.records = records;
+
+      const years = new Set(['2026', '2025', '2024']);
+      for (let i = 0; i < records.length; i++) {
+        const st = records[i].startTime;
+        if (st) {
+          const y = new Date(st).getFullYear();
+          if (Number.isFinite(y) && y > 2005 && y < 2040) {
+            years.add(String(y));
+          }
+        }
+      }
+
+      const sortedYears = Array.from(years).sort((a, b) => b.localeCompare(a));
+      const select = document.getElementById('year-select');
+      select.innerHTML = `<option value="ALL">All Dates (${records.length.toLocaleString()})</option>`;
+      sortedYears.forEach((y) => {
+        select.innerHTML += `<option value="${y}">${y}</option>`;
+      });
+
+      state.selectedYear = 'ALL';
+      select.value = 'ALL';
+      renderDashboard();
+    }
+
+    /**
+     * Realistic Multi-Year Sample Dataset (Dec 2024 – Dec 2026)
+     */
+    function buildSampleTimelineJson() {
+      const raw = [];
+      const addVisit = (s, e, lat, lng, sem = 'Unknown') => {
+        raw.push({
+          startTime: s,
+          endTime: e,
+          visit: {
+            hierarchyLevel: '0',
+            probability: '0.92',
+            topCandidate: {
+              probability: '0.84',
+              semanticType: sem,
+              placeLocation: `geo:${lat},${lng}`
+            }
+          }
+        });
+      };
+
+      const addActivity = (s, e, type, miles, sLat, sLng, eLat, eLng) => {
+        raw.push({
+          startTime: s,
+          endTime: e,
+          activity: {
+            probability: '0.95',
+            distanceMeters: String((miles / 0.000621371).toFixed(6)),
+            start: `geo:${sLat},${sLng}`,
+            end: `geo:${eLat},${eLng}`,
+            topCandidate: {
+              type,
+              probability: '0.93'
+            }
+          }
+        });
+      };
+
+      // Recurring Bellevue Home, Downtown Bellevue, Seattle & Cle Elum/Suncadia trips (Dec 2024 – Dec 2026)
+      const startEpoch = new Date('2024-12-01T00:00:00-08:00').getTime();
+      for (let d = 0; d < 740; d += 2) {
+        const cur = new Date(startEpoch + d * 86400000);
+        const day = cur.toISOString().slice(0, 10);
+        const dow = cur.getDay();
+
+        addVisit(`${day}T00:00:00-08:00`, `${day}T07:45:00-08:00`, 47.633702, -122.160572);
+
+        if (dow >= 1 && dow <= 5) {
+          addActivity(`${day}T08:05:00-08:00`, `${day}T08:25:00-08:00`, 'in passenger vehicle', 4.8, 47.6337, -122.1606, 47.6142, -122.1992);
+          addVisit(`${day}T08:25:00-08:00`, `${day}T17:15:00-08:00`, 47.6142, -122.1992);
+          addActivity(`${day}T12:15:00-08:00`, `${day}T12:45:00-08:00`, 'walking', 1.3, 47.6142, -122.1992, 47.618, -122.203);
+          addActivity(`${day}T17:15:00-08:00`, `${day}T17:40:00-08:00`, 'in passenger vehicle', 4.8, 47.6142, -122.1992, 47.6337, -122.1606);
+        } else if (d % 10 === 0) {
+          addActivity(`${day}T09:30:00-08:00`, `${day}T11:05:00-08:00`, 'in passenger vehicle', 84.5, 47.6337, -122.1606, 47.2161, -121.0503);
+          addVisit(`${day}T11:05:00-08:00`, `${day}T21:30:00-08:00`, 47.2161, -121.0503);
+          addActivity(`${day}T14:30:00-08:00`, `${day}T16:00:00-08:00`, 'walking', 2.8, 47.2161, -121.0503, 47.221, -121.044);
+        } else {
+          addActivity(`${day}T11:00:00-08:00`, `${day}T11:30:00-08:00`, 'in passenger vehicle', 11.4, 47.6337, -122.1606, 47.6062, -122.3321);
+          addVisit(`${day}T11:30:00-08:00`, `${day}T15:30:00-08:00`, 47.6062, -122.3321);
+          addActivity(`${day}T15:30:00-08:00`, `${day}T16:00:00-08:00`, 'in passenger vehicle', 11.4, 47.6062, -122.3321, 47.6337, -122.1606);
+        }
+      }
+
+      // Dec 2024 Phoenix
+      addActivity('2024-12-20T09:00:00-08:00', '2024-12-20T12:00:00-07:00', 'flying', 1107, 47.4484, -122.3086, 33.43, -111.94);
+      addVisit('2024-12-20T13:00:00-07:00', '2024-12-27T13:00:00-07:00', 33.43, -111.94);
+      addActivity('2024-12-27T15:30:00-07:00', '2024-12-27T18:30:00-08:00', 'flying', 1107, 33.43, -111.94, 47.4484, -122.3086);
+
+      // Jan 2025 Austin
+      addActivity('2025-01-17T07:30:00-08:00', '2025-01-17T13:20:00-06:00', 'flying', 1770, 47.4484, -122.3086, 30.39, -97.72);
+      addVisit('2025-01-17T14:30:00-06:00', '2025-01-21T15:00:00-06:00', 30.39, -97.72);
+      addActivity('2025-01-21T17:00:00-06:00', '2025-01-21T19:30:00-08:00', 'flying', 1770, 30.39, -97.72, 47.4484, -122.3086);
+
+      // Feb 2025 California Coast (San Luis Obispo -> Orange County)
+      addActivity('2025-02-14T09:00:00-08:00', '2025-02-14T11:25:00-08:00', 'flying', 887, 47.4484, -122.3086, 35.28, -120.66);
+      addVisit('2025-02-14T12:00:00-08:00', '2025-02-17T10:00:00-08:00', 35.28, -120.66);
+      addActivity('2025-02-17T10:15:00-08:00', '2025-02-17T14:00:00-08:00', 'in passenger vehicle', 214, 35.28, -120.66, 33.50, -117.66);
+      addVisit('2025-02-17T14:00:00-08:00', '2025-02-19T16:00:00-08:00', 33.50, -117.66);
+      addActivity('2025-02-19T18:00:00-08:00', '2025-02-19T20:50:00-08:00', 'flying', 976, 33.50, -117.66, 47.4484, -122.3086);
+
+      // May 2025 Transatlantic London & Madrid
+      addActivity('2025-05-03T18:40:00-07:00', '2025-05-04T12:15:00+01:00', 'flying', 4786, 47.4484, -122.3086, 51.51, -0.18);
+      addVisit('2025-05-04T13:30:00+01:00', '2025-05-09T09:00:00+01:00', 51.51, -0.18);
+      addActivity('2025-05-05T10:00:00+01:00', '2025-05-05T16:00:00+01:00', 'in subway', 26, 51.51, -0.18, 51.5155, -0.0922);
+      addActivity('2025-05-09T11:15:00+01:00', '2025-05-09T14:40:00+02:00', 'flying', 785, 51.51, -0.18, 40.42, -3.70);
+      addVisit('2025-05-09T15:30:00+02:00', '2025-05-14T10:30:00+02:00', 40.42, -3.70);
+      addActivity('2025-05-14T13:00:00+02:00', '2025-05-14T18:30:00-07:00', 'flying', 5210, 40.42, -3.70, 47.4484, -122.3086);
+
+      // Sep 2025 Toronto
+      addActivity('2025-09-12T08:00:00-07:00', '2025-09-12T15:30:00-04:00', 'flying', 2056, 47.4484, -122.3086, 43.67, -79.39);
+      addVisit('2025-09-12T16:30:00-04:00', '2025-09-16T14:00:00-04:00', 43.67, -79.39);
+      addActivity('2025-09-16T16:00:00-04:00', '2025-09-16T18:20:00-07:00', 'flying', 2056, 43.67, -79.39, 47.4484, -122.3086);
+
+      // 2026 Trips (San Francisco & New York)
+      addActivity('2026-03-11T08:15:00-07:00', '2026-03-11T10:35:00-07:00', 'flying', 679, 47.4484, -122.3086, 37.7749, -122.4194);
+      addVisit('2026-03-11T11:30:00-07:00', '2026-03-15T15:00:00-07:00', 37.7749, -122.4194);
+      addActivity('2026-03-15T17:15:00-07:00', '2026-03-15T19:30:00-07:00', 'flying', 679, 37.7749, -122.4194, 47.4484, -122.3086);
+
+      addActivity('2026-08-18T07:50:00-07:00', '2026-08-18T16:10:00-04:00', 'flying', 2421, 47.4484, -122.3086, 40.7128, -74.0060);
+      addVisit('2026-08-18T17:00:00-04:00', '2026-08-23T14:00:00-04:00', 40.7128, -74.0060);
+      addActivity('2026-08-23T16:30:00-04:00', '2026-08-23T19:40:00-07:00', 'flying', 2421, 40.7128, -74.0060, 47.4484, -122.3086);
+
+      return raw;
+    }
+
+    /**
+     * File Reader Handler for Timeline.json (8MB+ safe)
+     */
+    function handleTimelineFile(file) {
+      if (!file) return;
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+      document.getElementById('status-pill-text').textContent = `Parsing ${file.name} (${sizeMb} MB)...`;
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        setTimeout(() => {
+          try {
+            const parsed = JSON.parse(evt.target.result);
+            const normalized = parseTimelineJson(parsed);
+            if (!normalized || normalized.length === 0) {
+              throw new Error('No valid activity or visit segments found in this JSON file.');
+            }
+            activateDataset(normalized);
+            showToast(`Loaded ${normalized.length.toLocaleString()} segments from ${file.name}`);
+          } catch (err) {
+            console.error('JSON parse error:', err);
+            showDiagnosticError(`Could not parse "${file.name}": ${err.message}`);
+            if (state.analytics) renderDashboard();
+          }
+        }, 40);
+      };
+
+      reader.onerror = function () {
+        showDiagnosticError('Unable to read the selected file.');
+      };
+
+      reader.readAsText(file);
+    }
+
+    /**
+     * Initialize Application on DOMContentLoaded
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        // 1. Auto-load sample dataset immediately so every panel renders on open
+        const sampleRecords = parseTimelineJson(buildSampleTimelineJson());
+        activateDataset(sampleRecords);
+
+        // 2. Wire Upload & Drag-and-Drop
+        const fileInput = document.getElementById('file-input');
+        const uploadBtn = document.getElementById('upload-btn');
+        const heroDrop = document.getElementById('hero-drop-prompt');
+        const dropZone = document.getElementById('drop-zone');
+
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        heroDrop.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleTimelineFile(e.target.files[0]);
+            fileInput.value = '';
+          }
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          heroDrop.style.borderColor = '#10b981';
+          heroDrop.style.background = 'rgba(16, 185, 129, 0.2)';
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+          heroDrop.style.borderColor = '';
+          heroDrop.style.background = '';
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          heroDrop.style.borderColor = '';
+          heroDrop.style.background = '';
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleTimelineFile(e.dataTransfer.files[0]);
+          }
+        });
+
+        // 3. Load Sample Data Button
+        document.getElementById('sample-btn').addEventListener('click', () => {
+          const fresh = parseTimelineJson(buildSampleTimelineJson());
+          activateDataset(fresh);
+          showToast('Restored multi-year sample dataset.');
+        });
+
+        // 4. Year Filter Dropdown
+        document.getElementById('year-select').addEventListener('change', (e) => {
+          state.selectedYear = e.target.value;
+          renderDashboard();
+        });
+
+        // 5. Map Layer Toggles
+        document.getElementById('layer-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.layer-pill');
+          if (!btn || !state.analytics) return;
+          const layerKey = btn.dataset.layer;
+          state.layerVisibility[layerKey] = !state.layerVisibility[layerKey];
+          btn.classList.toggle('inactive', !state.layerVisibility[layerKey]);
+          renderMap(state.analytics.clusters, state.analytics.journeys);
+        });
+
+        // 6. Map Quick-Zoom Buttons
+        document.getElementById('zoom-fit-btn').addEventListener('click', () => {
+          if (state.map && !state.useSvgFallbackMap && state.lastBounds && state.lastBounds.length > 0) {
+            state.map.invalidateSize();
+            state.map.fitBounds(state.lastBounds, { padding: [45, 45], maxZoom: 9 });
+          }
+        });
+
+        document.getElementById('zoom-home-btn').addEventListener('click', () => {
+          if (state.analytics && state.analytics.clusters.length > 0) {
+            const home = state.analytics.clusters[0];
+            window.flyToHub(home.lat, home.lng);
+          }
+        });
+
+        document.getElementById('zoom-getaway-btn').addEventListener('click', () => {
+          if (state.analytics && state.analytics.clusters.length > 1) {
+            // Find highest dwell hub at least 25km away from #1 Home Hub
+            const home = state.analytics.clusters[0];
+            const getaway =
+              state.analytics.clusters.find((c) => haversineKm(home.lat, home.lng, c.lat, c.lng) > 25) ||
+              state.analytics.clusters[1];
+            window.flyToHub(getaway.lat, getaway.lng);
+          }
+        });
+
+        // 7. Print / Save Poster PDF
+        document.getElementById('print-btn').addEventListener('click', () => {
+          window.print();
+        });
+      } catch (bootErr) {
+        console.error('Initialization error:', bootErr);
+        showDiagnosticError(`Initialization error: ${bootErr.message}`);
+      }
+    });
+  </script>
+</body>
+</html>
