@@ -95,6 +95,9 @@
       z-index: 1;
       background: #0d0d11;
     }
+    .dark-osm-tiles {
+      filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
       background: #18181b !important;
       color: #fafafa !important;
@@ -287,7 +290,10 @@
               id="year-select"
               class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer"
             >
-              <option value="ALL" class="bg-zinc-900">All Dates in File</option>
+              <option value="ALL" class="bg-zinc-900">All Dates</option>
+              <option value="2026" class="bg-zinc-900">2026</option>
+              <option value="2025" class="bg-zinc-900">2025</option>
+              <option value="2024" class="bg-zinc-900">2024</option>
             </select>
           </div>
 
@@ -328,78 +334,77 @@
             </p>
           </div>
 
-          <!-- Generated Travel Persona Card -->
-          <div class="lg:min-w-[300px] rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-5">
-            <span class="text-[11px] uppercase tracking-widest text-violet-300 font-semibold block mb-1">Your Travel Persona</span>
-            <div id="persona-title" class="font-display text-xl sm:text-2xl font-bold gradient-text-violet mb-1.5">
-              Transatlantic & PNW Explorer
-            </div>
-            <p id="persona-desc" class="text-xs text-zinc-400 leading-relaxed">
-              High long-haul air mileage balanced with consistent weekend mountain drives and urban walking bursts.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. BIG NUMBER KPI CARDS (5-Column Bento Row) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- 2. BIG NUMBER KPI CARDS (6-Column Responsive Bento Row) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
         <!-- Total Miles -->
         <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Total Distance</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Total Miles</span>
             <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-wrapped-emerald flex items-center justify-center text-base">🌍</span>
           </div>
           <div>
-            <div id="kpi-total-miles" class="font-display text-3xl font-bold gradient-text-emerald">0 mi</div>
+            <div id="kpi-total-miles" class="font-display text-2xl xl:text-3xl font-bold gradient-text-emerald">0 mi</div>
             <p id="kpi-earth-equiv" class="text-xs text-zinc-400 mt-1">0.00× around Earth</p>
           </div>
         </div>
 
-        <!-- Flight Miles -->
+        <!-- Trips & Flights -->
         <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Air Travel</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Trips & Flights</span>
             <span class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center text-base">✈️</span>
           </div>
           <div>
-            <div id="kpi-flight-miles" class="font-display text-3xl font-bold text-white">0 mi</div>
-            <p id="kpi-flight-count" class="text-xs text-violet-300 mt-1">0 flights logged</p>
+            <div id="kpi-flight-miles" class="font-display text-2xl xl:text-3xl font-bold text-white">0 mi</div>
+            <p id="kpi-flight-count" class="text-xs text-violet-300 mt-1">0 flights • 0 trips</p>
           </div>
         </div>
 
-        <!-- Road Miles -->
+        <!-- Active Transit Hours -->
         <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Behind the Wheel</span>
-            <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-base">🚗</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Transit Hours</span>
+            <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-base">⏱️</span>
           </div>
           <div>
-            <div id="kpi-drive-miles" class="font-display text-3xl font-bold text-white">0 mi</div>
-            <p id="kpi-drive-hours" class="text-xs text-cyan-300 mt-1">0 hrs in passenger vehicle</p>
+            <div id="kpi-transit-hours" class="font-display text-2xl xl:text-3xl font-bold text-white">0 hrs</div>
+            <p id="kpi-drive-miles" class="text-xs text-cyan-300 mt-1">0 mi driven</p>
           </div>
         </div>
 
-        <!-- Active / On Foot -->
+        <!-- Top Mode of Transport -->
         <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">On Foot & Pedal</span>
-            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base">👟</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Top Mode</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base">🚀</span>
           </div>
           <div>
-            <div id="kpi-active-miles" class="font-display text-3xl font-bold gradient-text-amber">0 mi</div>
-            <p id="kpi-est-steps" class="text-xs text-zinc-400 mt-1">~0 est. steps</p>
+            <div id="kpi-top-mode" class="font-display text-2xl xl:text-3xl font-bold gradient-text-amber">—</div>
+            <p id="kpi-active-miles" class="text-xs text-zinc-400 mt-1">0 mi on foot/pedal</p>
           </div>
         </div>
 
-        <!-- Places Visited -->
+        <!-- Longest Single Journey -->
         <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stops & Stays</span>
-            <span class="w-8 h-8 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-base">📍</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Longest Leg</span>
+            <span class="w-8 h-8 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-base">🧭</span>
           </div>
           <div>
-            <div id="kpi-visits-count" class="font-display text-3xl font-bold text-white">0</div>
-            <p id="kpi-longest-stay" class="text-xs text-pink-300 mt-1">Longest stay: 0 hrs</p>
+            <div id="kpi-longest-leg" class="font-display text-2xl xl:text-3xl font-bold text-white">0 mi</div>
+            <p id="kpi-longest-leg-route" class="text-xs text-pink-300 mt-1 truncate">—</p>
+          </div>
+        </div>
+
+        <!-- Regions & Stops -->
+        <div class="bento-card rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Hubs & Stops</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-base">📍</span>
+          </div>
+          <div>
+            <div id="kpi-regions-count" class="font-display text-2xl xl:text-3xl font-bold text-white">0 hubs</div>
+            <p id="kpi-visits-count" class="text-xs text-zinc-400 mt-1">0 stops logged</p>
           </div>
         </div>
       </div>
@@ -411,19 +416,32 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 class="font-display text-xl font-bold text-white">Global Footprint & Flight Arcs</h2>
-              <p class="text-xs text-zinc-400">Glowing nodes sized by total dwell hours • Dashed arcs show major transit legs</p>
+              <p class="text-xs text-zinc-400">Dark-mode OpenStreetMap • Glowing hubs sized by dwell hours</p>
             </div>
-            <!-- Quick Zoom Buttons -->
-            <div id="map-zoom-controls" class="no-print flex flex-wrap items-center gap-1.5">
-              <button data-zoom="world" class="zoom-pill px-3 py-1.5 rounded-xl bg-wrapped-emerald text-black font-semibold text-xs transition">
-                Fit All
-              </button>
-              <button data-zoom="top-cluster" class="zoom-pill px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs transition">
-                Home Hub
-              </button>
-              <button data-zoom="second-cluster" class="zoom-pill px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs transition">
-                Top Getaway
-              </button>
+            <!-- Layer Toggles & Quick Zoom Buttons -->
+            <div class="no-print flex flex-wrap items-center gap-2">
+              <div id="map-layer-toggles" class="flex items-center gap-1 bg-zinc-900/90 p-1 rounded-xl border border-zinc-800">
+                <button type="button" data-layer="flights" class="layer-toggle px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-300 border border-violet-500/40 text-[11px] font-semibold transition">
+                  ✈️ Flights
+                </button>
+                <button type="button" data-layer="drives" class="layer-toggle px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[11px] font-semibold transition">
+                  🚗 Drives
+                </button>
+                <button type="button" data-layer="visits" class="layer-toggle px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-semibold transition">
+                  📍 Visits
+                </button>
+              </div>
+              <div id="map-zoom-controls" class="flex flex-wrap items-center gap-1.5">
+                <button data-zoom="world" class="zoom-pill px-3 py-1.5 rounded-xl bg-wrapped-emerald text-black font-semibold text-xs transition">
+                  Fit All
+                </button>
+                <button data-zoom="top-cluster" class="zoom-pill px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs transition">
+                  Home Hub
+                </button>
+                <button data-zoom="second-cluster" class="zoom-pill px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs transition">
+                  Top Getaway
+                </button>
+              </div>
             </div>
           </div>
 
@@ -552,7 +570,14 @@
       selectedYear: 'ALL',
       availableYears: [],
       mapInstance: null,
-      mapLayerGroup: null,
+      flightLayerGroup: null,
+      driveLayerGroup: null,
+      visitLayerGroup: null,
+      mapLayersVisible: {
+        flights: true,
+        drives: true,
+        visits: true
+      },
       transportChart: null,
       monthlyChart: null,
       computedStats: null
@@ -563,16 +588,16 @@
      * (Includes major world hubs + key locations from user's travel profile)
      */
     const KNOWN_HUBS = [
-      { name: 'Bellevue / Seattle, WA', lat: 47.6101, lng: -122.2015, radiusKm: 35 },
-      { name: 'Cle Elum / Suncadia, WA', lat: 47.2000, lng: -120.9900, radiusKm: 28 },
-      { name: 'Sea-Tac Airport (SEA)', lat: 47.4480, lng: -122.3088, radiusKm: 6 },
-      { name: 'London, United Kingdom', lat: 51.5074, lng: -0.1278, radiusKm: 45 },
-      { name: 'Madrid, Spain', lat: 40.4168, lng: -3.7038, radiusKm: 40 },
-      { name: 'Toronto, ON, Canada', lat: 43.6532, lng: -79.3832, radiusKm: 45 },
-      { name: 'Phoenix / Scottsdale, AZ', lat: 33.4484, lng: -112.0740, radiusKm: 45 },
-      { name: 'Austin, TX', lat: 30.2672, lng: -97.7431, radiusKm: 40 },
-      { name: 'San Luis Obispo / Central Coast, CA', lat: 35.2828, lng: -120.6596, radiusKm: 45 },
-      { name: 'Los Angeles / SoCal, CA', lat: 34.0522, lng: -118.2437, radiusKm: 55 },
+      { name: 'Bellevue / Seattle, WA', lat: 47.6337, lng: -122.1605, radiusKm: 35 },
+      { name: 'Cle Elum / Suncadia, WA', lat: 47.2161, lng: -121.0503, radiusKm: 28 },
+      { name: 'Sea-Tac Airport (SEA)', lat: 47.4484, lng: -122.3086, radiusKm: 6 },
+      { name: 'London, United Kingdom', lat: 51.4715, lng: -0.4880, radiusKm: 45 },
+      { name: 'Madrid, Spain', lat: 40.4895, lng: -3.5643, radiusKm: 40 },
+      { name: 'Toronto, ON, Canada', lat: 43.6798, lng: -79.6284, radiusKm: 45 },
+      { name: 'Phoenix / Scottsdale, AZ', lat: 33.4352, lng: -112.0101, radiusKm: 45 },
+      { name: 'Austin, TX', lat: 30.2045, lng: -97.6665, radiusKm: 40 },
+      { name: 'San Luis Obispo / Central Coast, CA', lat: 35.2897, lng: -120.6516, radiusKm: 45 },
+      { name: 'Orange County / LA, CA', lat: 33.6747, lng: -117.8692, radiusKm: 55 },
       { name: 'San Francisco Bay Area, CA', lat: 37.7749, lng: -122.4194, radiusKm: 50 },
       { name: 'New York City, NY', lat: 40.7128, lng: -74.0060, radiusKm: 45 },
       { name: 'Chicago, IL', lat: 41.8781, lng: -87.6298, radiusKm: 45 },
@@ -835,10 +860,30 @@
 
       // Compute Totals
       const totalMiles = Object.values(modeStats).reduce((acc, m) => acc + m.miles, 0);
+      const totalTransitHours = Object.values(modeStats).reduce((acc, m) => acc + m.hours, 0);
+      const totalTripsCount = Object.values(modeStats).reduce((acc, m) => acc + m.count, 0);
       const flightMiles = modeStats.Flying.miles;
       const driveMiles = modeStats.Driving.miles;
       const activeMiles = modeStats.Walking.miles + modeStats.Cycling.miles;
       const estSteps = Math.round(modeStats.Walking.miles * 2112); // ~2,112 steps per mile
+
+      // Determine Top Mode of Transport by Miles
+      let topModeName = '—';
+      let topModeMiles = -1;
+      for (const [modeName, stat] of Object.entries(modeStats)) {
+        if (stat.miles > topModeMiles && stat.miles > 0) {
+          topModeMiles = stat.miles;
+          topModeName = modeName;
+        }
+      }
+
+      const longestLeg = activityLegs.length > 0 ? activityLegs[0] : null;
+      let longestLegRoute = '—';
+      if (longestLeg) {
+        const sName = longestLeg.startGeo ? resolveLocationLabel(longestLeg.startGeo.lat, longestLeg.startGeo.lng).split(',')[0] : null;
+        const eName = longestLeg.endGeo ? resolveLocationLabel(longestLeg.endGeo.lat, longestLeg.endGeo.lng).split(',')[0] : null;
+        longestLegRoute = sName && eName && sName !== eName ? `${sName} → ${eName}` : longestLeg.category;
+      }
 
       // Travel Persona Generator
       let personaTitle = 'Balanced Urban & Regional Explorer';
@@ -910,6 +955,8 @@
         dateRangeText,
         daysTracked: activeDaysSet.size,
         totalMiles,
+        totalTransitHours,
+        totalTripsCount,
         earthCircuits: totalMiles / EARTH_CIRCUMFERENCE_MILES,
         flightMiles,
         flightCount: modeStats.Flying.count,
@@ -917,6 +964,9 @@
         driveHours: modeStats.Driving.hours,
         activeMiles,
         estSteps,
+        topModeName,
+        longestLegMiles: longestLeg ? longestLeg.miles : 0,
+        longestLegRoute,
         visitsCount: visits.length,
         longestStayHours,
         longestStayLabel,
@@ -959,24 +1009,24 @@
       document.getElementById('persona-title').textContent = stats.personaTitle;
       document.getElementById('persona-desc').textContent = stats.personaDesc;
 
-      // KPI Cards
+      // KPI Cards (6-Card Bento Grid)
       document.getElementById('kpi-total-miles').textContent = `${Math.round(stats.totalMiles).toLocaleString()} mi`;
-      document.getElementById('kpi-earth-equiv').textContent = `${stats.earthCircuits.toFixed(2)}× around the Earth`;
+      document.getElementById('kpi-earth-equiv').textContent = `${stats.earthCircuits.toFixed(2)}× around Earth`;
 
       document.getElementById('kpi-flight-miles').textContent = `${Math.round(stats.flightMiles).toLocaleString()} mi`;
-      document.getElementById('kpi-flight-count').textContent = `${stats.flightCount.toLocaleString()} flights logged`;
+      document.getElementById('kpi-flight-count').textContent = `${stats.flightCount.toLocaleString()} flights • ${stats.totalTripsCount.toLocaleString()} legs`;
 
-      document.getElementById('kpi-drive-miles').textContent = `${Math.round(stats.driveMiles).toLocaleString()} mi`;
-      document.getElementById('kpi-drive-hours').textContent = `${Math.round(stats.driveHours).toLocaleString()} hrs in vehicle`;
+      document.getElementById('kpi-transit-hours').textContent = `${Math.round(stats.totalTransitHours).toLocaleString()} hrs`;
+      document.getElementById('kpi-drive-miles').textContent = `${Math.round(stats.driveMiles).toLocaleString()} mi driven`;
 
-      document.getElementById('kpi-active-miles').textContent = `${Math.round(stats.activeMiles).toLocaleString()} mi`;
-      document.getElementById('kpi-est-steps').textContent = `~${stats.estSteps.toLocaleString()} est. steps`;
+      document.getElementById('kpi-top-mode').textContent = stats.topModeName;
+      document.getElementById('kpi-active-miles').textContent = `${Math.round(stats.activeMiles).toLocaleString()} mi on foot/pedal`;
 
-      document.getElementById('kpi-visits-count').textContent = stats.visitsCount.toLocaleString();
-      document.getElementById('kpi-longest-stay').textContent =
-        stats.longestStayHours > 0
-          ? `Longest stay: ${Math.round(stats.longestStayHours)}h (${stats.longestStayLabel.split(',')[0]})`
-          : 'Longest stay: —';
+      document.getElementById('kpi-longest-leg').textContent = `${Math.round(stats.longestLegMiles).toLocaleString()} mi`;
+      document.getElementById('kpi-longest-leg-route').textContent = stats.longestLegRoute;
+
+      document.getElementById('kpi-regions-count').textContent = `${stats.clusters.length} hubs`;
+      document.getElementById('kpi-visits-count').textContent = `${stats.visitsCount.toLocaleString()} stops logged`;
 
       // Render Sub-components
       renderTopClusters(stats.clusters);
@@ -988,347 +1038,7 @@
     }
 
     /**
-     * Render Top Destinations List
-     */
-    function renderTopClusters(clusters) {
-      const container = document.getElementById('top-clusters-list');
-      document.getElementById('unique-clusters-count').textContent = `${clusters.length} hubs`;
-
-      if (clusters.length === 0) {
-        container.innerHTML = `<p class="text-xs text-zinc-500">No visit coordinates found for this timeframe.</p>`;
-        return;
-      }
-
-      const maxHours = clusters[0].totalHours || 1;
-      const top5 = clusters.slice(0, 5);
-      const badgeColors = [
-        'bg-wrapped-emerald text-black',
-        'bg-violet-500 text-white',
-        'bg-cyan-400 text-black',
-        'bg-amber-400 text-black',
-        'bg-pink-500 text-white'
-      ];
-
-      container.innerHTML = top5
-        .map((c, idx) => {
-          const pct = Math.max(8, Math.round((c.totalHours / maxHours) * 100));
-          const hoursDisplay = c.totalHours >= 24 ? `${(c.totalHours / 24).toFixed(1)} days` : `${Math.round(c.totalHours)} hrs`;
-          return `
-            <button
-              type="button"
-              onclick="flyToHub(${c.lat}, ${c.lng})"
-              class="w-full text-left p-3 rounded-2xl bg-zinc-900/80 hover:bg-zinc-800/90 border border-zinc-800 transition group"
-            >
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-5 h-5 rounded-full ${badgeColors[idx]} text-[11px] font-bold flex items-center justify-center shrink-0">
-                    ${idx + 1}
-                  </span>
-                  <span class="text-xs sm:text-sm font-semibold text-white truncate group-hover:text-wrapped-emerald transition">
-                    ${c.label}
-                  </span>
-                </div>
-                <span class="text-xs font-mono text-zinc-300 shrink-0">${hoursDisplay}</span>
-              </div>
-              <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mb-1">
-                <div class="h-full bg-gradient-to-r from-wrapped-emerald to-wrapped-cyan rounded-full" style="width: ${pct}%"></div>
-              </div>
-              <div class="text-[11px] text-zinc-400 flex justify-between">
-                <span>${c.visitCount} stops logged</span>
-                <span>${c.lat.toFixed(2)}°, ${c.lng.toFixed(2)}°</span>
-              </div>
-            </button>
-          `;
-        })
-        .join('');
-    }
-
-    /**
-     * Render Top 5 Longest Single-Leg Journeys
-     */
-    function renderLongestLegs(legs) {
-      const container = document.getElementById('longest-legs-list');
-      const top5 = legs.slice(0, 5);
-
-      if (top5.length === 0) {
-        container.innerHTML = `<p class="text-xs text-zinc-500">No multi-mile activity segments found.</p>`;
-        return;
-      }
-
-      const modeIcons = {
-        Flying: '✈️',
-        Driving: '🚗',
-        Transit: '🚆',
-        Walking: '🥾',
-        Cycling: '🚴',
-        Other: '🧭'
-      };
-
-      container.innerHTML = top5
-        .map((leg) => {
-          const startName = leg.startGeo ? resolveLocationLabel(leg.startGeo.lat, leg.startGeo.lng).split(',')[0] : null;
-          const endName = leg.endGeo ? resolveLocationLabel(leg.endGeo.lat, leg.endGeo.lng).split(',')[0] : null;
-          const routeTitle =
-            startName && endName && startName !== endName
-              ? `${startName} → ${endName}`
-              : `${leg.category} Expedition`;
-
-          const durText =
-            leg.durationHours >= 1
-              ? `${leg.durationHours.toFixed(1)} hrs`
-              : `${Math.round(leg.durationHours * 60)} mins`;
-
-          return `
-            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-zinc-900/80 border border-zinc-800/90">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-zinc-800 flex items-center justify-center text-base shrink-0">
-                  ${modeIcons[leg.category] || '🧭'}
-                </div>
-                <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-semibold text-white truncate">${routeTitle}</div>
-                  <div class="text-[11px] text-zinc-400">${leg.dateStr} • ${durText}</div>
-                </div>
-              </div>
-              <div class="text-right shrink-0">
-                <span class="font-display font-bold text-sm sm:text-base text-wrapped-emerald">
-                  ${Math.round(leg.miles).toLocaleString()} mi
-                </span>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    /**
-     * Render Transport Mode Doughnut Chart & Horizontal Progress Bars
-     */
-    function renderTransportSection(modeStats, totalMiles) {
-      const orderedModes = ['Flying', 'Driving', 'Walking', 'Transit', 'Cycling'];
-      const labels = [];
-      const dataMiles = [];
-      const colors = [];
-
-      const barsContainer = document.getElementById('transport-breakdown-bars');
-      let barsHtml = '';
-
-      for (const mode of orderedModes) {
-        const m = modeStats[mode];
-        if (!m) continue;
-        labels.push(mode);
-        dataMiles.push(Math.round(m.miles));
-        colors.push(m.color);
-
-        const pct = totalMiles > 0 ? ((m.miles / totalMiles) * 100).toFixed(1) : '0.0';
-        barsHtml += `
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="flex items-center gap-2 font-medium text-zinc-200">
-                <span class="w-2.5 h-2.5 rounded-full" style="background:${m.color}"></span>
-                ${mode}
-              </span>
-              <span class="text-zinc-400 font-mono">
-                <strong class="text-white">${Math.round(m.miles).toLocaleString()} mi</strong> (${pct}%) • ${Math.round(m.hours)}h
-              </span>
-            </div>
-            <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-              <div class="h-full rounded-full" style="width:${pct}%; background:${m.color}"></div>
-            </div>
-          </div>
-        `;
-      }
-      barsContainer.innerHTML = barsHtml;
-
-      const ctx = document.getElementById('transport-chart').getContext('2d');
-      if (state.transportChart) state.transportChart.destroy();
-
-      state.transportChart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels,
-          datasets: [
-            {
-              data: dataMiles,
-              backgroundColor: colors,
-              borderColor: '#121216',
-              borderWidth: 3,
-              hoverOffset: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '68%',
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#18181b',
-              titleColor: '#fff',
-              bodyColor: '#d4d4d8',
-              borderColor: '#3f3f46',
-              borderWidth: 1,
-              callbacks: {
-                label: (context) => ` ${context.label}: ${Number(context.raw).toLocaleString()} miles`
-              }
-            }
-          }
-        }
-      });
-    }
-
-    /**
-     * Render Monthly Travel Rhythm Stacked Bar Chart
-     */
-    function renderMonthlyChart(monthlyArray, peakMonth) {
-      const badge = document.getElementById('peak-month-badge');
-      badge.textContent = peakMonth
-        ? `Peak: ${peakMonth.label} (${Math.round(peakMonth.totalMiles).toLocaleString()} mi)`
-        : 'Peak: —';
-
-      const labels = monthlyArray.map((m) => m.label);
-      const airData = monthlyArray.map((m) => Math.round(m.airMiles));
-      const groundData = monthlyArray.map((m) => Math.round(m.groundMiles));
-
-      const ctx = document.getElementById('monthly-chart').getContext('2d');
-      if (state.monthlyChart) state.monthlyChart.destroy();
-
-      state.monthlyChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Ground & Active Miles',
-              data: groundData,
-              backgroundColor: '#1DB954',
-              borderRadius: 6,
-              stack: 'miles'
-            },
-            {
-              label: 'Flight Miles',
-              data: airData,
-              backgroundColor: '#8B5CF6',
-              borderRadius: 6,
-              stack: 'miles'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: {
-              stacked: true,
-              grid: { display: false },
-              ticks: { color: '#a1a1aa', font: { size: 11 } }
-            },
-            y: {
-              stacked: true,
-              grid: { color: 'rgba(255,255,255,0.06)' },
-              ticks: {
-                color: '#a1a1aa',
-                font: { size: 11 },
-                callback: (val) => (val >= 1000 ? `${(val / 1000).toFixed(1)}k` : val)
-              }
-            }
-          },
-          plugins: {
-            legend: {
-              labels: { color: '#d4d4d8', boxWidth: 12, font: { size: 11 } }
-            },
-            tooltip: {
-              backgroundColor: '#18181b',
-              borderColor: '#3f3f46',
-              borderWidth: 1,
-              callbacks: {
-                label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.raw).toLocaleString()} mi`
-              }
-            }
-          }
-        }
-      });
-    }
-
-    /**
-     * Render Custom 7x24 Circadian Movement Heatmap on HTML5 Canvas
-     */
-    function renderCircadianHeatmap(grid, peakWindowLabel, weekdayVsWeekendLabel) {
-      document.getElementById('peak-commute-window').textContent = `Most active window: ${peakWindowLabel}`;
-      document.getElementById('weekend-vs-weekday').textContent = weekdayVsWeekendLabel;
-
-      const canvas = document.getElementById('circadian-canvas');
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      const width = Math.max(540, rect.width || 620);
-      const height = 224;
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-
-      ctx.clearRect(0, 0, width, height);
-
-      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      const leftPad = 42;
-      const topPad = 24;
-      const rightPad = 12;
-      const bottomPad = 12;
-
-      const cols = 24;
-      const rows = 7;
-      const cellGap = 4;
-      const cellW = (width - leftPad - rightPad - cellGap * (cols - 1)) / cols;
-      const cellH = (height - topPad - bottomPad - cellGap * (rows - 1)) / rows;
-
-      // Find max intensity
-      let maxVal = 0;
-      for (let d = 0; d < 7; d++) {
-        for (let h = 0; h < 24; h++) {
-          if (grid[d][h] > maxVal) maxVal = grid[d][h];
-        }
-      }
-      maxVal = maxVal || 1;
-
-      // Hour Header Labels
-      ctx.fillStyle = '#71717a';
-      ctx.font = '10px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      for (let h = 0; h < 24; h += 3) {
-        const x = leftPad + h * (cellW + cellGap) + cellW / 2;
-        const label = h === 0 ? '12a' : h < 12 ? `${h}a` : h === 12 ? '12p' : `${h - 12}p`;
-        ctx.fillText(label, x, 14);
-      }
-
-      // Draw Rows & Cells
-      for (let d = 0; d < 7; d++) {
-        const y = topPad + d * (cellH + cellGap);
-        ctx.fillStyle = '#a1a1aa';
-        ctx.font = '11px Inter, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(days[d], leftPad - 10, y + cellH / 2 + 4);
-
-        for (let h = 0; h < 24; h++) {
-          const x = leftPad + h * (cellW + cellGap);
-          const ratio = grid[d][h] / maxVal;
-
-          let fill = '#18181b';
-          if (ratio > 0.72) fill = '#1DB954';
-          else if (ratio > 0.45) fill = '#10b981';
-          else if (ratio > 0.22) fill = '#065f46';
-          else if (ratio > 0.03) fill = '#064e3b';
-
-          ctx.fillStyle = fill;
-          ctx.beginPath();
-          ctx.roundRect(x, y, cellW, cellH, 4);
-          ctx.fill();
-        }
-      }
-    }
-
-    /**
-     * Render Leaflet Dark-Matter Map with Glowing Cluster Nodes & Flight Arcs
+     * Render Leaflet Keyless Dark-Mode OpenStreetMap with Glowing Cluster Nodes & Flight Arcs
      */
     function renderMap(clusters, legs) {
       if (!state.mapInstance) {
@@ -1337,23 +1047,27 @@
           worldCopyJump: true
         }).setView([38.0, -95.0], 3);
 
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; OpenStreetMap &copy; CARTO',
-          subdomains: 'abcd',
-          maxZoom: 18
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 19,
+          className: 'dark-osm-tiles'
         }).addTo(state.mapInstance);
 
-        state.mapLayerGroup = L.layerGroup().addTo(state.mapInstance);
+        state.flightLayerGroup = L.layerGroup().addTo(state.mapInstance);
+        state.driveLayerGroup = L.layerGroup().addTo(state.mapInstance);
+        state.visitLayerGroup = L.layerGroup().addTo(state.mapInstance);
       }
 
-      state.mapLayerGroup.clearLayers();
+      state.flightLayerGroup.clearLayers();
+      state.driveLayerGroup.clearLayers();
+      state.visitLayerGroup.clearLayers();
 
       if (clusters.length === 0) return;
 
       const bounds = [];
 
-      // Draw arcs for long-distance legs that have start & end coordinates
-      const arcLegs = legs.filter((l) => l.startGeo && l.endGeo && l.miles > 35).slice(0, 60);
+      // Draw arcs for flights & ground routes that have start & end coordinates
+      const arcLegs = legs.filter((l) => l.startGeo && l.endGeo && l.miles > 15).slice(0, 80);
       for (const leg of arcLegs) {
         const isFlight = leg.category === 'Flying';
         const line = L.polyline(
@@ -1363,12 +1077,16 @@
           ],
           {
             color: isFlight ? '#8B5CF6' : '#06B6D4',
-            weight: isFlight ? 2 : 1.5,
-            opacity: isFlight ? 0.55 : 0.45,
+            weight: isFlight ? 2.2 : 1.8,
+            opacity: isFlight ? 0.65 : 0.55,
             dashArray: isFlight ? '6, 6' : null
           }
         );
-        line.addTo(state.mapLayerGroup);
+        if (isFlight) {
+          line.addTo(state.flightLayerGroup);
+        } else {
+          line.addTo(state.driveLayerGroup);
+        }
       }
 
       // Draw glowing visit cluster circles
@@ -1384,7 +1102,7 @@
           color: '#ffffff',
           weight: 1.5,
           opacity: 0.9,
-          fillOpacity: 0.72
+          fillOpacity: 0.78
         });
 
         const stayStr = c.totalHours >= 24 ? `${(c.totalHours / 24).toFixed(1)} days` : `${Math.round(c.totalHours)} hrs`;
@@ -1396,8 +1114,18 @@
           </div>
         `);
 
-        circle.addTo(state.mapLayerGroup);
+        circle.addTo(state.visitLayerGroup);
       });
+
+      // Respect active layer visibility toggles
+      if (!state.mapLayersVisible.flights) state.mapInstance.removeLayer(state.flightLayerGroup);
+      else if (!state.mapInstance.hasLayer(state.flightLayerGroup)) state.flightLayerGroup.addTo(state.mapInstance);
+
+      if (!state.mapLayersVisible.drives) state.mapInstance.removeLayer(state.driveLayerGroup);
+      else if (!state.mapInstance.hasLayer(state.driveLayerGroup)) state.driveLayerGroup.addTo(state.mapInstance);
+
+      if (!state.mapLayersVisible.visits) state.mapInstance.removeLayer(state.visitLayerGroup);
+      else if (!state.mapInstance.hasLayer(state.visitLayerGroup)) state.visitLayerGroup.addTo(state.mapInstance);
 
       // Update Quick Zoom Button Labels
       const zoomBtns = document.querySelectorAll('.zoom-pill');
@@ -1431,8 +1159,8 @@
       state.rawSegments = segments;
       state.datasetName = datasetName;
 
-      // Extract unique years present in the file
-      const yearSet = new Set();
+      // Combine default quick-filter years (2026, 2025, 2024) with any detected years in the JSON
+      const yearSet = new Set(['2026', '2025', '2024']);
       for (const seg of segments) {
         if (seg.startTime) {
           const y = new Date(seg.startTime).getFullYear();
@@ -1446,9 +1174,9 @@
       state.availableYears = sortedYears;
 
       const select = document.getElementById('year-select');
-      select.innerHTML = `<option value="ALL" class="bg-zinc-900">All Dates in File (${segments.length.toLocaleString()} segments)</option>`;
+      select.innerHTML = `<option value="ALL" class="bg-zinc-900">All Dates (${segments.length.toLocaleString()} segments)</option>`;
       for (const y of sortedYears) {
-        select.innerHTML += `<option value="${y}" class="bg-zinc-900">${y} Full Year</option>`;
+        select.innerHTML += `<option value="${y}" class="bg-zinc-900">${y}</option>`;
       }
 
       state.selectedYear = 'ALL';
@@ -1463,7 +1191,7 @@
 
     /**
      * Generate Realistic Sample Dataset (Dec 2024 – Jun 2025)
-     * Mirrors Bellevue home base, Cle Elum mountain cabin, Toronto, London/Madrid, Austin, Phoenix & CA trips
+     * Mirrors Bellevue home base, downtown office, Cle Elum cabin, Toronto, London/Madrid, Austin, Phoenix & CA trips
      */
     function buildSampleSegments() {
       const sample = [];
@@ -1495,7 +1223,7 @@
         });
       };
 
-      // Generate recurring Bellevue home stays, weekday commutes & walks (Dec 2024 - Jun 2025)
+      // Generate recurring Bellevue home stays, downtown office commutes & walks (Dec 2024 - Jun 2025)
       const startDay = new Date('2024-12-01T08:00:00-08:00');
       for (let d = 0; d < 185; d++) {
         const cur = new Date(startDay.getTime() + d * 86400000);
@@ -1503,55 +1231,56 @@
         const dow = cur.getDay();
 
         // Bellevue Home Night Stay
-        addVisit(`${isoDate}T00:00:00-08:00`, `${isoDate}T07:30:00-08:00`, 47.6101, -122.2015, 'Home');
+        addVisit(`${isoDate}T00:00:00-08:00`, `${isoDate}T07:30:00-08:00`, 47.6337, -122.1605, 'Home');
 
         if (dow >= 1 && dow <= 5) {
-          // Weekday morning commute & evening return + lunch walk
-          addActivity(`${isoDate}T07:45:00-08:00`, `${isoDate}T08:20:00-08:00`, 'in passenger vehicle', 11.4, 47.6101, -122.2015, 47.6205, -122.3493);
-          addActivity(`${isoDate}T12:15:00-08:00`, `${isoDate}T12:50:00-08:00`, 'walking', 1.6, 47.6205, -122.3493, 47.6230, -122.3450);
-          addActivity(`${isoDate}T17:15:00-08:00`, `${isoDate}T17:55:00-08:00`, 'in passenger vehicle', 11.8, 47.6205, -122.3493, 47.6101, -122.2015);
+          // Weekday morning commute to Downtown Bellevue Office & evening return + lunch walk
+          addActivity(`${isoDate}T07:45:00-08:00`, `${isoDate}T08:10:00-08:00`, 'in passenger vehicle', 4.8, 47.6337, -122.1605, 47.6142, -122.1992);
+          addVisit(`${isoDate}T08:10:00-08:00`, `${isoDate}T17:15:00-08:00`, 47.6142, -122.1992, 'Work');
+          addActivity(`${isoDate}T12:15:00-08:00`, `${isoDate}T12:50:00-08:00`, 'walking', 1.6, 47.6142, -122.1992, 47.6170, -122.2035);
+          addActivity(`${isoDate}T17:15:00-08:00`, `${isoDate}T17:45:00-08:00`, 'in passenger vehicle', 4.9, 47.6142, -122.1992, 47.6337, -122.1605);
         } else if (d % 14 === 5 || d % 14 === 6) {
           // Bi-weekly Cle Elum / Suncadia Mountain Cabin Weekend Getaway
-          addActivity(`${isoDate}T09:30:00-08:00`, `${isoDate}T11:05:00-08:00`, 'in passenger vehicle', 84.5, 47.6101, -122.2015, 47.2000, -120.9900);
-          addVisit(`${isoDate}T11:05:00-08:00`, `${isoDate}T22:00:00-08:00`, 47.2000, -120.9900, 'Mountain Cabin');
-          addActivity(`${isoDate}T14:00:00-08:00`, `${isoDate}T15:30:00-08:00`, 'walking', 3.4, 47.2000, -120.9900, 47.2050, -120.9850);
+          addActivity(`${isoDate}T09:30:00-08:00`, `${isoDate}T11:05:00-08:00`, 'in passenger vehicle', 84.5, 47.6337, -122.1605, 47.2161, -121.0503);
+          addVisit(`${isoDate}T11:05:00-08:00`, `${isoDate}T22:00:00-08:00`, 47.2161, -121.0503, 'Mountain Cabin');
+          addActivity(`${isoDate}T14:00:00-08:00`, `${isoDate}T15:30:00-08:00`, 'walking', 3.4, 47.2161, -121.0503, 47.2205, -121.0450);
         } else {
           // Local weekend errands & park walks
-          addActivity(`${isoDate}T10:30:00-08:00`, `${isoDate}T11:10:00-08:00`, 'in passenger vehicle', 14.2, 47.6101, -122.2015, 47.6740, -122.1215);
-          addActivity(`${isoDate}T15:00:00-08:00`, `${isoDate}T16:00:00-08:00`, 'walking', 2.8, 47.6101, -122.2015, 47.6140, -122.2080);
+          addActivity(`${isoDate}T10:30:00-08:00`, `${isoDate}T11:10:00-08:00`, 'in passenger vehicle', 12.4, 47.6337, -122.1605, 47.6740, -122.1215);
+          addActivity(`${isoDate}T15:00:00-08:00`, `${isoDate}T16:00:00-08:00`, 'walking', 2.8, 47.6337, -122.1605, 47.6380, -122.1680);
         }
       }
 
       // Major Flights & Trips from User's Travel Footprint
-      // 1. Holiday Trip: Seattle -> Phoenix/Scottsdale (Dec 2024)
-      addActivity('2024-12-21T08:30:00-08:00', '2024-12-21T11:25:00-07:00', 'flying', 1107, 47.4480, -122.3088, 33.4484, -112.0740);
-      addVisit('2024-12-21T12:00:00-07:00', '2024-12-27T14:00:00-07:00', 33.4484, -112.0740, 'Resort Stay');
-      addActivity('2024-12-27T16:00:00-07:00', '2024-12-27T19:00:00-08:00', 'flying', 1107, 33.4484, -112.0740, 47.4480, -122.3088);
+      // 1. Holiday Trip: SEA -> Phoenix/Scottsdale (Dec 2024)
+      addActivity('2024-12-21T08:30:00-08:00', '2024-12-21T11:25:00-07:00', 'flying', 1107, 47.4484, -122.3086, 33.4352, -112.0101);
+      addVisit('2024-12-21T12:00:00-07:00', '2024-12-27T14:00:00-07:00', 33.4352, -112.0101, 'Resort Stay');
+      addActivity('2024-12-27T16:00:00-07:00', '2024-12-27T19:00:00-08:00', 'flying', 1107, 33.4352, -112.0101, 47.4484, -122.3086);
 
-      // 2. Winter Sun: Seattle -> Austin, TX (Jan 2025)
-      addActivity('2025-01-17T07:15:00-08:00', '2025-01-17T13:10:00-06:00', 'flying', 1770, 47.4480, -122.3088, 30.2672, -97.7431);
-      addVisit('2025-01-17T14:00:00-06:00', '2025-01-21T15:00:00-06:00', 30.2672, -97.7431, 'Hotel');
-      addActivity('2025-01-21T17:00:00-06:00', '2025-01-21T19:30:00-08:00', 'flying', 1770, 30.2672, -97.7431, 47.4480, -122.3088);
+      // 2. Winter Sun: SEA -> Austin, TX (Jan 2025)
+      addActivity('2025-01-17T07:15:00-08:00', '2025-01-17T13:10:00-06:00', 'flying', 1770, 47.4484, -122.3086, 30.2045, -97.6665);
+      addVisit('2025-01-17T14:00:00-06:00', '2025-01-21T15:00:00-06:00', 30.2045, -97.6665, 'Hotel');
+      addActivity('2025-01-21T17:00:00-06:00', '2025-01-21T19:30:00-08:00', 'flying', 1770, 30.2045, -97.6665, 47.4484, -122.3086);
 
-      // 3. California Coast Trip: Seattle -> San Luis Obispo & SoCal (Feb 2025)
-      addActivity('2025-02-14T09:00:00-08:00', '2025-02-14T11:20:00-08:00', 'flying', 887, 47.4480, -122.3088, 35.2828, -120.6596);
-      addVisit('2025-02-14T12:00:00-08:00', '2025-02-17T10:00:00-08:00', 35.2828, -120.6596, 'Coastal Stay');
-      addActivity('2025-02-17T10:00:00-08:00', '2025-02-17T13:30:00-08:00', 'in passenger vehicle', 189, 35.2828, -120.6596, 34.0522, -118.2437);
-      addVisit('2025-02-17T13:30:00-08:00', '2025-02-19T16:00:00-08:00', 34.0522, -118.2437, 'SoCal Stay');
-      addActivity('2025-02-19T18:15:00-08:00', '2025-02-19T21:00:00-08:00', 'flying', 954, 34.0522, -118.2437, 47.4480, -122.3088);
+      // 3. California Coast Trip: SEA -> San Luis Obispo & Orange County/LA (Feb 2025)
+      addActivity('2025-02-14T09:00:00-08:00', '2025-02-14T11:20:00-08:00', 'flying', 887, 47.4484, -122.3086, 35.2897, -120.6516);
+      addVisit('2025-02-14T12:00:00-08:00', '2025-02-17T10:00:00-08:00', 35.2897, -120.6516, 'Coastal Stay');
+      addActivity('2025-02-17T10:00:00-08:00', '2025-02-17T13:45:00-08:00', 'in passenger vehicle', 214, 35.2897, -120.6516, 33.6747, -117.8692);
+      addVisit('2025-02-17T13:45:00-08:00', '2025-02-19T16:00:00-08:00', 33.6747, -117.8692, 'Orange County / LA Stay');
+      addActivity('2025-02-19T18:15:00-08:00', '2025-02-19T21:00:00-08:00', 'flying', 976, 33.6747, -117.8692, 47.4484, -122.3086);
 
-      // 4. International Hop: Seattle -> Toronto, Canada (Mar 2025)
-      addActivity('2025-03-14T08:00:00-07:00', '2025-03-14T15:35:00-04:00', 'flying', 2056, 47.4480, -122.3088, 43.6532, -79.3832);
-      addVisit('2025-03-14T16:30:00-04:00', '2025-03-18T14:00:00-04:00', 43.6532, -79.3832, 'Toronto Downtown');
-      addActivity('2025-03-18T16:30:00-04:00', '2025-03-18T18:45:00-07:00', 'flying', 2056, 43.6532, -79.3832, 47.4480, -122.3088);
+      // 4. International Hop: SEA -> Toronto YYZ (Mar 2025)
+      addActivity('2025-03-14T08:00:00-07:00', '2025-03-14T15:35:00-04:00', 'flying', 2056, 47.4484, -122.3086, 43.6798, -79.6284);
+      addVisit('2025-03-14T16:30:00-04:00', '2025-03-18T14:00:00-04:00', 43.6798, -79.6284, 'Toronto Stay');
+      addActivity('2025-03-18T16:30:00-04:00', '2025-03-18T18:45:00-07:00', 'flying', 2056, 43.6798, -79.6284, 47.4484, -122.3086);
 
-      // 5. Transatlantic Europe Adventure: Seattle -> London -> Madrid -> Seattle (May 2025)
-      addActivity('2025-05-03T18:40:00-07:00', '2025-05-04T12:15:00+01:00', 'flying', 4786, 47.4480, -122.3088, 51.5074, -0.1278);
-      addVisit('2025-05-04T13:30:00+01:00', '2025-05-09T09:00:00+01:00', 51.5074, -0.1278, 'London Stay');
-      addActivity('2025-05-04T14:00:00+01:00', '2025-05-08T18:00:00+01:00', 'subway', 42, 51.5074, -0.1278, 51.5155, -0.0922);
-      addActivity('2025-05-09T11:15:00+01:00', '2025-05-09T14:40:00+02:00', 'flying', 785, 51.5074, -0.1278, 40.4168, -3.7038);
-      addVisit('2025-05-09T15:30:00+02:00', '2025-05-14T10:30:00+02:00', 40.4168, -3.7038, 'Madrid Stay');
-      addActivity('2025-05-14T13:00:00+02:00', '2025-05-14T18:30:00-07:00', 'flying', 5210, 40.4168, -3.7038, 47.4480, -122.3088);
+      // 5. Transatlantic Europe Adventure: SEA -> London Heathrow -> Madrid -> SEA (May 2025)
+      addActivity('2025-05-03T18:40:00-07:00', '2025-05-04T12:15:00+01:00', 'flying', 4786, 47.4484, -122.3086, 51.4715, -0.4880);
+      addVisit('2025-05-04T13:30:00+01:00', '2025-05-09T09:00:00+01:00', 51.4715, -0.4880, 'London Stay');
+      addActivity('2025-05-04T14:00:00+01:00', '2025-05-08T18:00:00+01:00', 'subway', 42, 51.4715, -0.4880, 51.5155, -0.0922);
+      addActivity('2025-05-09T11:15:00+01:00', '2025-05-09T14:40:00+02:00', 'flying', 785, 51.4715, -0.4880, 40.4895, -3.5643);
+      addVisit('2025-05-09T15:30:00+02:00', '2025-05-14T10:30:00+02:00', 40.4895, -3.5643, 'Madrid Stay');
+      addActivity('2025-05-14T13:00:00+02:00', '2025-05-14T18:30:00-07:00', 'flying', 5210, 40.4895, -3.5643, 47.4484, -122.3086);
 
       return sample;
     }
@@ -1675,6 +1404,30 @@
       // Print / Export PDF
       printBtn.addEventListener('click', () => {
         window.print();
+      });
+
+      // Map Layer Toggles (Flights, Drives, Visits)
+      document.getElementById('map-layer-toggles').addEventListener('click', (e) => {
+        const btn = e.target.closest('.layer-toggle');
+        if (!btn || !state.mapInstance) return;
+
+        const layerKey = btn.dataset.layer;
+        state.mapLayersVisible[layerKey] = !state.mapLayersVisible[layerKey];
+        const isActive = state.mapLayersVisible[layerKey];
+
+        btn.style.opacity = isActive ? '1' : '0.45';
+
+        const layerMap = {
+          flights: state.flightLayerGroup,
+          drives: state.driveLayerGroup,
+          visits: state.visitLayerGroup
+        };
+
+        const targetGroup = layerMap[layerKey];
+        if (targetGroup) {
+          if (isActive) targetGroup.addTo(state.mapInstance);
+          else state.mapInstance.removeLayer(targetGroup);
+        }
       });
 
       // Quick Map Zoom Pills
