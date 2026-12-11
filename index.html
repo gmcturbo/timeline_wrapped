@@ -595,6 +595,12 @@
       border-color: var(--accent-emerald);
     }
 
+    .layer-pill.roadtrips {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
     /* Explicit Fixed Pixel Height on Map Wrapper & Map Canvas */
     #map-wrapper {
       position: relative;
@@ -667,11 +673,67 @@
       gap: 6px;
     }
 
-    /* Top Destinations Card */
+    /* Top Spots, Restaurants & Stores Card */
     .destinations-card {
       display: flex;
       flex-direction: column;
-      max-height: 580px;
+      max-height: 615px;
+    }
+
+    .home-anchor-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .spots-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: #162032;
+      color: #94a3b8;
+      border: 1px solid #26354d;
+    }
+
+    .cat-tag.food { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+    .cat-tag.store { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+    .cat-tag.rec { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .cat-tag.travel { background: rgba(139, 92, 246, 0.16); color: #ddd6fe; border-color: rgba(139, 92, 246, 0.35); }
+
+    .enrich-drawer {
+      display: none;
+      padding: 11px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.38);
+      font-size: 11px;
+    }
+
+    .enrich-drawer.open {
+      display: block;
     }
 
     .destinations-scroll {
@@ -679,12 +741,12 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       padding-right: 4px;
     }
 
     .dest-item {
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 13px;
       background: rgba(11, 16, 26, 0.88);
       border: 1px solid var(--border-subtle);
@@ -876,6 +938,44 @@
       background: rgba(6, 182, 212, 0.2);
       color: #a5f3fc;
       border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+
+    .journey-badge.roadtrip {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .epic-trips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .epic-trip-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(11, 16, 26, 0.92);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.18s ease;
+    }
+
+    .epic-trip-card:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .waypoint-chain {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.45;
+      background: rgba(8, 12, 20, 0.7);
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(30, 41, 59, 0.8);
     }
 
     /* ===================================================================== */
@@ -1111,20 +1211,21 @@
       <section class="bento-card col-span-8">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Global Footprint &amp; Flight Arcs</h2>
-            <p id="map-subtitle" class="card-subtitle">Dark-mode OpenStreetMap • Glowing hubs sized by dwell hours</p>
+            <h2 class="card-title">Global Footprint, Road Trips &amp; Flight Arcs</h2>
+            <p id="map-subtitle" class="card-subtitle">Dark-mode OpenStreetMap • Stitched multi-day drives, flight arcs &amp; exact PlaceID venues</p>
           </div>
 
           <div class="map-toolbar no-print">
             <div id="layer-pills" class="pill-group">
               <button type="button" data-layer="flights" class="layer-pill flights">✈️ Flights</button>
-              <button type="button" data-layer="drives" class="layer-pill drives">🚗 Drives</button>
-              <button type="button" data-layer="visits" class="layer-pill visits">📍 Visits</button>
+              <button type="button" data-layer="roadtrips" class="layer-pill roadtrips">🛣️ Road Trips</button>
+              <button type="button" data-layer="drives" class="layer-pill drives">🚗 Local</button>
+              <button type="button" data-layer="visits" class="layer-pill visits">📍 Venues</button>
             </div>
 
             <button type="button" id="zoom-fit-btn" class="zoom-pill accent">Fit All</button>
             <button type="button" id="zoom-home-btn" class="zoom-pill">Home Hub</button>
-            <button type="button" id="zoom-getaway-btn" class="zoom-pill">Top Getaway</button>
+            <button type="button" id="zoom-getaway-btn" class="zoom-pill">Top Road Trip</button>
           </div>
         </div>
 
@@ -1138,26 +1239,74 @@
               Flight Arc
             </span>
             <span class="legend-item">
+              <span style="width:14px;height:3px;background:#f59e0b;display:inline-block;"></span>
+              Epic Road Trip (&gt;15 mi)
+            </span>
+            <span class="legend-item">
               <span style="width:14px;height:2px;background:#06b6d4;display:inline-block;"></span>
-              Ground Route
+              Local Drive
             </span>
             <span class="legend-item">
               <span style="width:9px;height:9px;border-radius:50%;background:#10b981;display:inline-block;"></span>
-              Destination Hub
+              Venue / Spot
             </span>
           </div>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- ROW 2 RIGHT: TOP DESTINATIONS BY DWELL TIME (SPAN 4)                -->
+      <!-- ROW 2 RIGHT: TOP SPOTS, RESTAURANTS & STORES (SPAN 4)               -->
       <!-- =================================================================== -->
       <section class="bento-card destinations-card col-span-4">
-        <div class="card-header">
+        <div class="card-header" style="margin-bottom:8px;">
           <div>
-            <h2 class="card-title">Top Destinations</h2>
-            <p class="card-subtitle">By Dwell Time • Click any hub to fly map or ✎ to rename</p>
+            <h2 class="card-title">Top Spots, Restaurants &amp; Stores</h2>
+            <p class="card-subtitle">Exact PlaceID clustering • Home/Work separated</p>
           </div>
+          <button type="button" id="toggle-enrich-btn" class="zoom-pill no-print" title="Auto-resolve PlaceIDs to business names">
+            ✨ Enrich Names
+          </button>
+        </div>
+
+        <!-- Home & Base Anchors Pill -->
+        <div id="home-anchor-banner" class="home-anchor-banner">
+          <span>🏠 <strong style="color:#ffffff;">Home Base:</strong> <span id="home-anchor-label">Detecting...</span></span>
+          <span id="home-anchor-stats" style="color:#6ee7b7;font-weight:600;">—</span>
+        </div>
+
+        <!-- Optional PlaceID Enrichment Drawer (OSM Nominatim + Google Places API) -->
+        <div id="enrich-drawer" class="enrich-drawer no-print">
+          <div style="font-weight:700;color:#ddd6fe;margin-bottom:6px;">Resolve Anonymous Google PlaceIDs</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <button type="button" id="nominatim-batch-btn" class="btn btn-secondary" style="padding:5px 9px;font-size:11px;flex:1;">
+              🗺️ Free Street/Plaza Lookup (Top 25)
+            </button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <input id="google-places-key" type="password" placeholder="Optional Google Places API Key..." style="flex:1;padding:5px 8px;border-radius:7px;background:#080c14;border:1px solid #334155;color:#fff;font-size:11px;outline:none;" />
+            <button type="button" id="google-places-run-btn" class="btn btn-primary" style="padding:5px 10px;font-size:11px;">
+              Enrich
+            </button>
+          </div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:5px;">
+            Resolves exact business names via Places API (New) and caches them locally in your browser.
+          </div>
+        </div>
+
+        <!-- Sort & Category Filter Toolbar -->
+        <div class="spots-toolbar no-print">
+          <div class="pill-group">
+            <button type="button" id="sort-visits-btn" class="zoom-pill accent" style="padding:4px 8px;">By Visits</button>
+            <button type="button" id="sort-hours-btn" class="zoom-pill" style="padding:4px 8px;">By Hours</button>
+          </div>
+          <select id="spot-cat-filter" style="background:#111827;border:1px solid #1e293b;color:#e2e8f0;border-radius:8px;padding:4px 8px;font-size:11px;outline:none;">
+            <option value="ALL">All Categories</option>
+            <option value="Restaurant / Cafe">🍽️ Restaurants &amp; Cafes</option>
+            <option value="Store / Shopping">🛍️ Stores &amp; Shopping</option>
+            <option value="Recreation / Club">🌲 Recreation &amp; Clubs</option>
+            <option value="Travel / Transit">✈️ Travel &amp; Hotels</option>
+            <option value="Other">📍 Other / Unlabeled</option>
+          </select>
         </div>
 
         <div id="destinations-list" class="destinations-scroll">
@@ -1165,13 +1314,39 @@
         </div>
 
         <div class="card-footer">
-          <span>Unique Coordinate Clusters</span>
-          <strong id="unique-clusters-count" style="color:#ffffff;">0 hubs</strong>
+          <span>Distinct PlaceID Venues</span>
+          <strong id="unique-clusters-count" style="color:#ffffff;">0 venues</strong>
         </div>
       </section>
 
       <!-- =================================================================== -->
-      <!-- ROW 3 LEFT: HOW YOU MOVED — MODE BREAKDOWN (SPAN 5)                 -->
+      <!-- ROW 3: EPIC ROAD TRIPS & MAJOR FLIGHT JOURNEYS (SPAN 12)            -->
+      <!-- =================================================================== -->
+      <section class="bento-card col-span-12">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Epic Road Trips &amp; Major Journeys</h2>
+            <p class="card-subtitle">Multi-day highway expeditions automatically stitched across fuel/rest stops, paired with your longest flights</p>
+          </div>
+          <div class="pill-group no-print" id="trip-filter-pills">
+            <button type="button" data-tripfilter="ALL" class="zoom-pill accent">All Epic Trips</button>
+            <button type="button" data-tripfilter="ROAD" class="zoom-pill">🛣️ Stitched Road Trips</button>
+            <button type="button" data-tripfilter="FLIGHT" class="zoom-pill">✈️ Long-Haul Flights</button>
+          </div>
+        </div>
+
+        <div id="epic-trips-grid" class="epic-trips-grid">
+          <!-- Populated dynamically with stitched multi-day road trips & major flights -->
+        </div>
+
+        <div class="card-footer">
+          <span id="epic-trips-summary">0 stitched multi-day road trips • 0 major flights</span>
+          <span>Click <strong>Plot Trip on Map</strong> on any expedition to highlight its full route &amp; waypoints above</span>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ROW 4 LEFT: HOW YOU MOVED — MODE BREAKDOWN (SPAN 5)                 -->
       <!-- =================================================================== -->
       <section class="bento-card col-span-5">
         <div class="card-header">
@@ -1197,39 +1372,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- ROW 3 RIGHT: MONTHLY MILEAGE RHYTHM (SPAN 7)                        -->
-      <!-- =================================================================== -->
-      <section class="bento-card col-span-7">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Monthly Mileage Rhythm</h2>
-            <p class="card-subtitle">Total distance covered per month (Air vs. Ground)</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;font-size:12px;">
-            <span style="display:inline-flex;align-items:center;gap:5px;color:#c4b5fd;">
-              <span style="width:10px;height:10px;border-radius:3px;background:#8b5cf6;display:inline-block;"></span>Air Miles
-            </span>
-            <span style="display:inline-flex;align-items:center;gap:5px;color:#6ee7b7;">
-              <span style="width:10px;height:10px;border-radius:3px;background:#10b981;display:inline-block;"></span>Ground Miles
-            </span>
-            <span id="peak-month-badge" style="padding:3px 9px;border-radius:999px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;font-size:11px;font-weight:600;">
-              Peak: —
-            </span>
-          </div>
-        </div>
-
-        <div id="monthly-chart-box" class="monthly-svg-box">
-          <!-- Inline SVG Stacked Bar Chart -->
-        </div>
-
-        <div class="card-footer">
-          <span id="monthly-avg-miles">Monthly Average: 0 mi</span>
-          <span id="monthly-count-label">Months Tracked: 0</span>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- ROW 4 LEFT: CIRCADIAN MOVEMENT CLOCK 7x24 HEATMAP (SPAN 6)          -->
+      <!-- ROW 5 LEFT: CIRCADIAN MOVEMENT CLOCK 7x24 HEATMAP (SPAN 6)          -->
       <!-- =================================================================== -->
       <section class="bento-card col-span-6">
         <div class="card-header">
@@ -1258,13 +1401,13 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- ROW 4 RIGHT: LONGEST SINGLE JOURNEYS (SPAN 6)                       -->
+      <!-- ROW 5 RIGHT: LONGEST SINGLE SEGMENTS (SPAN 6)                       -->
       <!-- =================================================================== -->
       <section class="bento-card col-span-6">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Longest Single Journeys</h2>
-            <p class="card-subtitle">Your biggest individual flights and road-trip legs</p>
+            <h2 class="card-title">Longest Single Segments</h2>
+            <p class="card-subtitle">Individual non-stop flight and highway driving legs</p>
           </div>
         </div>
 
@@ -1290,16 +1433,22 @@
     const state = {
       records: [],
       selectedYear: 'ALL',
-      customNicknames: {},
+      spotSortMode: 'VISITS', // 'VISITS' | 'HOURS'
+      spotCategoryFilter: 'ALL',
+      tripFilter: 'ALL', // 'ALL' | 'ROAD' | 'FLIGHT'
+      customVenues: {}, // { [venueKey]: { name, category } }
       map: null,
       useSvgFallbackMap: false,
       layers: {
         flights: null,
+        roadtrips: null,
         drives: null,
-        visits: null
+        visits: null,
+        highlight: null
       },
       layerVisibility: {
         flights: true,
+        roadtrips: true,
         drives: true,
         visits: true
       },
@@ -1308,54 +1457,174 @@
     };
 
     /**
-     * Known Regional & Airport Hubs for immediate human-readable hub names
+     * Pre-Seeded Known PlaceID & Micro-Coordinate Venue Dictionary
+     * Maps common PlaceIDs & exact venue coordinates across Bellevue, Redmond, Seattle,
+     * Cle Elum / Suncadia, California, Austin, Toronto, London, and Madrid.
      */
-    const KNOWN_HUBS = [
-      { name: 'Bellevue Home Hub, WA', lat: 47.6337, lng: -122.1606, radiusKm: 4.5 },
-      { name: 'Downtown Bellevue, WA', lat: 47.6142, lng: -122.1992, radiusKm: 5.5 },
-      { name: 'Bellevue / Eastside, WA', lat: 47.6200, lng: -122.1800, radiusKm: 16 },
-      { name: 'Seattle, WA', lat: 47.6062, lng: -122.3321, radiusKm: 15 },
-      { name: 'Sea-Tac Airport (SEA)', lat: 47.4484, lng: -122.3086, radiusKm: 5 },
-      { name: 'Cle Elum / Suncadia, WA', lat: 47.2161, lng: -121.0503, radiusKm: 24 },
-      { name: 'Toronto Pearson / City, ON', lat: 43.6700, lng: -79.3900, radiusKm: 38 },
-      { name: 'London Heathrow / City, UK', lat: 51.5100, lng: -0.1800, radiusKm: 42 },
-      { name: 'Madrid, Spain', lat: 40.4200, lng: -3.7000, radiusKm: 38 },
-      { name: 'Phoenix / Tempe, AZ', lat: 33.4300, lng: -111.9400, radiusKm: 42 },
-      { name: 'Austin, TX', lat: 30.3900, lng: -97.7200, radiusKm: 38 },
-      { name: 'San Luis Obispo, CA', lat: 35.2800, lng: -120.6600, radiusKm: 35 },
-      { name: 'Orange County / Laguna, CA', lat: 33.5000, lng: -117.6600, radiusKm: 45 },
-      { name: 'Los Angeles, CA', lat: 34.0522, lng: -118.2437, radiusKm: 35 },
-      { name: 'San Francisco Bay Area, CA', lat: 37.7749, lng: -122.4194, radiusKm: 45 },
-      { name: 'New York City, NY', lat: 40.7128, lng: -74.0060, radiusKm: 40 },
-      { name: 'Chicago, IL', lat: 41.8781, lng: -87.6298, radiusKm: 40 },
-      { name: 'Denver, CO', lat: 39.7392, lng: -104.9903, radiusKm: 40 },
-      { name: 'Vancouver, BC', lat: 49.2827, lng: -123.1207, radiusKm: 30 },
-      { name: 'Portland, OR', lat: 45.5152, lng: -122.6784, radiusKm: 30 }
+    const KNOWN_VENUES_BY_PLACE_ID = {
+      'ChIJ6VrBxqptkFQRQRS_L9RuZCE': { name: 'Bellevue Square / Lincoln Square', category: 'Store / Shopping' },
+      'ChIJ39UebI-HkFQRlQ2g4R4528A': { name: 'Sea-Tac International Airport (SEA)', category: 'Travel / Transit' },
+      'ChIJVTPokNvQkFQRmtVEaUZlJRA': { name: 'Downtown Bellevue Dining & Retail', category: 'Restaurant / Cafe' },
+      'ChIJs21s9B1tkFQRg7w3_l2h88A': { name: 'Suncadia Resort & Lodge, Cle Elum', category: 'Recreation / Club' },
+      'ChIJN1t_tDeuEmsRUsoyG83frY4': { name: 'Redmond Town Center', category: 'Store / Shopping' }
+    };
+
+    const KNOWN_MICRO_VENUES = [
+      { name: 'Bellevue Square / Lincoln Square', category: 'Store / Shopping', lat: 47.6156, lng: -122.2039, radiusKm: 0.45 },
+      { name: 'Old Bellevue Main Street Dining', category: 'Restaurant / Cafe', lat: 47.6102, lng: -122.2055, radiusKm: 0.35 },
+      { name: 'Bravern / NE 8th Dining District', category: 'Restaurant / Cafe', lat: 47.6174, lng: -122.1923, radiusKm: 0.35 },
+      { name: 'Crossroads Bellevue Market & Eateries', category: 'Restaurant / Cafe', lat: 47.6186, lng: -122.1297, radiusKm: 0.45 },
+      { name: 'Factoria Village Shopping & Dining', category: 'Store / Shopping', lat: 47.5772, lng: -122.1705, radiusKm: 0.45 },
+      { name: 'Kirkland Waterfront Cafe & Shops', category: 'Restaurant / Cafe', lat: 47.6769, lng: -122.2060, radiusKm: 0.5 },
+      { name: 'Redmond Town Center', category: 'Store / Shopping', lat: 47.6694, lng: -122.1215, radiusKm: 0.5 },
+      { name: 'University Village, Seattle', category: 'Store / Shopping', lat: 47.6626, lng: -122.2991, radiusKm: 0.45 },
+      { name: 'Pike Place / Downtown Seattle', category: 'Restaurant / Cafe', lat: 47.6097, lng: -122.3422, radiusKm: 0.55 },
+      { name: 'Sea-Tac Airport (SEA)', category: 'Travel / Transit', lat: 47.4484, lng: -122.3086, radiusKm: 2.2 },
+      { name: 'Suncadia Lodge & Swiftwater Cellars', category: 'Recreation / Club', lat: 47.2161, lng: -121.0503, radiusKm: 2.5 },
+      { name: 'Cle Elum Bakery & Pioneer Coffee', category: 'Restaurant / Cafe', lat: 47.1954, lng: -120.9392, radiusKm: 1.2 },
+      { name: 'Downtown San Luis Obispo / Higuera St', category: 'Restaurant / Cafe', lat: 35.2804, lng: -120.6625, radiusKm: 1.2 },
+      { name: 'Laguna Beach / South Coast Plaza, CA', category: 'Store / Shopping', lat: 33.5427, lng: -117.7854, radiusKm: 2.5 },
+      { name: 'Downtown Austin / Congress Ave, TX', category: 'Restaurant / Cafe', lat: 30.2672, lng: -97.7431, radiusKm: 2.5 },
+      { name: 'Old Town Fort Collins, CO', category: 'Restaurant / Cafe', lat: 40.5853, lng: -105.0844, radiusKm: 3.0 },
+      { name: 'Downtown Toronto / Yorkville, ON', category: 'Restaurant / Cafe', lat: 43.6708, lng: -79.3930, radiusKm: 2.5 },
+      { name: 'Soho / Covent Garden, London', category: 'Restaurant / Cafe', lat: 51.5136, lng: -0.1365, radiusKm: 2.5 },
+      { name: 'Salamanca / Plaza Mayor, Madrid', category: 'Restaurant / Cafe', lat: 40.4200, lng: -3.6880, radiusKm: 2.5 }
     ];
 
     /**
-     * Load & Persist Custom Nicknames safely
+     * Coarse City/Region Lookup for Road-Trip Waypoint Naming
+     */
+    const REGION_WAYPOINTS = [
+      { name: 'Bellevue, WA', lat: 47.615, lng: -122.19, radiusKm: 22 },
+      { name: 'Seattle, WA', lat: 47.606, lng: -122.332, radiusKm: 18 },
+      { name: 'Tacoma, WA', lat: 47.2529, lng: -122.4443, radiusKm: 20 },
+      { name: 'Cle Elum, WA', lat: 47.20, lng: -120.98, radiusKm: 25 },
+      { name: 'Ellensburg, WA', lat: 46.9965, lng: -120.5478, radiusKm: 20 },
+      { name: 'Yakima, WA', lat: 46.6021, lng: -120.5059, radiusKm: 25 },
+      { name: 'Tri-Cities, WA', lat: 46.2396, lng: -119.1006, radiusKm: 30 },
+      { name: 'Portland, OR', lat: 45.5152, lng: -122.6784, radiusKm: 30 },
+      { name: 'Salem, OR', lat: 44.9429, lng: -123.0351, radiusKm: 22 },
+      { name: 'Eugene, OR', lat: 44.0521, lng: -123.0868, radiusKm: 25 },
+      { name: 'Medford / Ashland, OR', lat: 42.3265, lng: -122.8756, radiusKm: 30 },
+      { name: 'Pendleton, OR', lat: 45.6721, lng: -118.7886, radiusKm: 25 },
+      { name: 'Boise, ID', lat: 43.6150, lng: -116.2023, radiusKm: 35 },
+      { name: 'Twin Falls, ID', lat: 42.5558, lng: -114.4701, radiusKm: 30 },
+      { name: 'Salt Lake City, UT', lat: 40.7608, lng: -111.8910, radiusKm: 40 },
+      { name: 'Rock Springs, WY', lat: 41.5875, lng: -109.2029, radiusKm: 35 },
+      { name: 'Laramie / Cheyenne, WY', lat: 41.3114, lng: -105.5911, radiusKm: 45 },
+      { name: 'Fort Collins, CO', lat: 40.5853, lng: -105.0844, radiusKm: 30 },
+      { name: 'Denver, CO', lat: 39.7392, lng: -104.9903, radiusKm: 35 },
+      { name: 'Redding, CA', lat: 40.5865, lng: -122.3917, radiusKm: 30 },
+      { name: 'Sacramento, CA', lat: 38.5816, lng: -121.4944, radiusKm: 35 },
+      { name: 'San Francisco Bay Area, CA', lat: 37.7749, lng: -122.4194, radiusKm: 45 },
+      { name: 'Paso Robles, CA', lat: 35.6369, lng: -120.6545, radiusKm: 22 },
+      { name: 'San Luis Obispo, CA', lat: 35.2828, lng: -120.6596, radiusKm: 25 },
+      { name: 'Santa Barbara, CA', lat: 34.4208, lng: -119.6982, radiusKm: 25 },
+      { name: 'Los Angeles, CA', lat: 34.0522, lng: -118.2437, radiusKm: 35 },
+      { name: 'Orange County, CA', lat: 33.54, lng: -117.75, radiusKm: 35 },
+      { name: 'Phoenix, AZ', lat: 33.4484, lng: -112.0740, radiusKm: 40 },
+      { name: 'Austin, TX', lat: 30.2672, lng: -97.7431, radiusKm: 35 },
+      { name: 'Toronto, ON', lat: 43.6532, lng: -79.3832, radiusKm: 35 },
+      { name: 'London, UK', lat: 51.5072, lng: -0.1276, radiusKm: 40 },
+      { name: 'Madrid, Spain', lat: 40.4168, lng: -3.7038, radiusKm: 35 }
+    ];
+
+    /**
+     * Load & Persist Custom Venue Names & Categories safely
      */
     try {
-      const saved = localStorage.getItem('timeline_wrapped_custom_hubs_v2');
-      if (saved) state.customNicknames = JSON.parse(saved);
+      const savedVenues = localStorage.getItem('timeline_wrapped_venues_v3');
+      if (savedVenues) state.customVenues = JSON.parse(savedVenues);
+      const savedApiKey = localStorage.getItem('timeline_wrapped_gplaces_key');
+      if (savedApiKey) {
+        const keyInput = document.getElementById('google-places-key');
+        if (keyInput) keyInput.value = savedApiKey;
+      }
     } catch (_) {}
 
-    function persistNicknames() {
+    function persistCustomVenues() {
       try {
-        localStorage.setItem('timeline_wrapped_custom_hubs_v2', JSON.stringify(state.customNicknames));
+        localStorage.setItem('timeline_wrapped_venues_v3', JSON.stringify(state.customVenues));
       } catch (_) {}
     }
 
     /**
-     * Utilities: HTML Escape, Toast, Error Guard, Haversine
+     * Resolve Fine-Grained Venue Name & Category (by exact PlaceID or ~35m micro-cluster)
      */
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function getVenueMetadata(lat, lng, venueKey, placeId, semanticType) {
+      if (venueKey && state.customVenues[venueKey]) {
+        return {
+          name: state.customVenues[venueKey].name,
+          category: state.customVenues[venueKey].category || 'Other',
+          isNamed: true
+        };
+      }
+      if (placeId && state.customVenues[placeId]) {
+        return {
+          name: state.customVenues[placeId].name,
+          category: state.customVenues[placeId].category || 'Other',
+          isNamed: true
+        };
+      }
+      if (placeId && KNOWN_VENUES_BY_PLACE_ID[placeId]) {
+        return {
+          name: KNOWN_VENUES_BY_PLACE_ID[placeId].name,
+          category: KNOWN_VENUES_BY_PLACE_ID[placeId].category,
+          isNamed: true
+        };
+      }
+
+      let best = null;
+      let bestDist = Infinity;
+      for (let i = 0; i < KNOWN_MICRO_VENUES.length; i++) {
+        const v = KNOWN_MICRO_VENUES[i];
+        const d = haversineKm(lat, lng, v.lat, v.lng);
+        if (d <= v.radiusKm && d < bestDist) {
+          bestDist = d;
+          best = v;
+        }
+      }
+      if (best) {
+        return { name: best.name, category: best.category, isNamed: true };
+      }
+
+      const cityHint = getRegionCityName(lat, lng, false);
+      const cleanSem =
+        semanticType &&
+        !['unknown', 'searched address', 'inferred home', 'inferred work', 'visited place'].includes(
+          String(semanticType).toLowerCase()
+        )
+          ? semanticType
+          : null;
+
+      if (cleanSem) {
+        return { name: `${cleanSem} • ${cityHint}`, category: 'Other', isNamed: true };
+      }
+
+      const shortId = placeId ? ` • ID …${placeId.slice(-6)}` : '';
+      return {
+        name: `Venue in ${cityHint} (${lat.toFixed(4)}°, ${lng.toFixed(4)}°)${shortId}`,
+        category: 'Other',
+        isNamed: false
+      };
+    }
+
+    /**
+     * Resolve City / Highway Waypoint Name for Road Trips & Routes
+     */
+    function getRegionCityName(lat, lng, includeCoordsFallback = true) {
+      let best = null;
+      let bestDist = Infinity;
+      for (let i = 0; i < REGION_WAYPOINTS.length; i++) {
+        const r = REGION_WAYPOINTS[i];
+        const d = haversineKm(lat, lng, r.lat, r.lng);
+        if (d <= r.radiusKm && d < bestDist) {
+          bestDist = d;
+          best = r.name;
+        }
+      }
+      if (best) return best;
+      return includeCoordsFallback ? `${lat.toFixed(2)}°, ${lng.toFixed(2)}°` : `${lat.toFixed(2)}°, ${lng.toFixed(2)}°`;
     }
 
     function showToast(message) {
@@ -1599,16 +1868,18 @@
         } else if (entry.visit) {
           const vis = entry.visit;
           const hLevel = parseInt(vis.hierarchyLevel ?? '0', 10);
-          // Skip sub-visits (hierarchyLevel > 0) so indoor venues don't double-count against parent venue
+          // Skip indoor sub-visits (hierarchyLevel > 0) so mall sub-stores don't double-count against main venue
           if (Number.isFinite(hLevel) && hLevel > 0) continue;
 
           const topCand = vis.topCandidate || {};
           const coords = parseCoords(topCand.placeLocation || vis.placeLocation);
+          const placeId = topCand.placeID || topCand.placeId || vis.placeID || null;
           records.push({
             kind: 'visit',
             startTime,
             endTime,
             coords,
+            placeId,
             hierarchyLevel: 0,
             semanticType: topCand.semanticType || 'Visited Place'
           });
@@ -1638,7 +1909,8 @@
     }
 
     /**
-     * Aggregate 100% of Records into Infographic Metrics
+     * Aggregate 100% of Records into Infographic Metrics,
+     * Fine-Grained PlaceID Venues, and Stitched Multi-Day Road Trips
      */
     function computeAnalytics(records, yearFilter) {
       const METERS_TO_MILES = 0.000621371;
@@ -1657,8 +1929,9 @@
       const monthlyMap = {}; // YYYY-MM
       const heatmap = Array.from({ length: 7 }, () => Array(24).fill(0)); // Row 0 = Mon ... Row 6 = Sun
       const activeDaysSet = new Set();
-      const clustersMap = new Map();
+      const venuesMap = new Map();
       const journeys = [];
+      const chronologicalRecords = [];
 
       let minTs = Infinity;
       let maxTs = -Infinity;
@@ -1684,7 +1957,18 @@
         if (sMs < minTs) minTs = sMs;
         if (eMs > maxTs) maxTs = eMs;
 
-        activeDaysSet.add(start.toISOString().slice(0, 10));
+        const dayIso = start.toISOString().slice(0, 10);
+        activeDaysSet.add(dayIso);
+
+        chronologicalRecords.push({
+          ...rec,
+          startObj: start,
+          endObj: end,
+          sMs,
+          eMs,
+          dayIso,
+          durationHrs
+        });
 
         if (rec.kind === 'activity' || rec.kind === 'path') {
           const miles = (Number(rec.distanceMeters) || 0) * METERS_TO_MILES;
@@ -1719,6 +2003,7 @@
               mode: mKey,
               miles,
               durationHrs,
+              sMs,
               dateLabel: start.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
               startCoords: rec.startCoords,
               endCoords: rec.endCoords
@@ -1726,37 +2011,80 @@
           }
         } else if (rec.kind === 'visit' && rec.coords) {
           totalStopsCount++;
-          // Cluster by ~2 decimal places (~1.1 km radius) so regional hubs consolidate cleanly
-          const latRound = rec.coords.lat.toFixed(2);
-          const lngRound = rec.coords.lng.toFixed(2);
-          const clusterKey = `hub_${latRound}_${lngRound}`;
+          // Fine-grained clustering: exact PlaceID when available, otherwise ~35m micro-grid (3.5 decimals)
+          const microLat = (Math.round(rec.coords.lat * 3000) / 3000).toFixed(4);
+          const microLng = (Math.round(rec.coords.lng * 3000) / 3000).toFixed(4);
+          const venueKey = rec.placeId ? `pid_${rec.placeId}` : `geo_${microLat}_${microLng}`;
 
-          if (!clustersMap.has(clusterKey)) {
-            clustersMap.set(clusterKey, {
-              key: clusterKey,
+          if (!venuesMap.has(venueKey)) {
+            venuesMap.set(venueKey, {
+              key: venueKey,
+              placeId: rec.placeId || null,
               lat: rec.coords.lat,
               lng: rec.coords.lng,
               visitCount: 0,
               totalHours: 0,
+              overnightVisits: 0,
               semanticType: rec.semanticType
             });
           }
-          const c = clustersMap.get(clusterKey);
-          c.visitCount += 1;
-          c.totalHours += durationHrs;
-          c.lat = (c.lat * (c.visitCount - 1) + rec.coords.lat) / c.visitCount;
-          c.lng = (c.lng * (c.visitCount - 1) + rec.coords.lng) / c.visitCount;
+          const v = venuesMap.get(venueKey);
+          v.visitCount += 1;
+          v.totalHours += durationHrs;
+          if (start.getHours() >= 22 || start.getHours() <= 5 || durationHrs >= 6.5) {
+            v.overnightVisits += 1;
+          }
+          v.lat = (v.lat * (v.visitCount - 1) + rec.coords.lat) / v.visitCount;
+          v.lng = (v.lng * (v.visitCount - 1) + rec.coords.lng) / v.visitCount;
         }
       }
 
-      // Finalize Coordinate Clusters
-      const clusters = Array.from(clustersMap.values()).map((c) => ({
-        ...c,
-        label: getClusterLabel(c.lat, c.lng, c.key, c.semanticType)
-      }));
-      clusters.sort((a, b) => b.totalHours - a.totalHours || b.visitCount - a.visitCount);
+      // Finalize Fine-Grained Venues & Identify Home / Base Anchors
+      const allVenues = Array.from(venuesMap.values()).map((v) => {
+        const meta = getVenueMetadata(v.lat, v.lng, v.key, v.placeId, v.semanticType);
+        return {
+          ...v,
+          label: meta.name,
+          category: meta.category,
+          isNamed: meta.isNamed
+        };
+      });
 
-      // Finalize Journeys
+      // Detect Home Base (highest total dwell hours with overnight stays)
+      const byHours = [...allVenues].sort((a, b) => b.totalHours - a.totalHours);
+      const homeAnchor = byHours[0] || null;
+
+      // Separate Home/Work Base Anchors (<150m from Home) from Restaurants, Stores & Spots
+      const spotsList = [];
+      let homeClusterHours = 0;
+      let homeClusterVisits = 0;
+
+      for (let i = 0; i < allVenues.length; i++) {
+        const v = allVenues[i];
+        const isHome =
+          homeAnchor &&
+          (v.key === homeAnchor.key ||
+            (haversineKm(v.lat, v.lng, homeAnchor.lat, homeAnchor.lng) < 0.18 &&
+              v.overnightVisits >= 3 &&
+              v.totalHours > 40));
+
+        if (isHome) {
+          homeClusterHours += v.totalHours;
+          homeClusterVisits += v.visitCount;
+        } else {
+          spotsList.push(v);
+        }
+      }
+
+      // =====================================================================
+      // MULTI-LEG ROAD TRIP STITCHER
+      // Stitches consecutive driving/ground days when >60 mi from Home Base
+      // OR when >120 miles are driven in a single day/24h expedition window.
+      // =====================================================================
+      chronologicalRecords.sort((a, b) => a.sMs - b.sMs);
+      const epicRoadTrips = stitchMultiDayRoadTrips(chronologicalRecords, homeAnchor, METERS_TO_MILES);
+
+      // Finalize Individual Journeys
       journeys.sort((a, b) => b.miles - a.miles);
 
       // Summary Totals
@@ -1826,14 +2154,14 @@
 
       // Persona
       const airShare = totalMiles > 0 ? airMiles / totalMiles : 0;
-      let personaTitle = 'Transatlantic & Mountain Explorer';
-      let personaDesc = 'Long-haul international & domestic flights paired with scenic highway escapes.';
+      let personaTitle = 'Cross-Country Road Tripper & Flyer';
+      let personaDesc = `${epicRoadTrips.length} stitched multi-day highway expeditions paired with ${flightCount} flights.`;
       if (airShare < 0.35 && groundMiles > 1500) {
-        personaTitle = 'Pacific Northwest Highway Navigator';
-        personaDesc = 'Strong regional road-trip mileage linking home routines with mountain and city destinations.';
+        personaTitle = 'Interstate Highway Navigator';
+        personaDesc = 'High-mileage multi-day road trips connecting Pacific Northwest, Mountain & Coastal hubs.';
       } else if (airShare >= 0.65) {
-        personaTitle = 'Global Jetsetter & Frequent Flyer';
-        personaDesc = `${Math.round(airShare * 100)}% of your total distance was covered in the air across major hubs.`;
+        personaTitle = 'Global Jetsetter & Road Explorer';
+        personaDesc = `${Math.round(airShare * 100)}% of total miles in the air, plus ${epicRoadTrips.length} long-distance road trips.`;
       }
 
       return {
@@ -1860,9 +2188,188 @@
         heatmap,
         peakWindowStr: `${fmtHour(peakHour)} – ${fmtHour((peakHour + 2) % 24)}`,
         weekdaySplitStr: `${weekdayPct}% Weekday / ${100 - weekdayPct}% Weekend`,
-        clusters,
+        allVenues,
+        spotsList,
+        homeAnchor,
+        homeClusterHours,
+        homeClusterVisits,
+        epicRoadTrips,
         journeys
       };
+    }
+
+    /**
+     * Multi-Leg Road Trip Stitcher
+     * Groups consecutive days of ground driving into complete expeditions when away from Home (>60 mi)
+     * or covering >120 miles in a day, preserving full polylines and intermediate city waypoints.
+     */
+    function stitchMultiDayRoadTrips(chronologicalRecords, homeAnchor, metersToMiles) {
+      const homeLat = homeAnchor ? homeAnchor.lat : 47.6337;
+      const homeLng = homeAnchor ? homeAnchor.lng : -122.1606;
+      const HOME_RADIUS_MI = 60;
+      const KM_TO_MI = 0.621371;
+
+      const distFromHomeMi = (coords) => {
+        if (!coords) return 0;
+        return haversineKm(homeLat, homeLng, coords.lat, coords.lng) * KM_TO_MI;
+      };
+
+      // Build daily ground summary buckets
+      const dayBuckets = new Map();
+      for (let i = 0; i < chronologicalRecords.length; i++) {
+        const r = chronologicalRecords[i];
+        if (r.kind !== 'activity' && r.kind !== 'path') continue;
+        if (r.mode === 'Flying') continue;
+
+        const miles = (Number(r.distanceMeters) || 0) * metersToMiles;
+        if (miles < 0.4) continue;
+
+        if (!dayBuckets.has(r.dayIso)) {
+          dayBuckets.set(r.dayIso, {
+            dayIso: r.dayIso,
+            sMs: r.sMs,
+            driveMiles: 0,
+            driveHours: 0,
+            maxDistFromHomeMi: 0,
+            endDistFromHomeMi: 0,
+            legs: []
+          });
+        }
+        const b = dayBuckets.get(r.dayIso);
+        b.driveMiles += miles;
+        b.driveHours += r.durationHrs;
+
+        const sDist = distFromHomeMi(r.startCoords);
+        const eDist = distFromHomeMi(r.endCoords);
+        b.maxDistFromHomeMi = Math.max(b.maxDistFromHomeMi, sDist, eDist);
+        if (r.endCoords) b.endDistFromHomeMi = eDist;
+
+        b.legs.push({
+          mode: r.mode,
+          miles,
+          durationHrs: r.durationHrs,
+          startCoords: r.startCoords,
+          endCoords: r.endCoords
+        });
+      }
+
+      const days = Array.from(dayBuckets.values()).sort((a, b) => a.dayIso.localeCompare(b.dayIso));
+      const stitched = [];
+      let curTrip = null;
+
+      const finalizeTrip = (trip) => {
+        if (!trip || trip.totalMiles < 115) return;
+        const firstLeg = trip.legs[0];
+        const lastLeg = trip.legs[trip.legs.length - 1];
+        const originName = firstLeg?.startCoords ? getRegionCityName(firstLeg.startCoords.lat, firstLeg.startCoords.lng) : 'Origin';
+        const destName = lastLeg?.endCoords ? getRegionCityName(lastLeg.endCoords.lat, lastLeg.endCoords.lng) : 'Destination';
+
+        // Extract intermediate city waypoints & max-distance turnaround point
+        const waypoints = [originName];
+        let furthestPoint = null;
+        let furthestMi = -1;
+
+        for (let k = 0; k < trip.legs.length; k++) {
+          const lg = trip.legs[k];
+          if (lg.endCoords) {
+            const dHome = distFromHomeMi(lg.endCoords);
+            if (dHome > furthestMi) {
+              furthestMi = dHome;
+              furthestPoint = lg.endCoords;
+            }
+            const city = getRegionCityName(lg.endCoords.lat, lg.endCoords.lng, false);
+            if (!city.includes('°') && waypoints[waypoints.length - 1] !== city) {
+              waypoints.push(city);
+            }
+          }
+        }
+        if (waypoints[waypoints.length - 1] !== destName) {
+          waypoints.push(destName);
+        }
+
+        // Handle round-trips (e.g., Bellevue -> Cle Elum -> Bellevue) cleanly
+        let displayTitle = `${originName} → ${destName}`;
+        if (originName === destName && furthestPoint) {
+          const turnaroundCity = getRegionCityName(furthestPoint.lat, furthestPoint.lng);
+          if (turnaroundCity !== originName) {
+            displayTitle = `${originName} ⇄ ${turnaroundCity} (Round-Trip)`;
+          }
+        }
+
+        const startDateStr = new Date(trip.startMs).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const endDateStr = new Date(trip.endMs).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const dayCount = Math.max(1, Math.round((new Date(trip.endDayIso) - new Date(trip.startDayIso)) / 86400000) + 1);
+
+        stitched.push({
+          id: `roadtrip_${trip.startDayIso}_${stitched.length}`,
+          type: 'ROAD',
+          title: displayTitle,
+          waypoints: waypoints.slice(0, 7),
+          totalMiles: trip.totalMiles,
+          totalHours: trip.totalHours,
+          dayCount,
+          dateRange: dayCount > 1 ? `${startDateStr} – ${endDateStr}` : startDateStr,
+          startMs: trip.startMs,
+          legs: trip.legs
+        });
+      };
+
+      for (let i = 0; i < days.length; i++) {
+        const d = days[i];
+        const isExpeditionDay = d.maxDistFromHomeMi > HOME_RADIUS_MI || d.driveMiles >= 120;
+
+        if (!isExpeditionDay) {
+          if (curTrip) {
+            finalizeTrip(curTrip);
+            curTrip = null;
+          }
+          continue;
+        }
+
+        if (!curTrip) {
+          curTrip = {
+            startDayIso: d.dayIso,
+            endDayIso: d.dayIso,
+            startMs: d.sMs,
+            endMs: d.sMs,
+            totalMiles: d.driveMiles,
+            totalHours: d.driveHours,
+            legs: [...d.legs]
+          };
+        } else {
+          const gapDays = Math.round((new Date(d.dayIso) - new Date(curTrip.endDayIso)) / 86400000);
+          // Stitch consecutive travel days (or 1 rest day at destination before return leg)
+          if (gapDays <= 2) {
+            curTrip.endDayIso = d.dayIso;
+            curTrip.endMs = d.sMs;
+            curTrip.totalMiles += d.driveMiles;
+            curTrip.totalHours += d.driveHours;
+            curTrip.legs.push(...d.legs);
+
+            // If we returned back inside Home Radius on this day, close out the outbound/return trip cleanly
+            if (d.endDistFromHomeMi <= 20 && d.driveMiles > 50) {
+              finalizeTrip(curTrip);
+              curTrip = null;
+            }
+          } else {
+            finalizeTrip(curTrip);
+            curTrip = {
+              startDayIso: d.dayIso,
+              endDayIso: d.dayIso,
+              startMs: d.sMs,
+              endMs: d.sMs,
+              totalMiles: d.driveMiles,
+              totalHours: d.driveHours,
+              legs: [...d.legs]
+            };
+          }
+        }
+      }
+
+      if (curTrip) finalizeTrip(curTrip);
+
+      stitched.sort((a, b) => b.totalMiles - a.totalMiles);
+      return stitched;
     }
 
     /**
@@ -1884,13 +2391,16 @@
         const headlinePrefix = state.selectedYear === 'ALL' ? 'Your Timeline' : `Your ${state.selectedYear}`;
         document.getElementById('hero-headline').textContent = `${headlinePrefix} in Motion`;
 
-        const top3Names = stats.clusters
+        const homeCity = stats.homeAnchor ? getRegionCityName(stats.homeAnchor.lat, stats.homeAnchor.lng) : 'Bellevue, WA';
+        const topSpotNames = [...stats.spotsList]
+          .sort((a, b) => b.visitCount - a.visitCount)
           .slice(0, 3)
-          .map((c) => c.label.split(',')[0])
+          .map((s) => s.label.split('•')[0].trim())
           .join(', ');
-        document.getElementById('hero-narrative').textContent = top3Names
-          ? `Anchored around ${top3Names}, spanning ${stats.clusters.length.toLocaleString()} distinct geographic hubs and ${stats.totalStopsCount.toLocaleString()} recorded stops.`
-          : 'A visual summary of every flight, drive, walk, and visited hub in your Google Timeline.';
+
+        document.getElementById('hero-narrative').textContent =
+          `Anchored at ${homeCity}, featuring ${stats.epicRoadTrips.length} stitched multi-day road trips, ${stats.flightCount} flights, and ${stats.spotsList.length.toLocaleString()} distinct restaurants, stores & venues` +
+          (topSpotNames ? ` including ${topSpotNames}.` : '.');
 
         document.getElementById('persona-title').textContent = stats.personaTitle;
         document.getElementById('persona-desc').textContent = stats.personaDesc;
@@ -1903,7 +2413,7 @@
         document.getElementById('kpi-flight-count').textContent = `${stats.flightCount.toLocaleString()} flights taken`;
 
         document.getElementById('kpi-ground-mi').textContent = `${Math.round(stats.groundMiles).toLocaleString()} mi`;
-        document.getElementById('kpi-drive-count').textContent = `${stats.driveCount.toLocaleString()} driving legs`;
+        document.getElementById('kpi-drive-count').textContent = `${stats.epicRoadTrips.length} epic road trips • ${stats.driveCount.toLocaleString()} legs`;
 
         document.getElementById('kpi-transit-hrs').textContent = `${Math.round(stats.totalHours).toLocaleString()} hrs`;
         document.getElementById('kpi-transit-days').textContent = `${(stats.totalHours / 24).toFixed(1)} full days in motion`;
@@ -1911,16 +2421,17 @@
         document.getElementById('kpi-top-mode').textContent = stats.topMode === 'Passenger Vehicle' ? 'Driving' : stats.topMode;
         document.getElementById('kpi-top-mode-share').textContent = `${stats.topModeShare}% of total distance`;
 
-        document.getElementById('kpi-hub-count').textContent = `${stats.clusters.length.toLocaleString()} hubs`;
-        document.getElementById('kpi-stop-count').textContent = `${stats.totalStopsCount.toLocaleString()} recorded stops`;
+        document.getElementById('kpi-hub-count').textContent = `${stats.spotsList.length.toLocaleString()} spots`;
+        document.getElementById('kpi-stop-count').textContent = `${stats.totalStopsCount.toLocaleString()} recorded visits`;
 
         // Render All Sub-Panels
-        renderTopDestinations(stats.clusters);
+        renderTopSpotsPanel(stats);
+        renderEpicTripsPanel(stats.epicRoadTrips, stats.journeys);
         renderModeDonutAndBars(stats.modes, stats.totalMiles, stats.totalLegs, stats.totalHours);
         renderMonthlyMileageChart(stats.monthlyArray, stats.peakMonth);
         renderCircadianHeatmap(stats.heatmap, stats.peakWindowStr, stats.weekdaySplitStr);
         renderLongestJourneys(stats.journeys);
-        renderMap(stats.clusters, stats.journeys);
+        renderMap(stats.spotsList, stats.homeAnchor, stats.epicRoadTrips, stats.journeys);
       } catch (err) {
         console.error('Dashboard render error:', err);
         showDiagnosticError(`Render diagnostic: ${err.message}`);
@@ -1928,24 +2439,70 @@
     }
 
     /**
-     * Render Row 2 Right: Top Destinations List with Inline Rename & Click-to-Fly
+     * Render Row 2 Right: Top Spots, Restaurants & Stores (Fine-Grained PlaceID Venues)
      */
-    function renderTopDestinations(clusters) {
+    function renderTopSpotsPanel(stats) {
       const listEl = document.getElementById('destinations-list');
-      document.getElementById('unique-clusters-count').textContent = `${clusters.length.toLocaleString()} hubs`;
+      const homeLblEl = document.getElementById('home-anchor-label');
+      const homeStatsEl = document.getElementById('home-anchor-stats');
 
-      if (!clusters.length) {
-        listEl.innerHTML = `<div style="padding:14px;border-radius:12px;background:#0b101a;color:#94a3b8;font-size:12px;">No destination visits detected in this timeframe.</div>`;
+      if (stats.homeAnchor) {
+        const homeCity = getRegionCityName(stats.homeAnchor.lat, stats.homeAnchor.lng);
+        homeLblEl.textContent = homeCity;
+        homeStatsEl.textContent = `${Math.round(stats.homeClusterHours / 24)} days • ${stats.homeClusterVisits} stays`;
+      } else {
+        homeLblEl.textContent = 'None detected';
+        homeStatsEl.textContent = '—';
+      }
+
+      let filtered = [...stats.spotsList];
+      if (state.spotCategoryFilter !== 'ALL') {
+        filtered = filtered.filter((v) => v.category === state.spotCategoryFilter);
+      }
+
+      if (state.spotSortMode === 'VISITS') {
+        filtered.sort((a, b) => b.visitCount - a.visitCount || b.totalHours - a.totalHours);
+      } else {
+        filtered.sort((a, b) => b.totalHours - a.totalHours || b.visitCount - a.visitCount);
+      }
+
+      document.getElementById('unique-clusters-count').textContent = `${filtered.length.toLocaleString()} venues`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:14px;border-radius:12px;background:#0b101a;color:#94a3b8;font-size:12px;">No spots match this category filter. Try selecting "All Categories" or click ✎ on any spot to categorize it.</div>`;
         return;
       }
 
-      const topClusters = clusters.slice(0, 15);
-      const maxHrs = topClusters[0].totalHours || 1;
+      const topVenues = filtered.slice(0, 25);
+      const maxMetric =
+        state.spotSortMode === 'VISITS' ? topVenues[0].visitCount || 1 : topVenues[0].totalHours || 1;
 
-      listEl.innerHTML = topClusters
-        .map((c, idx) => {
-          const pct = Math.max(8, Math.round((c.totalHours / maxHrs) * 100));
-          const dwellStr = c.totalHours >= 24 ? `${(c.totalHours / 24).toFixed(1)} days` : `${Math.max(1, Math.round(c.totalHours))} hrs`;
+      const catClass = (cat) => {
+        if (cat === 'Restaurant / Cafe') return 'food';
+        if (cat === 'Store / Shopping') return 'store';
+        if (cat === 'Recreation / Club') return 'rec';
+        if (cat === 'Travel / Transit') return 'travel';
+        return '';
+      };
+
+      const catIcon = (cat) => {
+        if (cat === 'Restaurant / Cafe') return '🍽️';
+        if (cat === 'Store / Shopping') return '🛍️';
+        if (cat === 'Recreation / Club') return '🌲';
+        if (cat === 'Travel / Transit') return '✈️';
+        return '📍';
+      };
+
+      listEl.innerHTML = topVenues
+        .map((v, idx) => {
+          const curMetric = state.spotSortMode === 'VISITS' ? v.visitCount : v.totalHours;
+          const pct = Math.max(8, Math.round((curMetric / maxMetric) * 100));
+          const dwellStr =
+            v.totalHours >= 24
+              ? `${(v.totalHours / 24).toFixed(1)}d`
+              : v.totalHours >= 1
+              ? `${v.totalHours.toFixed(1)}h`
+              : `${Math.max(1, Math.round(v.totalHours * 60))}m`;
           const rankClass = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : '';
 
           return `
@@ -1953,17 +2510,17 @@
               <div class="dest-top">
                 <div class="dest-left">
                   <span class="rank-badge ${rankClass}">${idx + 1}</span>
-                  <button type="button" class="dest-name-btn" onclick="flyToHub(${c.lat}, ${c.lng})" title="Zoom map to ${escapeHtml(c.label)}">
-                    ${escapeHtml(c.label)}
+                  <button type="button" class="dest-name-btn" onclick="flyToHub(${v.lat}, ${v.lng}, 15)" title="Zoom map to ${escapeHtml(v.label)}">
+                    ${escapeHtml(v.label)}
                   </button>
                 </div>
-                <button type="button" class="edit-btn no-print" onclick="openInlineRename('${escapeHtml(c.key)}', '${escapeHtml(c.label)}')" title="Rename hub">
+                <button type="button" class="edit-btn no-print" onclick="openInlineVenueEditor('${escapeHtml(v.key)}', '${escapeHtml(v.placeId || '')}', '${escapeHtml(v.label)}', '${escapeHtml(v.category)}', ${v.lat}, ${v.lng})" title="Name & categorize this spot">
                   ✎
                 </button>
               </div>
               <div class="dest-meta">
-                <span>${c.visitCount.toLocaleString()} visits • ${c.lat.toFixed(2)}°, ${c.lng.toFixed(2)}°</span>
-                <strong style="color:#6ee7b7;">${dwellStr}</strong>
+                <span class="cat-tag ${catClass(v.category)}">${catIcon(v.category)} ${escapeHtml(v.category)}</span>
+                <span><strong style="color:#ffffff;">${v.visitCount.toLocaleString()} visits</strong> • <strong style="color:#6ee7b7;">${dwellStr}</strong></span>
               </div>
               <div class="progress-track">
                 <div class="progress-fill" style="width:${pct}%;"></div>
@@ -1975,21 +2532,32 @@
     }
 
     /**
-     * Non-blocking Inline Hub Rename Input
+     * Inline Venue Name & Category Editor + One-Click Nominatim Street Lookup
      */
-    window.openInlineRename = function (clusterKey, currentLabel) {
+    window.openInlineVenueEditor = function (venueKey, placeId, currentLabel, currentCat, lat, lng) {
       const listEl = document.getElementById('destinations-list');
       const prev = document.getElementById('inline-rename-panel');
       if (prev) prev.remove();
+
+      const cats = ['Restaurant / Cafe', 'Store / Shopping', 'Recreation / Club', 'Travel / Transit', 'Other'];
+      const optionsHtml = cats
+        .map((c) => `<option value="${c}" ${c === currentCat ? 'selected' : ''}>${c}</option>`)
+        .join('');
 
       const panel = document.createElement('div');
       panel.id = 'inline-rename-panel';
       panel.style.cssText =
         'padding:12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.5);display:flex;flex-direction:column;gap:8px;';
       panel.innerHTML = `
-        <div style="font-size:11px;font-weight:700;color:#6ee7b7;">Rename Destination Hub:</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:11px;font-weight:700;color:#6ee7b7;">Edit Spot Name &amp; Category</span>
+          <button type="button" id="inline-nominatim-btn" class="btn btn-secondary" style="padding:3px 7px;font-size:10px;">🗺️ Lookup Address</button>
+        </div>
+        <input id="inline-rename-input" type="text" value="${escapeHtml(currentLabel)}" style="width:100%;padding:6px 10px;border-radius:8px;background:#080c14;border:1px solid #334155;color:#ffffff;font-size:12px;outline:none;" />
         <div style="display:flex;gap:6px;">
-          <input id="inline-rename-input" type="text" value="${escapeHtml(currentLabel)}" style="flex:1;padding:6px 10px;border-radius:8px;background:#080c14;border:1px solid #334155;color:#ffffff;font-size:12px;outline:none;" />
+          <select id="inline-cat-select" style="flex:1;padding:6px 8px;border-radius:8px;background:#080c14;border:1px solid #334155;color:#ffffff;font-size:11px;outline:none;">
+            ${optionsHtml}
+          </select>
           <button type="button" id="inline-rename-save" class="btn btn-primary" style="padding:6px 10px;">Save</button>
           <button type="button" id="inline-rename-cancel" class="btn btn-secondary" style="padding:6px 8px;">✕</button>
         </div>
@@ -1997,16 +2565,47 @@
       listEl.prepend(panel);
 
       const input = document.getElementById('inline-rename-input');
+      const catSel = document.getElementById('inline-cat-select');
       input.focus();
       input.select();
 
+      document.getElementById('inline-nominatim-btn').onclick = async () => {
+        try {
+          input.value = 'Looking up street/venue...';
+          const resp = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18`,
+            { headers: { 'Accept-Language': 'en' } }
+          );
+          const data = await resp.json();
+          const named =
+            data.name ||
+            (data.address &&
+              (data.address.amenity ||
+                data.address.shop ||
+                data.address.retail ||
+                data.address.road)) ||
+            data.display_name?.split(',').slice(0, 2).join(',');
+          input.value = named || currentLabel;
+          if (data.category === 'amenity' || data.type === 'restaurant' || data.type === 'cafe') {
+            catSel.value = 'Restaurant / Cafe';
+          } else if (data.category === 'shop' || data.type === 'mall' || data.type === 'supermarket') {
+            catSel.value = 'Store / Shopping';
+          }
+        } catch (_) {
+          input.value = currentLabel;
+          showToast('Address lookup unavailable offline.');
+        }
+      };
+
       const save = () => {
         const val = input.value.trim();
+        const cat = catSel.value;
         if (val) {
-          state.customNicknames[clusterKey] = val;
-          persistNicknames();
+          state.customVenues[venueKey] = { name: val, category: cat };
+          if (placeId) state.customVenues[placeId] = { name: val, category: cat };
+          persistCustomVenues();
           renderDashboard();
-          showToast(`Renamed hub to "${val}"`);
+          showToast(`Saved "${val}" (${cat})`);
         } else {
           panel.remove();
         }
@@ -2021,65 +2620,204 @@
     };
 
     /**
-     * Render Row 3 Left: Inline SVG Donut Chart + Mode Legend Bars
+     * Batch Free OpenStreetMap Nominatim Reverse-Geocoding for Top Unnamed Spots
      */
-    function renderModeDonutAndBars(modes, totalMiles, totalLegs, totalHours) {
-      const donutBox = document.getElementById('mode-donut-box');
-      const legendList = document.getElementById('mode-legend-list');
+    async function batchLookupNominatim() {
+      if (!state.analytics) return;
+      const unnamed = [...state.analytics.spotsList]
+        .sort((a, b) => b.visitCount - a.visitCount)
+        .filter((v) => !v.isNamed)
+        .slice(0, 15);
 
-      document.getElementById('mode-total-legs').textContent = `Total Activity Legs: ${totalLegs.toLocaleString()}`;
-      const avgSpeed = totalHours > 0 ? Math.round(totalMiles / totalHours) : 0;
-      document.getElementById('mode-avg-speed').textContent = `Avg Transit Pace: ${avgSpeed} mph`;
+      if (!unnamed.length) {
+        showToast('All top venues are already named!');
+        return;
+      }
 
-      const entries = Object.entries(modes)
-        .map(([name, info]) => ({ name, ...info }))
-        .filter((d) => d.miles > 0 || d.count > 0)
-        .sort((a, b) => b.miles - a.miles);
+      showToast(`Looking up ${unnamed.length} top venues via OpenStreetMap...`);
+      let resolvedCount = 0;
 
-      const safeTotal = totalMiles > 0 ? totalMiles : 1;
-      const size = 200;
-      const cx = size / 2;
-      const cy = size / 2;
-      const r = 72;
-      const circ = 2 * Math.PI * r;
-      let acc = 0;
+      for (let i = 0; i < unnamed.length; i++) {
+        const v = unnamed[i];
+        try {
+          const resp = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${v.lat}&lon=${v.lng}&zoom=18`,
+            { headers: { 'Accept-Language': 'en' } }
+          );
+          if (resp.ok) {
+            const data = await resp.json();
+            const label =
+              data.name ||
+              (data.address &&
+                (data.address.amenity ||
+                  data.address.shop ||
+                  data.address.retail ||
+                  data.address.building ||
+                  data.address.road));
+            if (label) {
+              let cat = 'Other';
+              if (['restaurant', 'cafe', 'fast_food', 'bar', 'pub', 'bakery'].includes(data.type)) {
+                cat = 'Restaurant / Cafe';
+              } else if (data.category === 'shop' || ['mall', 'supermarket', 'department_store'].includes(data.type)) {
+                cat = 'Store / Shopping';
+              }
+              const city = getRegionCityName(v.lat, v.lng, false);
+              const fullName = city.includes('°') ? label : `${label} (${city.split(',')[0]})`;
+              state.customVenues[v.key] = { name: fullName, category: cat };
+              if (v.placeId) state.customVenues[v.placeId] = { name: fullName, category: cat };
+              resolvedCount++;
+            }
+          }
+        } catch (_) {}
+        // Respect Nominatim 1 req/sec rate limit
+        await new Promise((r) => setTimeout(r, 1050));
+      }
 
-      const arcsSvg = entries
-        .filter((e) => e.miles > 0)
-        .map((e) => {
-          const share = e.miles / safeTotal;
-          const dash = `${Math.max(2, share * circ - 2.5)} ${circ}`;
-          const rot = acc * 360 - 90;
-          acc += share;
-          return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${e.color}" stroke-width="22" stroke-dasharray="${dash}" transform="rotate(${rot} ${cx} ${cy})" stroke-linecap="round" />`;
-        })
-        .join('');
+      persistCustomVenues();
+      renderDashboard();
+      showToast(`Resolved ${resolvedCount} venues from OpenStreetMap!`);
+    }
 
-      donutBox.innerHTML = `
-        <svg width="200" height="200" viewBox="0 0 ${size} ${size}">
-          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e293b" stroke-width="22" />
-          ${arcsSvg}
-          <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="19" font-weight="700">
-            ${Math.round(totalMiles).toLocaleString()}
-          </text>
-          <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">
-            total miles
-          </text>
-        </svg>
-      `;
+    /**
+     * Optional Google Places API (New) PlaceID Enrichment
+     */
+    async function batchEnrichGooglePlaces() {
+      const apiKey = document.getElementById('google-places-key')?.value.trim();
+      if (!apiKey) {
+        showToast('Paste a Google Maps Places API key first.');
+        return;
+      }
+      try {
+        localStorage.setItem('timeline_wrapped_gplaces_key', apiKey);
+      } catch (_) {}
 
-      legendList.innerHTML = entries
-        .slice(0, 5)
-        .map((e) => {
-          const pct = totalMiles > 0 ? Math.round((e.miles / totalMiles) * 100) : 0;
+      if (!state.analytics) return;
+      const targets = [...state.analytics.spotsList]
+        .sort((a, b) => b.visitCount - a.visitCount)
+        .filter((v) => v.placeId && !state.customVenues[v.placeId])
+        .slice(0, 35);
+
+      if (!targets.length) {
+        showToast('No unresolved PlaceIDs remaining in top venues.');
+        return;
+      }
+
+      showToast(`Enriching ${targets.length} PlaceIDs via Google Places API...`);
+      let enriched = 0;
+
+      for (let i = 0; i < targets.length; i++) {
+        const v = targets[i];
+        try {
+          const resp = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(v.placeId)}`, {
+            headers: {
+              'X-Goog-Api-Key': apiKey,
+              'X-Goog-FieldMask': 'displayName,primaryType,formattedAddress'
+            }
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            const bizName = data.displayName?.text;
+            if (bizName) {
+              const pType = String(data.primaryType || '').toLowerCase();
+              let cat = 'Other';
+              if (pType.includes('restaurant') || pType.includes('cafe') || pType.includes('coffee') || pType.includes('bakery') || pType.includes('bar')) {
+                cat = 'Restaurant / Cafe';
+              } else if (pType.includes('store') || pType.includes('shop') || pType.includes('mall') || pType.includes('market')) {
+                cat = 'Store / Shopping';
+              } else if (pType.includes('hotel') || pType.includes('airport') || pType.includes('lodging')) {
+                cat = 'Travel / Transit';
+              } else if (pType.includes('park') || pType.includes('golf') || pType.includes('club') || pType.includes('resort')) {
+                cat = 'Recreation / Club';
+              }
+              state.customVenues[v.key] = { name: bizName, category: cat };
+              state.customVenues[v.placeId] = { name: bizName, category: cat };
+              enriched++;
+            }
+          }
+        } catch (_) {}
+      }
+
+      persistCustomVenues();
+      renderDashboard();
+      showToast(`Enriched ${enriched} exact business names from Google Places!`);
+    }
+
+    /**
+     * Render Row 3: Epic Stitched Road Trips & Major Flights Section
+     */
+    function renderEpicTripsPanel(epicRoadTrips, allJourneys) {
+      const gridEl = document.getElementById('epic-trips-grid');
+      const summaryEl = document.getElementById('epic-trips-summary');
+
+      const majorFlights = allJourneys
+        .filter((j) => j.mode === 'Flying' && j.miles >= 250)
+        .map((f, idx) => {
+          const orig = f.startCoords ? getRegionCityName(f.startCoords.lat, f.startCoords.lng) : 'Origin';
+          const dest = f.endCoords ? getRegionCityName(f.endCoords.lat, f.endCoords.lng) : 'Destination';
+          return {
+            id: `flight_${idx}`,
+            type: 'FLIGHT',
+            title: `${orig} → ${dest}`,
+            waypoints: [orig, dest],
+            totalMiles: f.miles,
+            totalHours: f.durationHrs,
+            dayCount: 1,
+            dateRange: f.dateLabel,
+            startMs: f.sMs,
+            legs: [f]
+          };
+        });
+
+      summaryEl.textContent = `${epicRoadTrips.length} stitched multi-day road trips • ${majorFlights.length} major flights`;
+
+      let combined = [];
+      if (state.tripFilter === 'ROAD') combined = [...epicRoadTrips];
+      else if (state.tripFilter === 'FLIGHT') combined = [...majorFlights];
+      else combined = [...epicRoadTrips, ...majorFlights].sort((a, b) => b.totalMiles - a.totalMiles);
+
+      if (!combined.length) {
+        gridEl.innerHTML = `<div style="padding:16px;border-radius:12px;background:#0b101a;color:#94a3b8;font-size:12px;">No multi-day road trips or major flights found for this filter.</div>`;
+        return;
+      }
+
+      // Store active list for Plot-on-Map button lookup
+      state.renderedEpicTrips = combined;
+
+      gridEl.innerHTML = combined
+        .slice(0, 12)
+        .map((trip, idx) => {
+          const isRoad = trip.type === 'ROAD';
+          const badgeHtml = isRoad
+            ? `<span class="journey-badge roadtrip">🛣️ ${trip.dayCount}-Day Road Trip</span>`
+            : `<span class="journey-badge flight">✈️ Long-Haul Flight</span>`;
+
+          const chainText = trip.waypoints.join(' → ');
+
           return `
-            <div>
-              <div class="mode-row-top">
-                <span style="font-weight:600;color:#f1f5f9;">${e.icon} ${e.name} <span style="color:#64748b;font-weight:400;">(${Math.round(e.hours)}h)</span></span>
-                <span style="font-weight:700;color:#ffffff;">${Math.round(e.miles).toLocaleString()} mi <span style="color:#94a3b8;font-weight:400;">(${pct}%)</span></span>
+            <div class="epic-trip-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                  ${badgeHtml}
+                  <span style="font-size:11px;color:#94a3b8;">${escapeHtml(trip.dateRange)}</span>
+                </div>
+                <div style="font-size:15px;font-weight:700;color:#ffffff;margin-bottom:6px;">
+                  ${escapeHtml(trip.title)}
+                </div>
+                <div class="waypoint-chain">
+                  <strong style="color:#cbd5e1;">Route:</strong> ${escapeHtml(chainText)}
+                </div>
               </div>
-              <div class="progress-track">
-                <div style="height:100%;border-radius:999px;width:${Math.max(3, pct)}%;background:${e.color};"></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #1e293b;">
+                <div>
+                  <span style="font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:${isRoad ? '#fbbf24' : '#a78bfa'};">
+                    ${Math.round(trip.totalMiles).toLocaleString()} mi
+                  </span>
+                  <span style="font-size:11px;color:#94a3b8;margin-left:6px;">(${trip.totalHours.toFixed(1)} hrs in transit)</span>
+                </div>
+                <button type="button" class="zoom-pill accent no-print" onclick="plotEpicTripOnMap(${idx})">
+                  Plot Trip on Map
+                </button>
               </div>
             </div>
           `;
@@ -2088,203 +2826,51 @@
     }
 
     /**
-     * Render Row 3 Right: Inline SVG Stacked Bar Chart (viewBox="0 0 640 240")
+     * Highlight & Zoom to Any Stitched Road Trip or Flight on the Map
      */
-    function renderMonthlyMileageChart(monthlyArray, peakMonth) {
-      const box = document.getElementById('monthly-chart-box');
-      const peakBadge = document.getElementById('peak-month-badge');
-      const avgEl = document.getElementById('monthly-avg-miles');
-      const countEl = document.getElementById('monthly-count-label');
+    window.plotEpicTripOnMap = function (tripIndex) {
+      const trip = state.renderedEpicTrips?.[tripIndex];
+      if (!trip || !state.map || state.useSvgFallbackMap) return;
 
-      if (!monthlyArray.length) {
-        box.innerHTML = `<div style="height:240px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">No monthly distance records in this timeframe.</div>`;
-        peakBadge.textContent = 'Peak: —';
-        avgEl.textContent = 'Monthly Average: 0 mi';
-        countEl.textContent = 'Months Tracked: 0';
-        return;
+      if (!state.layers.highlight) {
+        state.layers.highlight = L.layerGroup().addTo(state.map);
       }
+      state.layers.highlight.clearLayers();
 
-      peakBadge.textContent = peakMonth
-        ? `Peak: ${peakMonth.label} (${Math.round(peakMonth.totalMiles).toLocaleString()} mi)`
-        : 'Peak: —';
+      const bounds = [];
+      const isRoad = trip.type === 'ROAD';
 
-      const totalSum = monthlyArray.reduce((s, m) => s + m.totalMiles, 0);
-      avgEl.textContent = `Monthly Average: ${Math.round(totalSum / monthlyArray.length).toLocaleString()} mi`;
-      countEl.textContent = `Months Tracked: ${monthlyArray.length}`;
-
-      const slice = monthlyArray.slice(-18);
-      const vbW = 640;
-      const vbH = 240;
-      const padL = 46;
-      const padR = 14;
-      const padT = 18;
-      const padB = 34;
-      const plotW = vbW - padL - padR;
-      const plotH = vbH - padT - padB;
-
-      const maxMiles = Math.max(...slice.map((d) => d.totalMiles), 100);
-      const slotW = plotW / slice.length;
-      const barW = Math.min(24, Math.max(10, slotW * 0.6));
-
-      const gridSvg = [0, 0.25, 0.5, 0.75, 1]
-        .map((ratio) => {
-          const y = padT + plotH - ratio * plotH;
-          const v = Math.round(ratio * maxMiles);
-          const lbl = v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v);
-          return `
-            <line x1="${padL}" y1="${y}" x2="${vbW - padR}" y2="${y}" stroke="#1e293b" stroke-dasharray="3,3" />
-            <text x="${padL - 7}" y="${y + 4}" text-anchor="end" fill="#64748b" font-size="10" font-family="Inter, sans-serif">${lbl}</text>
-          `;
-        })
-        .join('');
-
-      const barsSvg = slice
-        .map((d, idx) => {
-          const x = padL + idx * slotW + (slotW - barW) / 2;
-          const gH = (d.groundMiles / maxMiles) * plotH;
-          const aH = (d.airMiles / maxMiles) * plotH;
-          const yG = padT + plotH - gH;
-          const yA = yG - aH;
-
-          return `
-            <g>
-              <title>${d.label}: ${Math.round(d.totalMiles).toLocaleString()} mi (Air: ${Math.round(
-            d.airMiles
-          ).toLocaleString()} mi | Ground: ${Math.round(d.groundMiles).toLocaleString()} mi)</title>
-              ${gH > 0 ? `<rect x="${x}" y="${yG}" width="${barW}" height="${Math.max(2, gH)}" rx="3" fill="#10b981" />` : ''}
-              ${aH > 0 ? `<rect x="${x}" y="${yA}" width="${barW}" height="${Math.max(2, aH)}" rx="3" fill="#8b5cf6" />` : ''}
-              <text x="${x + barW / 2}" y="${vbH - 10}" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="Inter, sans-serif">
-                ${d.label}
-              </text>
-            </g>
-          `;
-        })
-        .join('');
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${vbW} ${vbH}" width="100%" height="245" preserveAspectRatio="xMidYMid meet">
-          ${gridSvg}
-          ${barsSvg}
-        </svg>
-      `;
-    }
-
-    /**
-     * Render Row 4 Left: Inline SVG 7x24 Circadian Heatmap (viewBox="0 0 560 220")
-     */
-    function renderCircadianHeatmap(grid, peakWindowStr, weekdaySplitStr) {
-      const box = document.getElementById('heatmap-chart-box');
-      document.getElementById('circadian-peak-window').textContent = `Most active window: ${peakWindowStr}`;
-      document.getElementById('circadian-split').textContent = `Weekday vs. Weekend split: ${weekdaySplitStr}`;
-
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      let maxVal = 0;
-      for (let d = 0; d < 7; d++) {
-        for (let h = 0; h < 24; h++) {
-          if (grid[d][h] > maxVal) maxVal = grid[d][h];
-        }
-      }
-      if (maxVal === 0) maxVal = 1;
-
-      const vbW = 560;
-      const vbH = 220;
-      const padL = 38;
-      const padT = 8;
-      const cellW = 18.5;
-      const cellH = 22;
-      const gap = 3;
-
-      let cellsSvg = '';
-      for (let d = 0; d < 7; d++) {
-        const y = padT + d * (cellH + gap);
-        cellsSvg += `<text x="${padL - 8}" y="${y + 15}" text-anchor="end" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">${days[d]}</text>`;
-
-        for (let h = 0; h < 24; h++) {
-          const x = padL + h * (cellW + gap);
-          const ratio = grid[d][h] / maxVal;
-          let fill = '#1e293b';
-          if (ratio > 0.72) fill = '#10b981';
-          else if (ratio > 0.42) fill = '#059669';
-          else if (ratio > 0.16) fill = '#065f46';
-          else if (ratio > 0.01) fill = '#064e3b';
-
-          const hrText = `${h % 12 === 0 ? 12 : h % 12}${h >= 12 ? 'pm' : 'am'}`;
-          cellsSvg += `
-            <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="4" fill="${fill}">
-              <title>${days[d]} ${hrText}: Activity Intensity ${Math.round(ratio * 100)}%</title>
-            </rect>
-          `;
+      for (let i = 0; i < trip.legs.length; i++) {
+        const lg = trip.legs[i];
+        if (lg.startCoords && lg.endCoords) {
+          bounds.push([lg.startCoords.lat, lg.startCoords.lng], [lg.endCoords.lat, lg.endCoords.lng]);
+          L.polyline(
+            [
+              [lg.startCoords.lat, lg.startCoords.lng],
+              [lg.endCoords.lat, lg.endCoords.lng]
+            ],
+            {
+              color: isRoad ? '#fbbf24' : '#c084fc',
+              weight: 4.5,
+              opacity: 0.95
+            }
+          ).addTo(state.layers.highlight);
         }
       }
 
-      let xAxisSvg = '';
-      for (let h = 0; h < 24; h += 3) {
-        const x = padL + h * (cellW + gap) + cellW / 2;
-        const lbl = h === 0 ? '12a' : h < 12 ? `${h}a` : h === 12 ? '12p' : `${h - 12}p`;
-        xAxisSvg += `<text x="${x}" y="${vbH - 6}" text-anchor="middle" fill="#64748b" font-size="10" font-family="Inter, sans-serif">${lbl}</text>`;
+      if (bounds.length > 0) {
+        document.getElementById('map-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        state.map.invalidateSize();
+        state.map.fitBounds(bounds, { padding: [50, 50], maxZoom: 9 });
+        showToast(`Plotted: ${trip.title} (${Math.round(trip.totalMiles).toLocaleString()} mi)`);
       }
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${vbW} ${vbH}" width="100%" height="235" preserveAspectRatio="xMidYMid meet">
-          ${cellsSvg}
-          ${xAxisSvg}
-        </svg>
-      `;
-    }
-
-    /**
-     * Render Row 4 Right: Top 6 Longest Single Journeys
-     */
-    function renderLongestJourneys(journeys) {
-      const listEl = document.getElementById('longest-journeys-list');
-      const top6 = journeys.slice(0, 6);
-
-      if (!top6.length) {
-        listEl.innerHTML = `<div style="padding:14px;border-radius:12px;background:#0b101a;color:#94a3b8;font-size:12px;">No multi-mile travel legs recorded in this timeframe.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = top6
-        .map((j) => {
-          const isFlight = j.mode === 'Flying';
-          const badgeCls = isFlight ? 'flight' : 'ground';
-          const icon = isFlight ? '✈️' : j.mode === 'Passenger Vehicle' ? '🚗' : '🚆';
-
-          const startName = j.startCoords
-            ? getClusterLabel(j.startCoords.lat, j.startCoords.lng).split(',')[0]
-            : 'Origin';
-          const endName = j.endCoords
-            ? getClusterLabel(j.endCoords.lat, j.endCoords.lng).split(',')[0]
-            : 'Destination';
-          const title = startName !== endName ? `${startName} → ${endName}` : `${j.mode} Trip`;
-
-          return `
-            <div class="journey-row">
-              <div style="min-width:0;flex:1;">
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
-                  <span class="journey-badge ${badgeCls}">${icon} ${escapeHtml(j.mode)}</span>
-                  <span style="font-size:11px;color:#94a3b8;">${j.dateLabel}</span>
-                </div>
-                <div style="font-size:13px;font-weight:600;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                  ${escapeHtml(title)}
-                </div>
-              </div>
-              <div style="text-align:right;flex-shrink:0;">
-                <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:#10b981;">
-                  ${Math.round(j.miles).toLocaleString()} mi
-                </div>
-                <div style="font-size:11px;color:#94a3b8;">${j.durationHrs.toFixed(1)} hrs</div>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
+    };
 
     /**
      * Render Row 2 Left: Keyless Dark-Mode OpenStreetMap via Leaflet + Offline SVG Fallback
+     * Ensures 100% of long-distance drives (>15 mi) and stitched road trips are always drawn.
      */
-    function renderMap(clusters, journeys) {
+    function renderMap(spotsList, homeAnchor, epicRoadTrips, journeys) {
       const leafletEl = document.getElementById('map');
       const fallbackEl = document.getElementById('svg-map-fallback');
       const subEl = document.getElementById('map-subtitle');
@@ -2293,15 +2879,15 @@
         state.useSvgFallbackMap = true;
         leafletEl.style.display = 'none';
         fallbackEl.style.display = 'block';
-        subEl.textContent = 'Offline Vector World Map • Glowing hubs sized by dwell hours';
-        renderOfflineSvgMap(clusters, journeys);
+        subEl.textContent = 'Offline Vector World Map • Stitched road trips, flights & venues';
+        renderOfflineSvgMap(spotsList, journeys);
         return;
       }
 
       try {
         leafletEl.style.display = 'block';
         fallbackEl.style.display = 'none';
-        subEl.textContent = 'Dark-mode OpenStreetMap • Glowing hubs sized by dwell hours';
+        subEl.textContent = 'Dark-mode OpenStreetMap • Stitched multi-day drives, flight arcs & exact PlaceID venues';
 
         if (!state.map) {
           state.map = L.map('map', {
@@ -2316,10 +2902,11 @@
           }).addTo(state.map);
 
           state.layers.flights = L.layerGroup().addTo(state.map);
+          state.layers.roadtrips = L.layerGroup().addTo(state.map);
           state.layers.drives = L.layerGroup().addTo(state.map);
           state.layers.visits = L.layerGroup().addTo(state.map);
+          state.layers.highlight = L.layerGroup().addTo(state.map);
 
-          // ResizeObserver ensures Leaflet tiles always fill 100% x 460px
           if (typeof ResizeObserver !== 'undefined') {
             const wrapper = document.getElementById('map-wrapper');
             const ro = new ResizeObserver(() => {
@@ -2330,16 +2917,13 @@
         }
 
         state.layers.flights.clearLayers();
+        state.layers.roadtrips.clearLayers();
         state.layers.drives.clearLayers();
         state.layers.visits.clearLayers();
+        if (state.layers.highlight) state.layers.highlight.clearLayers();
 
-        // Cap polylines for smooth 60fps performance on 8MB+ files:
-        // All flights + Top 250 longest ground drives
+        // 1. Draw 100% of Flight Arcs
         const allFlights = journeys.filter((j) => j.mode === 'Flying' && j.startCoords && j.endCoords);
-        const topDrives = journeys
-          .filter((j) => j.mode !== 'Flying' && j.startCoords && j.endCoords && j.miles > 3)
-          .slice(0, 250);
-
         for (let i = 0; i < allFlights.length; i++) {
           const f = allFlights[i];
           const line = L.polyline(
@@ -2355,47 +2939,89 @@
           line.addTo(state.layers.flights);
         }
 
-        for (let i = 0; i < topDrives.length; i++) {
-          const d = topDrives[i];
+        // 2. Draw 100% of Long-Distance Highway Segments (>15 miles) & Stitched Road Trips (never capped!)
+        const longHighwayLegs = journeys.filter(
+          (j) => j.mode !== 'Flying' && j.startCoords && j.endCoords && j.miles > 15
+        );
+        for (let i = 0; i < longHighwayLegs.length; i++) {
+          const d = longHighwayLegs[i];
           const line = L.polyline(
             [
               [d.startCoords.lat, d.startCoords.lng],
               [d.endCoords.lat, d.endCoords.lng]
             ],
-            { color: '#06b6d4', weight: 1.8, opacity: 0.6 }
+            { color: '#f59e0b', weight: 2.6, opacity: 0.82 }
           );
           line.bindPopup(
-            `<div style="font-size:12px;"><strong>🚗 ${escapeHtml(d.mode)}</strong> • ${Math.round(d.miles).toLocaleString()} mi<br/><span style="color:#94a3b8;">${d.dateLabel}</span></div>`
+            `<div style="font-size:12px;"><strong>🛣️ Highway Leg</strong> • ${Math.round(d.miles).toLocaleString()} mi<br/><span style="color:#94a3b8;">${d.dateLabel}</span></div>`
+          );
+          line.addTo(state.layers.roadtrips);
+        }
+
+        // 3. Draw Local Drives (<=15 miles, capped at 250 for 60fps rendering)
+        const localDrives = journeys
+          .filter((j) => j.mode !== 'Flying' && j.startCoords && j.endCoords && j.miles > 2 && j.miles <= 15)
+          .slice(0, 250);
+        for (let i = 0; i < localDrives.length; i++) {
+          const d = localDrives[i];
+          const line = L.polyline(
+            [
+              [d.startCoords.lat, d.startCoords.lng],
+              [d.endCoords.lat, d.endCoords.lng]
+            ],
+            { color: '#06b6d4', weight: 1.5, opacity: 0.45 }
           );
           line.addTo(state.layers.drives);
         }
 
-        // Top 60 Visit Hubs
-        const topHubs = clusters.slice(0, 60);
-        const maxHrs = topHubs[0]?.totalHours || 1;
+        // 4. Plot Home Anchor + Top 75 Frequent Venues (Restaurants, Stores & Destinations)
         const bounds = [];
+        if (homeAnchor) {
+          bounds.push([homeAnchor.lat, homeAnchor.lng]);
+          const homeMarker = L.circleMarker([homeAnchor.lat, homeAnchor.lng], {
+            radius: 12,
+            fillColor: '#10b981',
+            color: '#ffffff',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.9
+          });
+          homeMarker.bindPopup(
+            `<div style="font-size:12px;"><strong>🏠 Home Base</strong><br/><span style="color:#94a3b8;">${getRegionCityName(homeAnchor.lat, homeAnchor.lng)}</span></div>`
+          );
+          homeMarker.addTo(state.layers.visits);
+        }
 
-        for (let i = 0; i < topHubs.length; i++) {
-          const c = topHubs[i];
-          bounds.push([c.lat, c.lng]);
-          const radius = Math.max(6, Math.min(24, 6 + Math.sqrt(c.totalHours / maxHrs) * 18));
-          const fill = i === 0 ? '#10b981' : i < 4 ? '#06b6d4' : '#8b5cf6';
+        const topSpots = [...spotsList]
+          .sort((a, b) => b.visitCount - a.visitCount)
+          .slice(0, 75);
+        const maxVisits = topSpots[0]?.visitCount || 1;
 
-          const marker = L.circleMarker([c.lat, c.lng], {
+        for (let i = 0; i < topSpots.length; i++) {
+          const v = topSpots[i];
+          bounds.push([v.lat, v.lng]);
+          const radius = Math.max(5, Math.min(16, 5 + Math.sqrt(v.visitCount / maxVisits) * 11));
+          const fill =
+            v.category === 'Restaurant / Cafe'
+              ? '#f59e0b'
+              : v.category === 'Store / Shopping'
+              ? '#06b6d4'
+              : '#10b981';
+
+          const marker = L.circleMarker([v.lat, v.lng], {
             radius,
             fillColor: fill,
             color: '#ffffff',
-            weight: 1.5,
+            weight: 1.2,
             opacity: 0.95,
-            fillOpacity: 0.82
+            fillOpacity: 0.85
           });
 
-          const stayText = c.totalHours >= 24 ? `${(c.totalHours / 24).toFixed(1)} days` : `${Math.max(1, Math.round(c.totalHours))} hrs`;
           marker.bindPopup(`
-            <div style="min-width:155px;">
-              <div style="font-weight:700;font-size:13px;color:#ffffff;margin-bottom:4px;">${escapeHtml(c.label)}</div>
-              <div style="font-size:11px;color:#94a3b8;">Dwell Time: <strong style="color:#10b981;">${stayText}</strong></div>
-              <div style="font-size:11px;color:#94a3b8;">Stops: <strong style="color:#ffffff;">${c.visitCount.toLocaleString()}</strong></div>
+            <div style="min-width:165px;">
+              <div style="font-weight:700;font-size:13px;color:#ffffff;margin-bottom:3px;">${escapeHtml(v.label)}</div>
+              <div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">${escapeHtml(v.category)}</div>
+              <div style="font-size:11px;color:#94a3b8;">Visits: <strong style="color:#10b981;">${v.visitCount.toLocaleString()}</strong> • Dwell: <strong style="color:#ffffff;">${v.totalHours.toFixed(1)} hrs</strong></div>
             </div>
           `);
           marker.addTo(state.layers.visits);
@@ -2403,7 +3029,7 @@
 
         state.lastBounds = bounds;
 
-        ['flights', 'drives', 'visits'].forEach((key) => {
+        ['flights', 'roadtrips', 'drives', 'visits'].forEach((key) => {
           const grp = state.layers[key];
           if (state.layerVisibility[key]) {
             if (!state.map.hasLayer(grp)) grp.addTo(state.map);
@@ -2423,99 +3049,9 @@
       } catch (err) {
         console.warn('Leaflet map fallback:', err);
         state.useSvgFallbackMap = true;
-        renderMap(clusters, journeys);
+        renderMap(spotsList, homeAnchor, epicRoadTrips, journeys);
       }
     }
-
-    /**
-     * Built-in Offline SVG World/Regional Route Map Fallback
-     */
-    function renderOfflineSvgMap(clusters, journeys) {
-      const el = document.getElementById('svg-map-fallback');
-      const w = 920;
-      const h = 460;
-      const project = (lat, lng) => ({
-        x: ((lng + 180) / 360) * w,
-        y: ((90 - lat) / 180) * h
-      });
-
-      let grid = '';
-      for (let lon = -150; lon <= 150; lon += 30) {
-        const x = ((lon + 180) / 360) * w;
-        grid += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#1e293b" stroke-width="0.8" />`;
-      }
-      for (let lat = -60; lat <= 60; lat += 30) {
-        const y = ((90 - lat) / 180) * h;
-        grid += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#1e293b" stroke-width="0.8" />`;
-      }
-
-      const arcs = journeys
-        .filter((j) => j.startCoords && j.endCoords && j.miles > 15)
-        .slice(0, 120)
-        .map((j) => {
-          const isFlight = j.mode === 'Flying';
-          if (isFlight && !state.layerVisibility.flights) return '';
-          if (!isFlight && !state.layerVisibility.drives) return '';
-          const p1 = project(j.startCoords.lat, j.startCoords.lng);
-          const p2 = project(j.endCoords.lat, j.endCoords.lng);
-          const cx = (p1.x + p2.x) / 2;
-          const cy = Math.min(p1.y, p2.y) - Math.abs(p2.x - p1.x) * 0.14;
-          return `<path d="M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}" fill="none" stroke="${
-            isFlight ? '#8b5cf6' : '#06b6d4'
-          }" stroke-width="${isFlight ? 1.8 : 1.4}" stroke-dasharray="${isFlight ? '5,4' : 'none'}" opacity="0.78" />`;
-        })
-        .join('');
-
-      const hubs = state.layerVisibility.visits
-        ? clusters
-            .slice(0, 45)
-            .map((c, idx) => {
-              const p = project(c.lat, c.lng);
-              const r = idx === 0 ? 7.5 : idx < 4 ? 5.5 : 4;
-              const col = idx === 0 ? '#10b981' : '#06b6d4';
-              return `
-                <g>
-                  <title>${escapeHtml(c.label)} (${c.visitCount} stops)</title>
-                  <circle cx="${p.x}" cy="${p.y}" r="${r + 4}" fill="${col}" opacity="0.24" />
-                  <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${col}" stroke="#ffffff" stroke-width="1.2" />
-                </g>
-              `;
-            })
-            .join('')
-        : '';
-
-      el.innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" width="100%" height="460" style="background:#0b0f17;">
-          ${grid}
-          ${arcs}
-          ${hubs}
-        </svg>
-      `;
-    }
-
-    /**
-     * Map Navigation Helpers
-     */
-    window.flyToHub = function (lat, lng) {
-      if (state.map && !state.useSvgFallbackMap) {
-        state.map.flyTo([lat, lng], 11, { duration: 1.0 });
-      }
-    };
-
-    /**
-     * Load Normalized Records & Populate Year Dropdown
-     */
-    function activateDataset(records) {
-      state.records = records;
-
-      const years = new Set(['2026', '2025', '2024']);
-      for (let i = 0; i < records.length; i++) {
-        const st = records[i].startTime;
-        if (st) {
-          const y = new Date(st).getFullYear();
-          if (Number.isFinite(y) && y > 2005 && y < 2040) {
-            years.add(String(y));
-          }
         }
       }
 
@@ -2532,25 +3068,13 @@
     }
 
     /**
-     * Realistic Multi-Year Sample Dataset (Dec 2024 – Dec 2026)
+     * Map Navigation Helpers
      */
-    function buildSampleTimelineJson() {
-      const raw = [];
-      const addVisit = (s, e, lat, lng, sem = 'Unknown') => {
-        raw.push({
-          startTime: s,
-          endTime: e,
-          visit: {
-            hierarchyLevel: '0',
-            probability: '0.92',
-            topCandidate: {
-              probability: '0.84',
-              semanticType: sem,
-              placeLocation: `geo:${lat},${lng}`
-            }
-          }
-        });
-      };
+    window.flyToHub = function (lat, lng, zoom = 14) {
+      if (state.map && !state.useSvgFallbackMap) {
+        state.map.flyTo([lat, lng], zoom, { duration: 1.0 });
+      }
+    };
 
       const addActivity = (s, e, type, miles, sLat, sLng, eLat, eLng) => {
         raw.push({
@@ -2637,22 +3161,118 @@
     }
 
     /**
-     * File Reader Handler for Timeline.json (8MB+ safe)
+     * Realistic Multi-Year Sample Dataset (Dec 2024 – Dec 2026)
+     * Includes PlaceID-tagged restaurants/stores and multi-day road trips (Bellevue -> Fort Collins CO,
+     * Bellevue -> San Luis Obispo CA, and Suncadia / Cle Elum round-trips).
      */
-    function handleTimelineFile(file) {
-      if (!file) return;
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
-      document.getElementById('status-pill-text').textContent = `Parsing ${file.name} (${sizeMb} MB)...`;
-
-      const reader = new FileReader();
-      reader.onload = function (evt) {
-        setTimeout(() => {
-          try {
-            const parsed = JSON.parse(evt.target.result);
-            const normalized = parseTimelineJson(parsed);
-            if (!normalized || normalized.length === 0) {
-              throw new Error('No valid activity or visit segments found in this JSON file.');
+    function buildSampleTimelineJson() {
+      const raw = [];
+      const addVisit = (s, e, lat, lng, placeId = null, sem = 'Unknown') => {
+        raw.push({
+          startTime: s,
+          endTime: e,
+          visit: {
+            hierarchyLevel: '0',
+            probability: '0.92',
+            topCandidate: {
+              placeID: placeId,
+              probability: '0.84',
+              semanticType: sem,
+              placeLocation: `geo:${lat},${lng}`
             }
+          }
+        });
+      };
+
+      const addActivity = (s, e, type, miles, sLat, sLng, eLat, eLng) => {
+        raw.push({
+          startTime: s,
+          endTime: e,
+          activity: {
+            probability: '0.95',
+            distanceMeters: String((miles / 0.000621371).toFixed(6)),
+            start: `geo:${sLat},${sLng}`,
+            end: `geo:${eLat},${eLng}`,
+            topCandidate: {
+              type,
+              probability: '0.93'
+            }
+          }
+        });
+      };
+
+      // Recurring Bellevue Home, Bellevue Square, Old Bellevue Dining, Crossroads & Cle Elum trips
+      const startEpoch = new Date('2024-12-01T00:00:00-08:00').getTime();
+      for (let d = 0; d < 740; d += 2) {
+        const cur = new Date(startEpoch + d * 86400000);
+        const day = cur.toISOString().slice(0, 10);
+        const dow = cur.getDay();
+
+        // Overnight Home Base
+        addVisit(`${day}T00:00:00-08:00`, `${day}T07:45:00-08:00`, 47.633702, -122.160572, 'ChIJ_HOME_BELLEVUE_01');
+
+        if (dow >= 1 && dow <= 5) {
+          addActivity(`${day}T12:05:00-08:00`, `${day}T12:20:00-08:00`, 'in passenger vehicle', 3.4, 47.6337, -122.1606, 47.6102, -122.2055);
+          addVisit(`${day}T12:20:00-08:00`, `${day}T13:15:00-08:00`, 47.6102, -122.2055, 'ChIJ_OLD_BELLEVUE_DINING');
+          if (d % 4 === 0) {
+            addActivity(`${day}T17:30:00-08:00`, `${day}T17:45:00-08:00`, 'in passenger vehicle', 2.9, 47.6337, -122.1606, 47.6156, -122.2039);
+            addVisit(`${day}T17:45:00-08:00`, `${day}T19:10:00-08:00`, 47.6156, -122.2039, 'ChIJ6VrBxqptkFQRQRS_L9RuZCE');
+          }
+        } else if (d % 12 === 0) {
+          // Weekend Suncadia / Cle Elum Road Trip
+          addActivity(`${day}T09:30:00-08:00`, `${day}T11:05:00-08:00`, 'in passenger vehicle', 84.5, 47.6337, -122.1606, 47.2161, -121.0503);
+          addVisit(`${day}T11:05:00-08:00`, `${day}T16:30:00-08:00`, 47.2161, -121.0503, 'ChIJs21s9B1tkFQRg7w3_l2h88A');
+          addActivity(`${day}T16:30:00-08:00`, `${day}T18:05:00-08:00`, 'in passenger vehicle', 84.5, 47.2161, -121.0503, 47.6337, -122.1606);
+        } else {
+          addActivity(`${day}T11:00:00-08:00`, `${day}T11:20:00-08:00`, 'in passenger vehicle', 3.1, 47.6337, -122.1606, 47.6186, -122.1297);
+          addVisit(`${day}T11:20:00-08:00`, `${day}T12:45:00-08:00`, 47.6186, -122.1297, 'ChIJ_CROSSROADS_MARKET');
+        }
+      }
+
+      // Multi-Day Road Trip #1: Jan 17–18, 2025 Bellevue, WA -> Boise, ID -> Rock Springs, WY -> Fort Collins, CO (1,340 mi)
+      addActivity('2025-01-17T06:30:00-08:00', '2025-01-17T10:15:00-08:00', 'in passenger vehicle', 225, 47.6337, -122.1606, 45.6721, -118.7886);
+      addVisit('2025-01-17T10:15:00-08:00', '2025-01-17T10:50:00-08:00', 45.6721, -118.7886, 'ChIJ_PENDLETON_STOP');
+      addActivity('2025-01-17T10:50:00-08:00', '2025-01-17T15:40:00-07:00', 'in passenger vehicle', 268, 45.6721, -118.7886, 43.6150, -116.2023);
+      addVisit('2025-01-17T15:40:00-07:00', '2025-01-17T16:30:00-07:00', 43.6150, -116.2023, 'ChIJ_BOISE_DINER');
+      addActivity('2025-01-17T16:30:00-07:00', '2025-01-17T21:45:00-07:00', 'in passenger vehicle', 340, 43.6150, -116.2023, 40.7608, -111.8910);
+      addVisit('2025-01-17T21:45:00-07:00', '2025-01-18T07:30:00-07:00', 40.7608, -111.8910, 'ChIJ_SLC_HOTEL');
+      addActivity('2025-01-18T07:30:00-07:00', '2025-01-18T11:00:00-07:00', 'in passenger vehicle', 188, 40.7608, -111.8910, 41.5875, -109.2029);
+      addActivity('2025-01-18T11:20:00-07:00', '2025-01-18T16:15:00-07:00', 'in passenger vehicle', 319, 41.5875, -109.2029, 40.5853, -105.0844);
+      addVisit('2025-01-18T16:15:00-07:00', '2025-01-21T12:00:00-07:00', 40.5853, -105.0844, 'ChIJ_FORT_COLLINS_OLD_TOWN');
+
+      // Multi-Day Road Trip #2: Mar 28–30, 2025 Bellevue, WA -> Portland -> Redding -> San Luis Obispo, CA (1,120 mi)
+      addActivity('2025-03-28T07:00:00-07:00', '2025-03-28T10:00:00-07:00', 'in passenger vehicle', 175, 47.6337, -122.1606, 45.5152, -122.6784);
+      addActivity('2025-03-28T10:30:00-07:00', '2025-03-28T15:15:00-07:00', 'in passenger vehicle', 273, 45.5152, -122.6784, 42.3265, -122.8756);
+      addVisit('2025-03-28T15:15:00-07:00', '2025-03-29T08:00:00-07:00', 42.3265, -122.8756, 'ChIJ_ASHLAND_STOP');
+      addActivity('2025-03-29T08:00:00-07:00', '2025-03-29T12:45:00-07:00', 'in passenger vehicle', 302, 42.3265, -122.8756, 38.5816, -121.4944);
+      addActivity('2025-03-29T13:20:00-07:00', '2025-03-29T18:40:00-07:00', 'in passenger vehicle', 370, 38.5816, -121.4944, 35.2804, -120.6625);
+      addVisit('2025-03-29T18:40:00-07:00', '2025-04-02T10:00:00-07:00', 35.2804, -120.6625, 'ChIJ_SLO_HIGUERA');
+
+      // Multi-Day Road Trip #3: Jun 15–16, 2025 San Luis Obispo, CA -> San Francisco Bay Area -> Eugene -> Bellevue, WA (1,115 mi)
+      addActivity('2025-06-15T07:15:00-07:00', '2025-06-15T11:10:00-07:00', 'in passenger vehicle', 232, 35.2804, -120.6625, 37.7749, -122.4194);
+      addActivity('2025-06-15T11:45:00-07:00', '2025-06-15T18:30:00-07:00', 'in passenger vehicle', 415, 37.7749, -122.4194, 44.0521, -123.0868);
+      addVisit('2025-06-15T18:30:00-07:00', '2025-06-16T08:00:00-07:00', 44.0521, -123.0868, 'ChIJ_EUGENE_STAY');
+      addActivity('2025-06-16T08:00:00-07:00', '2025-06-16T14:45:00-07:00', 'in passenger vehicle', 288, 44.0521, -123.0868, 47.6337, -122.1606);
+
+      // May 2025 Transatlantic London & Madrid Flights
+      addActivity('2025-05-03T18:40:00-07:00', '2025-05-04T12:15:00+01:00', 'flying', 4786, 47.4484, -122.3086, 51.5136, -0.1365);
+      addVisit('2025-05-04T13:30:00+01:00', '2025-05-09T09:00:00+01:00', 51.5136, -0.1365, 'ChIJ_LONDON_SOHO');
+      addActivity('2025-05-09T11:15:00+01:00', '2025-05-09T14:40:00+02:00', 'flying', 785, 51.5136, -0.1365, 40.4200, -3.6880);
+      addVisit('2025-05-09T15:30:00+02:00', '2025-05-14T10:30:00+02:00', 40.4200, -3.6880, 'ChIJ_MADRID_SALAMANCA');
+      addActivity('2025-05-14T13:00:00+02:00', '2025-05-14T18:30:00-07:00', 'flying', 5210, 40.4200, -3.6880, 47.4484, -122.3086);
+
+      // Sep 2025 Toronto
+      addActivity('2025-09-12T08:00:00-07:00', '2025-09-12T15:30:00-04:00', 'flying', 2056, 47.4484, -122.3086, 43.6708, -79.3930);
+      addVisit('2025-09-12T16:30:00-04:00', '2025-09-16T14:00:00-04:00', 43.6708, -79.3930, 'ChIJ_TORONTO_YORKVILLE');
+      addActivity('2025-09-16T16:00:00-04:00', '2025-09-16T18:20:00-07:00', 'flying', 2056, 43.6708, -79.3930, 47.4484, -122.3086);
+
+      // 2026 Austin & New York Flights
+      addActivity('2026-02-14T07:30:00-08:00', '2026-02-14T13:20:00-06:00', 'flying', 1770, 47.4484, -122.3086, 30.2672, -97.7431);
+      addVisit('2026-02-14T14:30:00-06:00', '2026-02-18T15:00:00-06:00', 30.2672, -97.7431, 'ChIJ_AUSTIN_CONGRESS');
+      addActivity('2026-02-18T17:00:00-06:00', '2026-02-18T19:30:00-08:00', 'flying', 1770, 30.2672, -97.7431, 47.4484, -122.3086);
+
+      return raw;
+    }
             activateDataset(normalized);
             showToast(`Loaded ${normalized.length.toLocaleString()} segments from ${file.name}`);
           } catch (err) {
@@ -2735,7 +3355,12 @@
           const layerKey = btn.dataset.layer;
           state.layerVisibility[layerKey] = !state.layerVisibility[layerKey];
           btn.classList.toggle('inactive', !state.layerVisibility[layerKey]);
-          renderMap(state.analytics.clusters, state.analytics.journeys);
+          renderMap(
+            state.analytics.spotsList,
+            state.analytics.homeAnchor,
+            state.analytics.epicRoadTrips,
+            state.analytics.journeys
+          );
         });
 
         // 6. Map Quick-Zoom Buttons
@@ -2747,24 +3372,57 @@
         });
 
         document.getElementById('zoom-home-btn').addEventListener('click', () => {
-          if (state.analytics && state.analytics.clusters.length > 0) {
-            const home = state.analytics.clusters[0];
-            window.flyToHub(home.lat, home.lng);
+          if (state.analytics && state.analytics.homeAnchor) {
+            window.flyToHub(state.analytics.homeAnchor.lat, state.analytics.homeAnchor.lng, 13);
           }
         });
 
         document.getElementById('zoom-getaway-btn').addEventListener('click', () => {
-          if (state.analytics && state.analytics.clusters.length > 1) {
-            // Find highest dwell hub at least 25km away from #1 Home Hub
-            const home = state.analytics.clusters[0];
-            const getaway =
-              state.analytics.clusters.find((c) => haversineKm(home.lat, home.lng, c.lat, c.lng) > 25) ||
-              state.analytics.clusters[1];
-            window.flyToHub(getaway.lat, getaway.lng);
+          if (state.analytics && state.analytics.epicRoadTrips.length > 0) {
+            state.tripFilter = 'ROAD';
+            renderEpicTripsPanel(state.analytics.epicRoadTrips, state.analytics.journeys);
+            window.plotEpicTripOnMap(0);
           }
         });
 
-        // 7. Print / Save Poster PDF
+        // 7. Top Spots Sort, Category Filter & PlaceID Enrichment Controls
+        document.getElementById('sort-visits-btn').addEventListener('click', () => {
+          state.spotSortMode = 'VISITS';
+          document.getElementById('sort-visits-btn').classList.add('accent');
+          document.getElementById('sort-hours-btn').classList.remove('accent');
+          if (state.analytics) renderTopSpotsPanel(state.analytics);
+        });
+
+        document.getElementById('sort-hours-btn').addEventListener('click', () => {
+          state.spotSortMode = 'HOURS';
+          document.getElementById('sort-hours-btn').classList.add('accent');
+          document.getElementById('sort-visits-btn').classList.remove('accent');
+          if (state.analytics) renderTopSpotsPanel(state.analytics);
+        });
+
+        document.getElementById('spot-cat-filter').addEventListener('change', (e) => {
+          state.spotCategoryFilter = e.target.value;
+          if (state.analytics) renderTopSpotsPanel(state.analytics);
+        });
+
+        document.getElementById('toggle-enrich-btn').addEventListener('click', () => {
+          document.getElementById('enrich-drawer').classList.toggle('open');
+        });
+
+        document.getElementById('nominatim-batch-btn').addEventListener('click', batchLookupNominatim);
+        document.getElementById('google-places-run-btn').addEventListener('click', batchEnrichGooglePlaces);
+
+        // 8. Epic Trips Filter Pills
+        document.getElementById('trip-filter-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.zoom-pill');
+          if (!btn || !state.analytics) return;
+          state.tripFilter = btn.dataset.tripfilter;
+          document.querySelectorAll('#trip-filter-pills .zoom-pill').forEach((el) => el.classList.remove('accent'));
+          btn.classList.add('accent');
+          renderEpicTripsPanel(state.analytics.epicRoadTrips, state.analytics.journeys);
+        });
+
+        // 9. Print / Save Poster PDF
         document.getElementById('print-btn').addEventListener('click', () => {
           window.print();
         });
